@@ -11,7 +11,7 @@ Dieser Stand ist **bewusst nur die Oberfläche**: ein klickbarer, animierter WPF
 
 **Über GitHub:** Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder direkt über das [Release v0.1.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v0.1.0) das ZIP `KlarPrototyp-0.1-win-x64.zip` herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Der Ordner-Build ist selbstständig und braucht keine separate .NET-Installation.
 
-**Lokale Download-Seite:** `site\index.html` im Browser öffnen – dort gibt es Vorschau, Galerie und einen direkten Download-Button für das ZIP. Im lokalen Arbeitsordner liegt der Build zusätzlich unter `dist\KlarPrototyp-0.1-win-x64.zip` und ungepackt unter `publish\KlarPrototype.exe` (nicht Teil des Git-Repositorys).
+**Lokale Download-Seite:** `docs\index.html` im Browser öffnen – dort gibt es Vorschau, Galerie und einen direkten Download-Button für das ZIP. Im lokalen Arbeitsordner liegt der Build zusätzlich unter `dist\KlarPrototyp-0.1-win-x64.zip` und ungepackt unter `publish\KlarPrototype.exe` (nicht Teil des Git-Repositorys).
 
 **Aus dem Quellcode:**
 
