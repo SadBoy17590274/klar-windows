@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Klar herunterladen · UI-Prototyp 0.1</title>
+  <meta name="description" content="Klar – der persönliche Windows-Arbeitsraum für Notizen, Kalender, Aufgaben und Projekte. UI-Prototyp herunterladen.">
+  <style>
+    :root {
+      --bg: #060606;
+      --panel: #101010;
+      --card: #131313;
+      --line: rgba(255,255,255,.085);
+      --line-strong: rgba(255,255,255,.15);
+      --text: #f6f4ef;
+      --muted: #a7a39b;
+      --faint: #77736c;
+      --ink: #0b0b0b;
+      --accent: linear-gradient(90deg, #2f7bff 0%, #ffd23e 38%, #ff7a1a 69%, #ff2e4d 100%);
+      --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(900px 540px at 82% 2%, rgba(255,122,26,.08), transparent 62%),
+        radial-gradient(760px 520px at 10% 22%, rgba(47,123,255,.08), transparent 65%),
+        var(--bg);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: #ffd23e; color: #0b0b0b; }
+
+    .shell { width: min(1180px, calc(100vw - 48px)); margin: 0 auto; }
+
+    /* ---------------------------------------------------------------- */
+    /* Kopf                                                              */
+    /* ---------------------------------------------------------------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6,6,6,.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.055);
+    }
+    .topbar-inner {
+      height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand img { width: 34px; height: 34px; border-radius: 11px; }
+    .brand strong {
+      display: block; font: 600 19px/1.05 var(--display); letter-spacing: -.02em;
+    }
+    .brand small { display: block; margin-top: 3px; color: var(--faint); font-size: 10px; letter-spacing: .01em; }
+    .topnav { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; font-weight: 500; }
+    .topnav a { transition: color .2s ease; }
+    .topnav a:hover { color: var(--text); }
+    .top-download {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 15px; border-radius: 12px;
+      background: var(--accent); color: var(--ink);
+      font-size: 12.5px; font-weight: 650;
+      box-shadow: 0 5px 20px rgba(255,122,26,.15);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .top-download:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(255,122,26,.25); }
+    .top-download svg { width: 14px; height: 14px; }
+
+    /* ---------------------------------------------------------------- */
+    /* Hero                                                              */
+    /* ---------------------------------------------------------------- */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+      align-items: center; gap: 58px;
+      padding: 82px 0 78px;
+    }
+    .hero-copy > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-copy > :nth-child(2) { animation-delay: .06s; }
+    .hero-copy > :nth-child(3) { animation-delay: .12s; }
+    .hero-copy > :nth-child(4) { animation-delay: .18s; }
+    .hero-copy > :nth-child(5) { animation-delay: .24s; }
+    .hero-copy > :nth-child(6) { animation-delay: .30s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 10.5px; font-weight: 650;
+      letter-spacing: .11em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; display: block; width: 18px; height: 3px; border-radius: 2px; background: var(--accent); }
+    h1 {
+      margin: 20px 0 0; max-width: 620px;
+      font: 600 clamp(44px, 5.6vw, 78px)/.99 var(--display);
+      letter-spacing: -.055em;
+    }
+    .gradient-text { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead {
+      margin: 24px 0 0; max-width: 540px;
+      color: var(--muted); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.65;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 31px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 22px; border-radius: 15px;
+      font-family: var(--body); font-size: 14px; font-weight: 650; cursor: pointer;
+      transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, opacity .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary {
+      border: 0; background: var(--accent); color: var(--ink);
+      box-shadow: 0 9px 30px rgba(255,122,26,.19);
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.012); box-shadow: 0 14px 40px rgba(255,122,26,.28); }
+    .btn-primary:active { transform: translateY(0) scale(.985); }
+    .btn-secondary {
+      color: var(--text); background: rgba(255,255,255,.035);
+      border: 1px solid var(--line); 
+    }
+    .btn-secondary:hover { transform: translateY(-2px); border-color: var(--line-strong); background: rgba(255,255,255,.06); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 7px 20px; margin-top: 19px; color: var(--faint); font-size: 11.5px; }
+    .meta-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .meta-row span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); }
+    .meta-row span:first-child::before { display: none; }
+    .hero-note {
+      display: flex; gap: 11px; align-items: flex-start;
+      margin-top: 30px; max-width: 480px; padding: 13px 15px;
+      background: rgba(255,255,255,.025); border: 1px solid var(--line); border-radius: 16px;
+      color: var(--muted); font-size: 12px; line-height: 1.55;
+    }
+    .hero-note svg { width: 17px; height: 17px; flex: none; margin-top: 1px; color: #ffd23e; }
+    .hero-note strong { color: var(--text); font-weight: 600; }
+
+    .hero-visual { position: relative; min-width: 0; animation: rise .85s .1s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-glow {
+      position: absolute; inset: 6% -4% -8% 1%;
+      background: var(--accent); opacity: .17; filter: blur(78px); border-radius: 999px; pointer-events: none;
+    }
+    .shot-frame {
+      position: relative; z-index: 1; padding: 9px;
+      background: #151515; border: 1px solid var(--line-strong); border-radius: 27px;
+      box-shadow: 0 38px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+      transform: rotate(.6deg);
+      transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s ease;
+    }
+    .shot-frame:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 44px 100px rgba(0,0,0,.62); }
+    .shot-frame > img { width: 100%; height: auto; aspect-ratio: 1610 / 1001; object-fit: cover; border-radius: 19px; }
+    .float-tag {
+      position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px;
+      padding: 9px 12px; border-radius: 13px;
+      background: rgba(15,15,15,.88); border: 1px solid var(--line-strong);
+      box-shadow: 0 13px 32px rgba(0,0,0,.38); backdrop-filter: blur(12px);
+      font-size: 11px; color: var(--muted); white-space: nowrap;
+      animation: float 5.5s ease-in-out infinite;
+    }
+    .float-tag strong { color: var(--text); font-weight: 600; }
+    .float-tag .swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+    .float-tag.one { top: 7%; left: -24px; animation-delay: -.7s; }
+    .float-tag.two { right: -17px; bottom: 11%; animation-delay: -2.6s; }
+    .float-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(255,122,26,.65); flex: none; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    /* ---------------------------------------------------------------- */
+    /* Merkmalsleiste                                                    */
+    /* ---------------------------------------------------------------- */
+    .feature-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin: 0 0 94px; padding: 10px; border-radius: 25px;
+      background: rgba(255,255,255,.022); border: 1px solid var(--line);
+    }
+    .mini-feature {
+      position: relative; overflow: hidden;
+      padding: 19px 19px 18px; border-radius: 17px;
+      background: linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.008));
+      border: 1px solid rgba(255,255,255,.05);
+    }
+    .mini-feature::after {
+      content: ""; position: absolute; left: 19px; right: 19px; top: 0; height: 2px;
+      background: var(--accent); opacity: .0; transition: opacity .25s ease;
+    }
+    .mini-feature:hover::after { opacity: 1; }
+    .mini-num { font: 500 10px var(--mono); letter-spacing: .06em; color: var(--faint); }
+    .mini-feature h3 { margin: 10px 0 5px; font: 600 17px var(--display); letter-spacing: -.025em; }
+    .mini-feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    section { scroll-margin-top: 90px; }
+    .section-head { max-width: 760px; margin-bottom: 35px; }
+    .section-head h2 {
+      margin: 17px 0 0; font: 600 clamp(31px, 4vw, 48px)/1.06 var(--display); letter-spacing: -.045em;
+    }
+    .section-head p { margin: 15px 0 0; max-width: 630px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+
+    /* ---------------------------------------------------------------- */
+    /* Galerie                                                           */
+    /* ---------------------------------------------------------------- */
+    .gallery-section { padding: 0 0 100px; }
+    .gallery { display: grid; grid-template-columns: 1.35fr .9fr .9fr; gap: 15px; }
+    .gallery figure {
+      margin: 0; overflow: hidden; border-radius: 22px; background: #111;
+      border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.24);
+      transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
+    }
+    .gallery figure:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 26px 60px rgba(0,0,0,.35); }
+    .gallery figure.wide { grid-column: span 2; }
+    .gallery .image-wrap { overflow: hidden; background: #0d0d0d; }
+    .gallery img { width: 100%; height: auto; aspect-ratio: 1610/1001; object-fit: cover; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+    .gallery figure:hover img { transform: scale(1.025); }
+    .gallery figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 17px 15px; }
+    .gallery figcaption strong { font: 600 13px var(--body); }
+    .gallery figcaption span { color: var(--faint); font-size: 11px; text-align: right; }
+    .gallery .tall img { aspect-ratio: 1610/1001; }
+    .gallery .span-one { grid-column: span 1; }
+    .gallery .span-two { grid-column: span 2; }
+    .gallery .span-three { grid-column: span 3; }
+
+    /* ---------------------------------------------------------------- */
+    /* Download                                                          */
+    /* ---------------------------------------------------------------- */
+    .download-section { padding: 0 0 96px; }
+    .download-card {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .72fr); gap: 38px;
+      padding: 40px;
+      background:
+        radial-gradient(680px 320px at 100% 0%, rgba(255,122,26,.11), transparent 68%),
+        linear-gradient(145deg, #161616, #0f0f0f);
+      border: 1px solid var(--line-strong); border-radius: 30px;
+      box-shadow: 0 35px 90px rgba(0,0,0,.32);
+    }
+    .download-card::before {
+      content: ""; position: absolute; left: 40px; right: 40px; top: 0; height: 3px;
+      border-radius: 0 0 3px 3px; background: var(--accent);
+    }
+    .download-card h2 { margin: 15px 0 0; font: 600 clamp(32px, 4vw, 48px)/1.04 var(--display); letter-spacing: -.045em; }
+    .download-card .big-copy { margin: 15px 0 0; max-width: 590px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .checklist { display: grid; gap: 10px; margin: 23px 0 28px; padding: 0; list-style: none; color: #d6d2ca; font-size: 13px; }
+    .checklist li { display: flex; gap: 10px; align-items: center; }
+    .checklist li::before {
+      content: ""; width: 17px; height: 17px; flex: none; border-radius: 50%;
+      background: var(--accent);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5 9-11' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l5 5 9-11' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+    }
+    .download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; }
+    .download-actions .file-meta { color: var(--faint); font-size: 11.5px; line-height: 1.45; }
+    .download-actions .file-meta strong { display: block; color: var(--muted); font-weight: 500; }
+    .download-footnote { margin: 17px 0 0; color: var(--faint); font-size: 11.5px; }
+    .download-footnote a { color: var(--muted); text-decoration: underline; text-decoration-color: rgba(255,255,255,.2); text-underline-offset: 3px; }
+    .download-footnote a:hover { color: var(--text); }
+
+    .steps {
+      align-self: stretch; display: flex; flex-direction: column;
+      padding: 22px; border-radius: 21px; background: rgba(0,0,0,.26); border: 1px solid var(--line);
+    }
+    .steps h3 { margin: 0 0 16px; font: 600 15px var(--display); letter-spacing: -.015em; }
+    .step { display: grid; grid-template-columns: 28px 1fr; column-gap: 11px; row-gap: 2px; align-items: start; }
+    .step + .step { margin-top: 14px; }
+    .step-num {
+      display: grid; place-items: center; width: 25px; height: 25px; border-radius: 9px;
+      background: rgba(255,255,255,.06); border: 1px solid var(--line);
+      color: var(--muted); font: 500 10px var(--mono);
+      grid-column: 1; grid-row: 1 / span 2; align-self: start;
+    }
+    .step strong { grid-column: 2; grid-row: 1; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+    .step span:not(.step-num) { grid-column: 2; grid-row: 2; color: var(--faint); font-size: 11px; line-height: 1.5; }
+    .prototype-note {
+      margin-top: auto; padding-top: 19px;
+      border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 11.5px; line-height: 1.6;
+    }
+    .prototype-note strong { display: block; margin-bottom: 4px; color: var(--text); font-weight: 600; }
+    .prototype-note code { font-family: var(--mono); color: #d6d2ca; font-size: 10.5px; }
+
+    /* ---------------------------------------------------------------- */
+    /* Fuß                                                               */
+    /* ---------------------------------------------------------------- */
+    footer { padding: 22px 0 34px; border-top: 1px solid rgba(255,255,255,.055); color: var(--faint); font-size: 11.5px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+    .footer-brand img { width: 21px; height: 21px; border-radius: 7px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ---------------------------------------------------------------- */
+    /* Scroll-Reveal                                                     */
+    /* ---------------------------------------------------------------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s cubic-bezier(.2,.8,.2,1), transform .65s cubic-bezier(.2,.8,.2,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal:nth-child(2) { transition-delay: .06s; }
+    .reveal:nth-child(3) { transition-delay: .12s; }
+    .reveal:nth-child(4) { transition-delay: .18s; }
+    .reveal:nth-child(5) { transition-delay: .24s; }
+    .reveal:nth-child(6) { transition-delay: .30s; }
+    .reveal:nth-child(7) { transition-delay: .36s; }
+
+    /* ---------------------------------------------------------------- */
+    /* Responsiv                                                         */
+    /* ---------------------------------------------------------------- */
+    @media (max-width: 1040px) {
+      .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 55px; }
+      .hero-copy { max-width: 720px; }
+      .hero-visual { max-width: 800px; }
+      .feature-strip { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery figure.wide { grid-column: span 2; }
+      .gallery .span-three { grid-column: span 2; }
+      .download-card { grid-template-columns: 1fr; padding: 30px; }
+      .download-card::before { left: 30px; right: 30px; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 30px, 1180px); }
+      .topbar-inner { height: 63px; gap: 10px; }
+      .brand small { display: none; }
+      .topnav a:not(.top-download) { display: none; }
+      .top-download { padding: 8px 11px; font-size: 11.5px; }
+      .hero { padding: 43px 0 55px; gap: 34px; }
+      h1 { font-size: clamp(42px, 13vw, 64px); }
+      .float-tag { display: none; }
+      .shot-frame { padding: 5px; border-radius: 18px; }
+      .shot-frame > img { border-radius: 13px; }
+      .feature-strip { grid-template-columns: 1fr 1fr; margin-bottom: 62px; padding: 7px; gap: 7px; border-radius: 19px; }
+      .mini-feature { padding: 14px 12px; border-radius: 13px; }
+      .mini-feature h3 { font-size: 14px; }
+      .mini-feature p { font-size: 11px; }
+      .gallery { grid-template-columns: 1fr; gap: 13px; }
+      .gallery figure.wide, .gallery .span-three, .gallery .span-one, .gallery .span-two { grid-column: span 1; }
+      .gallery figcaption { padding: 12px 14px; }
+      .section-head { margin-bottom: 25px; }
+      .gallery-section { padding-bottom: 68px; }
+      .download-card { padding: 25px 19px 20px; border-radius: 24px; gap: 26px; }
+      .download-card::before { left: 24px; right: 24px; }
+      .download-actions { align-items: flex-start; flex-direction: column; }
+      .download-actions .btn { width: 100%; }
+      .steps { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Klar – nach oben">
+        <img src="assets/klar-icon.png" alt="">
+        <span><strong>Klar</strong><small>Dein persönlicher Raum</small></span>
+      </a>
+      <nav class="topnav" aria-label="Seitennavigation">
+        <a href="#ansichten">Ansichten</a>
+        <a href="#download">Download</a>
+        <a class="top-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.1.0/KlarPrototyp-0.1-win-x64.zip" download="KlarPrototyp-0.1-win-x64.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
+          Herunterladen
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">UI-Prototyp 0.1 · Windows</span>
+        <h1 id="hero-title">Alles im Blick.<br><span class="gradient-text">Nichts im Weg.</span></h1>
+        <p class="lead">Klar ist dein ruhiger Arbeitsraum für Notizen, Termine, Aufgaben und Projekte. Tiefes Schwarz, warmes Licht und ein einziger Farbverlauf – alles dort, wo du es brauchst.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.1.0/KlarPrototyp-0.1-win-x64.zip" download="KlarPrototyp-0.1-win-x64.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
+            <span class="js-download-label">App herunterladen</span>
+          </a>
+          <a class="btn btn-secondary" href="#ansichten">Oberfläche ansehen</a>
+        </div>
+        <div class="meta-row">
+          <span>Windows 10 / 11 · 64 Bit</span>
+          <span>ca. 60 MB</span>
+          <span>selbstständig, ohne Installation</span>
+        </div>
+        <div class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>
+          <span><strong>Ehrlicher Prototyp:</strong> Die komplette Oberfläche ist fertig und bedienbar. Daten werden noch nicht gespeichert – das kommt mit der echten App nach deiner Freigabe.</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Vorschau der App im Dunkelmodus">
+        <div class="hero-glow"></div>
+        <div class="shot-frame">
+          <img src="assets/01-heute-dunkel.webp" alt="Klar im Dunkelmodus mit der Heute-Ansicht, sechs Karten und schwebender Sidebar" width="1610" height="1001">
+        </div>
+        <div class="float-tag one"><span class="swatch"></span><strong>Tiefes Schwarz</strong> · kein Blauschwarz</div>
+        <div class="float-tag two"><span class="dot"></span><strong>Ein Verlauf</strong> für alle Akzente</div>
+      </div>
+    </section>
+
+    <section class="shell" aria-label="Highlights">
+      <div class="feature-strip">
+        <article class="mini-feature">
+          <span class="mini-num">01</span>
+          <h3>Heute</h3>
+          <p>Termine, fällige Aufgaben und angepinnte Notizen auf einen Blick.</p>
+        </article>
+        <article class="mini-feature">
+          <span class="mini-num">02</span>
+          <h3>Kalender</h3>
+          <p>Klassische Monatsansicht mit gerichtetem Blättern und Wochenbeginn nach Wahl.</p>
+        </article>
+        <article class="mini-feature">
+          <span class="mini-num">03</span>
+          <h3>Notizen &amp; Tasks</h3>
+          <p>Gedanken festhalten, Schritte abhaken, Fortschritt sehen.</p>
+        </article>
+        <article class="mini-feature">
+          <span class="mini-num">04</span>
+          <h3>Projekte &amp; Dateien</h3>
+          <p>Ideen mit Status und Fortschritt, Ordner in der schwebenden Sidebar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ansichten" class="gallery-section shell" aria-labelledby="gallery-title">
+      <div class="section-head reveal">
+        <span class="eyebrow">Einblicke</span>
+        <h2 id="gallery-title">Die Oberfläche,<br>bevor die Logik kommt.</h2>
+        <p>Jede Ansicht folgt demselben Rhythmus: große, weiche Karten, klare Typografie und ein Akzentverlauf, der sich durch die ganze App zieht.</p>
+      </div>
+      <div class="gallery">
+        <figure class="wide reveal">
+          <div class="image-wrap"><img src="assets/02-kalender-dunkel.webp" alt="Kalenderansicht im Dunkelmodus" loading="lazy" width="1610" height="1001"></div>
+          <figcaption><strong>Kalender</strong><span>Monatsansicht · Heute-Kreis im Verlauf</span></figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="image-wrap"><img src="assets/03-notizen-dunkel.webp" alt="Notizen als Kartenraster im Dunkelmodus" loading="lazy" width="1610" height="1001"></div>
+          <figcaption><strong>Notizen</strong><span>Angepinnt &amp; griffbereit</span></figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="image-wrap"><img src="assets/04-tasks-dunkel.webp" alt="Tasks mit Fortschritt und Abhak-Animation" loading="lazy" width="1610" height="1001"></div>
+          <figcaption><strong>Tasks</strong><span>Fortschritt, der sichtbar wird</span></figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="image-wrap"><img src="assets/09-einstellungen-hell.webp" alt="Einstellungen im Hellmodus mit Darstellung und Themewahl" loading="lazy" width="1610" height="1001"></div>
+          <figcaption><strong>Einstellungen</strong><span>Hell &amp; Dunkel direkt umschaltbar</span></figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="image-wrap"><img src="assets/10-heute-hell.webp" alt="Heute-Ansicht im hellen Modus" loading="lazy" width="1610" height="1001"></div>
+          <figcaption><strong>Heute · Hellmodus</strong><span>Warmes Papier statt kaltem Weiß</span></figcaption>
+        </figure>
+        <figure class="span-two reveal">
+          <div class="image-wrap"><img src="assets/12-suche.webp" alt="Suche mit Treffern aus allen Bereichen" loading="lazy" width="1610" height="1001"></div>
+          <figcaption><strong>Schnell gefunden</strong><span>Die Lupe öffnet die Suche · Klick außerhalb schließt sie wieder</span></figcaption>
+        </figure>
+        <figure class="span-three reveal">
+          <div class="image-wrap"><img src="assets/14-sidebar-komprimiert.webp" alt="Komprimierte Sidebar als schmale Icon-Leiste" loading="lazy" width="1610" height="1001"></div>
+          <figcaption><strong>Mehr Platz für das Wesentliche</strong><span>Die Sidebar wird zur schmalen Icon-Leiste · Dateiordner verschwinden dabei</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="download" class="download-section shell" aria-labelledby="download-title">
+      <div class="download-card reveal">
+        <div>
+          <span class="eyebrow">Download</span>
+          <h2 id="download-title">Bereit zum Ausprobieren?</h2>
+          <p class="big-copy">Hol dir den UI-Prototyp auf deinen PC und klicke dich durch alle Ansichten, Animationen, den Hellmodus und die Suche.</p>
+          <ul class="checklist">
+            <li>Selbstständige Windows-App für Windows 10 und 11 (64 Bit)</li>
+            <li>Alle Ansichten, Suche, Einstellungen und Dialoge enthalten</li>
+            <li>Kein Konto, keine Installation, keine Cloud</li>
+          </ul>
+          <div class="download-actions">
+            <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.1.0/KlarPrototyp-0.1-win-x64.zip" download="KlarPrototyp-0.1-win-x64.zip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
+              <span class="js-download-label">App herunterladen</span>
+            </a>
+            <div class="file-meta"><strong>KlarPrototyp-0.1-win-x64.zip</strong>ca. 60 MB · ZIP · 64 Bit</div>
+          </div>
+          <p class="download-footnote">Der Download startet direkt. Falls dein Browser nachfragt: einfach „Behalten“ wählen. <a href="https://github.com/SadBoy17590274/klar-windows#readme" target="_blank" rel="noopener">Projektübersicht öffnen</a></p>
+        </div>
+
+        <aside class="steps" aria-label="So startest du den Prototyp">
+          <h3>So startest du</h3>
+          <div class="step">
+            <span class="step-num">01</span>
+            <strong>ZIP herunterladen</strong>
+            <span>ca. 60 MB – der Download beginnt mit einem Klick.</span>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <strong>Ordner entpacken</strong>
+            <span>Rechtsklick auf die ZIP → „Alle extrahieren …“</span>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <strong>KlarPrototype.exe starten</strong>
+            <span>Doppelklick – fertig. Es wird nichts installiert.</span>
+          </div>
+          <div class="prototype-note">
+            <strong>Was der Prototyp noch nicht kann</strong>
+            Echte Speicherung, Anlegen/Bearbeiten/Löschen und der In-App-Updater folgen im nächsten Schritt. Die Beispieldaten und Einstellungen leben nur, solange das Fenster geöffnet ist.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span class="footer-brand"><img src="assets/klar-icon.png" alt="">Klar · UI-Prototyp 0.1</span>
+      <span class="footer-links">
+        <a href="#ansichten">Ansichten</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/SadBoy17590274/klar-windows#readme" target="_blank" rel="noopener">Projektübersicht</a>
+      </span>
+      <span>Für Windows gebaut · bleibt auf deinem Gerät</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              observer.unobserve(entry.target);
+            }
+          }
+        }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add("in"));
+      }
+
+      document.querySelectorAll(".js-download").forEach((button) => {
+        button.addEventListener("click", () => {
+          const label = button.querySelector(".js-download-label");
+          if (!label) return;
+          const original = label.textContent;
+          label.textContent = "Download gestartet";
+          window.setTimeout(() => { label.textContent = original; }, 4200);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

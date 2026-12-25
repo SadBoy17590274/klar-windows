@@ -1,0 +1,40 @@
+<UserControl x:Class="KlarPrototype.Views.FilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:KlarPrototype.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <controls:PageHeader x:Name="Header" Grid.Row="0"
+                             Eyebrow="DEINE ABLAGE"
+                             Title="Persönlich"
+                             Subtitle="6 Dateien · übersichtlich an einem Ort.">
+            <controls:PageHeader.Actions>
+                <Button Style="{StaticResource PrimaryButtonStyle}" Click="NewFile_Click"
+                        controls:Motion.HoverRotate="22" AutomationProperties.Name="Datei hinzufügen">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
+                                  Foreground="{StaticResource OnAccentBrush}" Tag="rotate-icon"/>
+                        <TextBlock Text="Datei" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
+
+        <ItemsControl x:Name="FilesList" Grid.Row="1" Margin="-8" Focusable="False">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="3" Rows="2"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <controls:FileCard Margin="8" OpenRequested="FileCard_OpenRequested"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>

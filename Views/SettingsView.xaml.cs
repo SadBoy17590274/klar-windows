@@ -1,0 +1,182 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using KlarPrototype.Models;
+
+namespace KlarPrototype.Views;
+
+public partial class SettingsView : UserControl
+{
+    private bool _loading = true;
+    private SettingsCategory _currentCategory = SettingsCategory.Appearance;
+
+    public SettingsView()
+    {
+        InitializeComponent();
+        SyncAllFromState();
+        _loading = false;
+        ShowCategory(AppState.SettingsCategory, false);
+    }
+
+    private MainWindow? Host => Window.GetWindow(this) as MainWindow;
+
+    private FrameworkElement ActivePanel => _currentCategory switch
+    {
+        SettingsCategory.Appearance => AppearancePanel,
+        SettingsCategory.General => GeneralPanel,
+        SettingsCategory.Calendar => CalendarPanel,
+        _ => DataPanel
+    };
+
+    /// <summary>Übernimmt Änderungen, die über globale Tastenkürzel ausgelöst wurden.</summary>
+    public void SyncFromAppState() => SyncAllFromState();
+
+    public void ShowCategory(SettingsCategory category, bool animate = true)
+    {
+        _currentCategory = category;
+        AppState.SettingsCategory = category;
+
+        AppearancePanel.Visibility = category == SettingsCategory.Appearance ? Visibility.Visible : Visibility.Collapsed;
+        GeneralPanel.Visibility = category == SettingsCategory.General ? Visibility.Visible : Visibility.Collapsed;
+        CalendarPanel.Visibility = category == SettingsCategory.Calendar ? Visibility.Visible : Visibility.Collapsed;
+        DataPanel.Visibility = category == SettingsCategory.Data ? Visibility.Visible : Visibility.Collapsed;
+
+        switch (category)
+        {
+            case SettingsCategory.Appearance:
+                Header.Title = "Darstellung";
+                Header.Subtitle = "So fühlt sich Klar für dich an.";
+                break;
+            case SettingsCategory.General:
+                Header.Title = "Allgemein";
+                Header.Subtitle = "Die kleinen Grundeinstellungen für deinen Arbeitsraum.";
+                break;
+            case SettingsCategory.Calendar:
+                Header.Title = "Kalender";
+                Header.Subtitle = "Wie dein Kalender denkt und sich zeigt.";
+                break;
+            case SettingsCategory.Data:
+                Header.Title = "Daten";
+                Header.Subtitle = "Alles, was du hier anlegst, bleibt auf diesem Gerät.";
+                break;
+        }
+
+        if (animate)
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => Host?.PlayReveal(ActivePanel)));
+        }
+    }
+
+    private void SyncAllFromState()
+    {
+        _loading = true;
+        DarkOption.IsChecked = ThemeManager.Current == ThemeMode.Dark;
+        LightOption.IsChecked = ThemeManager.Current == ThemeMode.Light;
+        AnimationSwitch.IsChecked = AppState.AnimationsEnabled;
+        HintsSwitch.IsChecked = AppState.HintsEnabled;
+        SyncWeekRadiosInternal();
+        StartTodayOption.IsChecked = AppState.StartOnToday;
+        StartCalendarOption.IsChecked = !AppState.StartOnToday;
+        WorkspaceNameBox.Text = AppState.WorkspaceName;
+        RemindersSwitch.IsChecked = AppState.CalendarReminders;
+        HolidaysSwitch.IsChecked = AppState.CalendarHolidays;
+        UpdateStateLabels();
+        _loading = false;
+    }
+
+    private void SyncWeekRadiosInternal()
+    {
+        var monday = AppState.WeekStart == DayOfWeek.Monday;
+        WeekMondayAppearance.IsChecked = monday;
+        WeekSundayAppearance.IsChecked = !monday;
+        WeekMondayCalendar.IsChecked = monday;
+        WeekSundayCalendar.IsChecked = !monday;
+    }
+
+    private void SyncWeekRadios()
+    {
+        var wasLoading = _loading;
+        _loading = true;
+        SyncWeekRadiosInternal();
+        _loading = wasLoading;
+    }
+
+    private void UpdateStateLabels()
+    {
+        AnimationStateText.Text = AppState.AnimationsEnabled ? "An" : "Aus";
+        HintsStateText.Text = AppState.HintsEnabled ? "An" : "Aus";
+        RemindersStateText.Text = AppState.CalendarReminders ? "An" : "Aus";
+        HolidaysStateText.Text = AppState.CalendarHolidays ? "An" : "Aus";
+    }
+
+    private void DarkOption_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.IsDark = true;
+        ThemeManager.Apply(ThemeMode.Dark);
+    }
+
+    private void LightOption_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.IsDark = false;
+        ThemeManager.Apply(ThemeMode.Light);
+    }
+
+    private void AnimationSwitch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.AnimationsEnabled = AnimationSwitch.IsChecked == true;
+        UpdateStateLabels();
+    }
+
+    private void HintsSwitch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.HintsEnabled = HintsSwitch.IsChecked == true;
+        UpdateStateLabels();
+    }
+
+    private void WeekStart_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_loading || sender is not FrameworkElement { Tag: string tag }) return;
+        var next = tag == "Sunday" ? DayOfWeek.Sunday : DayOfWeek.Monday;
+        if (AppState.WeekStart == next) return;
+        AppState.WeekStart = next;
+        SyncWeekRadios();
+    }
+
+    private void StartView_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_loading || sender is not FrameworkElement { Tag: string tag }) return;
+        var today = tag == "Today";
+        if (AppState.StartOnToday == today) return;
+        AppState.StartOnToday = today;
+        _loading = true;
+        StartTodayOption.IsChecked = today;
+        StartCalendarOption.IsChecked = !today;
+        _loading = false;
+    }
+
+    private void WorkspaceNameBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.WorkspaceName = WorkspaceNameBox.Text;
+    }
+
+    private void RemindersSwitch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.CalendarReminders = RemindersSwitch.IsChecked == true;
+        UpdateStateLabels();
+    }
+
+    private void HolidaysSwitch_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.CalendarHolidays = HolidaysSwitch.IsChecked == true;
+        UpdateStateLabels();
+    }
+
+    private void Reset_Click(object sender, RoutedEventArgs e) => Host?.OpenResetDialog();
+}

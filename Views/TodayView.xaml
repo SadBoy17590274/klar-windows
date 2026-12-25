@@ -1,0 +1,55 @@
+<UserControl x:Class="KlarPrototype.Views.TodayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:KlarPrototype.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <controls:PageHeader Grid.Row="0"
+                             Eyebrow="DEIN TAG"
+                             Title="Heute"
+                             Subtitle="Alles, was heute wichtig ist – und ein bisschen Luft dazwischen.">
+            <controls:PageHeader.Actions>
+                <Button Style="{StaticResource PrimaryButtonStyle}" Click="QuickAdd_Click"
+                        controls:Motion.HoverRotate="22"
+                        AutomationProperties.Name="Neuen Eintrag anlegen">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
+                                  Foreground="{StaticResource OnAccentBrush}" Tag="rotate-icon"/>
+                        <TextBlock Text="Eintrag" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </controls:PageHeader.Actions>
+        </controls:PageHeader>
+
+        <Grid Grid.Row="1" Margin="-8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <UniformGrid Grid.Row="0" Columns="3" Rows="1">
+                <controls:NextEventCard Margin="8" DataContext="{Binding NextEvent}"
+                                        OpenRequested="NextEventCard_OpenRequested"/>
+                <controls:DayTimelineCard Margin="8" DataContext="{Binding}"/>
+                <controls:TodayTasksCard Margin="8" DataContext="{Binding}"/>
+            </UniformGrid>
+
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding PinnedNotes}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" Rows="1"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:NoteCard Margin="8" OpenRequested="NoteCard_OpenRequested"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+    </Grid>
+</UserControl>
