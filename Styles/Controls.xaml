@@ -702,7 +702,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="GradientProgressStyle" TargetType="ProgressBar">
+    <Style x:Key="AccentProgressStyle" TargetType="ProgressBar">
         <Setter Property="Height" Value="7"/>
         <Setter Property="Background" Value="{DynamicResource InputBgBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>

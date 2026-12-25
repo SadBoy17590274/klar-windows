@@ -99,7 +99,7 @@
                     <!-- Hauptnavigation mit gleitender Markierung -->
                     <Canvas x:Name="NavCanvas" Grid.Row="2" Height="254" Margin="0,17,0,0">
                         <Border x:Name="NavIndicator" Canvas.Left="0" Canvas.Top="9" Width="4" Height="28"
-                                CornerRadius="2" Background="{StaticResource AccentBrushVertical}" Panel.ZIndex="10">
+                                CornerRadius="2" Background="{StaticResource AccentBrush}" Panel.ZIndex="10">
                             <Border.RenderTransform>
                                 <TranslateTransform x:Name="NavIndicatorTransform" Y="0"/>
                             </Border.RenderTransform>

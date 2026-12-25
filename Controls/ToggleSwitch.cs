@@ -2,7 +2,7 @@ using System.Windows.Controls.Primitives;
 
 namespace KlarPrototype.Controls;
 
-/// <summary>Schalter mit Gradientenspur; das Aussehen liegt in Styles/Controls.xaml.</summary>
+/// <summary>Schalter mit einfarbiger Akzent-Spur; das Aussehen liegt in Styles/Controls.xaml.</summary>
 public sealed class ToggleSwitch : ToggleButton
 {
     static ToggleSwitch()

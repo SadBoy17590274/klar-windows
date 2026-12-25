@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Klar herunterladen · UI-Prototyp 0.1</title>
+  <title>Klar herunterladen · UI-Prototyp 0.2</title>
+  <link rel="icon" type="image/png" href="assets/klar-icon.png">
   <meta name="description" content="Klar – der persönliche Windows-Arbeitsraum für Notizen, Kalender, Aufgaben und Projekte. UI-Prototyp herunterladen.">
   <style>
     :root {
@@ -17,7 +18,8 @@
       --muted: #a7a39b;
       --faint: #77736c;
       --ink: #0b0b0b;
-      --accent: linear-gradient(90deg, #2f7bff 0%, #ffd23e 38%, #ff7a1a 69%, #ff2e4d 100%);
+      --accent: #d65a1e;
+      --accent-soft: rgba(214,90,30,.16);
       --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
       --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
       --mono: "Cascadia Mono", Consolas, monospace;
@@ -29,10 +31,7 @@
       margin: 0;
       min-width: 320px;
       color: var(--text);
-      background:
-        radial-gradient(900px 540px at 82% 2%, rgba(255,122,26,.08), transparent 62%),
-        radial-gradient(760px 520px at 10% 22%, rgba(47,123,255,.08), transparent 65%),
-        var(--bg);
+      background: var(--bg);
       font-family: var(--body);
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
@@ -40,7 +39,7 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
     button, a { -webkit-tap-highlight-color: transparent; }
-    ::selection { background: #ffd23e; color: #0b0b0b; }
+    ::selection { background: var(--accent); color: var(--ink); }
 
     .shell { width: min(1180px, calc(100vw - 48px)); margin: 0 auto; }
 
@@ -71,10 +70,10 @@
       padding: 9px 15px; border-radius: 12px;
       background: var(--accent); color: var(--ink);
       font-size: 12.5px; font-weight: 650;
-      box-shadow: 0 5px 20px rgba(255,122,26,.15);
+      box-shadow: 0 5px 20px var(--accent-soft);
       transition: transform .2s ease, box-shadow .2s ease;
     }
-    .top-download:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(255,122,26,.25); }
+    .top-download:hover { transform: translateY(-1px); box-shadow: 0 8px 26px var(--accent-soft); }
     .top-download svg { width: 14px; height: 14px; }
 
     /* ---------------------------------------------------------------- */
@@ -104,7 +103,7 @@
       font: 600 clamp(44px, 5.6vw, 78px)/.99 var(--display);
       letter-spacing: -.055em;
     }
-    .gradient-text { background: var(--accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .accent-text { color: var(--accent); }
     .lead {
       margin: 24px 0 0; max-width: 540px;
       color: var(--muted); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.65;
@@ -119,9 +118,9 @@
     .btn svg { width: 18px; height: 18px; flex: none; }
     .btn-primary {
       border: 0; background: var(--accent); color: var(--ink);
-      box-shadow: 0 9px 30px rgba(255,122,26,.19);
+      box-shadow: 0 9px 30px var(--accent-soft);
     }
-    .btn-primary:hover { transform: translateY(-2px) scale(1.012); box-shadow: 0 14px 40px rgba(255,122,26,.28); }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.012); box-shadow: 0 14px 40px var(--accent-soft); }
     .btn-primary:active { transform: translateY(0) scale(.985); }
     .btn-secondary {
       color: var(--text); background: rgba(255,255,255,.035);
@@ -138,14 +137,10 @@
       background: rgba(255,255,255,.025); border: 1px solid var(--line); border-radius: 16px;
       color: var(--muted); font-size: 12px; line-height: 1.55;
     }
-    .hero-note svg { width: 17px; height: 17px; flex: none; margin-top: 1px; color: #ffd23e; }
+    .hero-note svg { width: 17px; height: 17px; flex: none; margin-top: 1px; color: var(--accent); }
     .hero-note strong { color: var(--text); font-weight: 600; }
 
     .hero-visual { position: relative; min-width: 0; animation: rise .85s .1s cubic-bezier(.2,.8,.2,1) both; }
-    .hero-glow {
-      position: absolute; inset: 6% -4% -8% 1%;
-      background: var(--accent); opacity: .17; filter: blur(78px); border-radius: 999px; pointer-events: none;
-    }
     .shot-frame {
       position: relative; z-index: 1; padding: 9px;
       background: #151515; border: 1px solid var(--line-strong); border-radius: 27px;
@@ -167,7 +162,7 @@
     .float-tag .swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
     .float-tag.one { top: 7%; left: -24px; animation-delay: -.7s; }
     .float-tag.two { right: -17px; bottom: 11%; animation-delay: -2.6s; }
-    .float-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(255,122,26,.65); flex: none; }
+    .float-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
     @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 
     /* ---------------------------------------------------------------- */
@@ -181,7 +176,7 @@
     .mini-feature {
       position: relative; overflow: hidden;
       padding: 19px 19px 18px; border-radius: 17px;
-      background: linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,.008));
+      background: #101010;
       border: 1px solid rgba(255,255,255,.05);
     }
     .mini-feature::after {
@@ -231,9 +226,7 @@
       position: relative; overflow: hidden;
       display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, .72fr); gap: 38px;
       padding: 40px;
-      background:
-        radial-gradient(680px 320px at 100% 0%, rgba(255,122,26,.11), transparent 68%),
-        linear-gradient(145deg, #161616, #0f0f0f);
+      background: #101010;
       border: 1px solid var(--line-strong); border-radius: 30px;
       box-shadow: 0 35px 90px rgba(0,0,0,.32);
     }
@@ -360,7 +353,7 @@
       <nav class="topnav" aria-label="Seitennavigation">
         <a href="#ansichten">Ansichten</a>
         <a href="#download">Download</a>
-        <a class="top-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.1.0/KlarPrototyp-0.1-win-x64.zip" download="KlarPrototyp-0.1-win-x64.zip">
+        <a class="top-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.2.0/KlarPrototyp-0.2-win-x64.zip" download="KlarPrototyp-0.2-win-x64.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
           Herunterladen
         </a>
@@ -371,11 +364,11 @@
   <main id="top">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow">UI-Prototyp 0.1 · Windows</span>
-        <h1 id="hero-title">Alles im Blick.<br><span class="gradient-text">Nichts im Weg.</span></h1>
-        <p class="lead">Klar ist dein ruhiger Arbeitsraum für Notizen, Termine, Aufgaben und Projekte. Tiefes Schwarz, warmes Licht und ein einziger Farbverlauf – alles dort, wo du es brauchst.</p>
+        <span class="eyebrow">UI-Prototyp 0.2 · Windows</span>
+        <h1 id="hero-title">Alles im Blick.<br><span class="accent-text">Nichts im Weg.</span></h1>
+        <p class="lead">Klar ist dein ruhiger Arbeitsraum für Notizen, Termine, Aufgaben und Projekte. Tiefes Schwarz, warmes Licht und ein einziger Akzentton – alles dort, wo du es brauchst.</p>
         <div class="cta-row">
-          <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.1.0/KlarPrototyp-0.1-win-x64.zip" download="KlarPrototyp-0.1-win-x64.zip">
+          <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.2.0/KlarPrototyp-0.2-win-x64.zip" download="KlarPrototyp-0.2-win-x64.zip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
             <span class="js-download-label">App herunterladen</span>
           </a>
@@ -393,12 +386,11 @@
       </div>
 
       <div class="hero-visual" aria-label="Vorschau der App im Dunkelmodus">
-        <div class="hero-glow"></div>
         <div class="shot-frame">
           <img src="assets/01-heute-dunkel.webp" alt="Klar im Dunkelmodus mit der Heute-Ansicht, sechs Karten und schwebender Sidebar" width="1610" height="1001">
         </div>
         <div class="float-tag one"><span class="swatch"></span><strong>Tiefes Schwarz</strong> · kein Blauschwarz</div>
-        <div class="float-tag two"><span class="dot"></span><strong>Ein Verlauf</strong> für alle Akzente</div>
+        <div class="float-tag two"><span class="dot"></span><strong>Ein Akzentton</strong> für alle Akzente</div>
       </div>
     </section>
 
@@ -431,12 +423,12 @@
       <div class="section-head reveal">
         <span class="eyebrow">Einblicke</span>
         <h2 id="gallery-title">Die Oberfläche,<br>bevor die Logik kommt.</h2>
-        <p>Jede Ansicht folgt demselben Rhythmus: große, weiche Karten, klare Typografie und ein Akzentverlauf, der sich durch die ganze App zieht.</p>
+        <p>Jede Ansicht folgt demselben Rhythmus: große, weiche Karten, klare Typografie und ein Terrakotta-Akzent, der sich durch die ganze App zieht.</p>
       </div>
       <div class="gallery">
         <figure class="wide reveal">
           <div class="image-wrap"><img src="assets/02-kalender-dunkel.webp" alt="Kalenderansicht im Dunkelmodus" loading="lazy" width="1610" height="1001"></div>
-          <figcaption><strong>Kalender</strong><span>Monatsansicht · Heute-Kreis im Verlauf</span></figcaption>
+          <figcaption><strong>Kalender</strong><span>Monatsansicht · Heute-Kreis in Terrakotta</span></figcaption>
         </figure>
         <figure class="reveal">
           <div class="image-wrap"><img src="assets/03-notizen-dunkel.webp" alt="Notizen als Kartenraster im Dunkelmodus" loading="lazy" width="1610" height="1001"></div>
@@ -477,11 +469,11 @@
             <li>Kein Konto, keine Installation, keine Cloud</li>
           </ul>
           <div class="download-actions">
-            <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.1.0/KlarPrototyp-0.1-win-x64.zip" download="KlarPrototyp-0.1-win-x64.zip">
+            <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v0.2.0/KlarPrototyp-0.2-win-x64.zip" download="KlarPrototyp-0.2-win-x64.zip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
               <span class="js-download-label">App herunterladen</span>
             </a>
-            <div class="file-meta"><strong>KlarPrototyp-0.1-win-x64.zip</strong>ca. 60 MB · ZIP · 64 Bit</div>
+            <div class="file-meta"><strong>KlarPrototyp-0.2-win-x64.zip</strong>ca. 60 MB · ZIP · 64 Bit</div>
           </div>
           <p class="download-footnote">Der Download startet direkt. Falls dein Browser nachfragt: einfach „Behalten“ wählen. <a href="https://github.com/SadBoy17590274/klar-windows#readme" target="_blank" rel="noopener">Projektübersicht öffnen</a></p>
         </div>
@@ -514,7 +506,7 @@
 
   <footer>
     <div class="shell footer-inner">
-      <span class="footer-brand"><img src="assets/klar-icon.png" alt="">Klar · UI-Prototyp 0.1</span>
+      <span class="footer-brand"><img src="assets/klar-icon.png" alt="">Klar · UI-Prototyp 0.2</span>
       <span class="footer-links">
         <a href="#ansichten">Ansichten</a>
         <a href="#download">Download</a>

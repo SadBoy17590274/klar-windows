@@ -39,7 +39,7 @@
                                Foreground="{DynamicResource TextSecondaryBrush}"/>
                 </Grid>
                 <ProgressBar Value="{Binding Progress}" Minimum="0" Maximum="100"
-                             Style="{StaticResource GradientProgressStyle}" Margin="0,7,0,0"/>
+                             Style="{StaticResource AccentProgressStyle}" Margin="0,7,0,0"/>
                 <TextBlock Text="{Binding NextStep, StringFormat='Nächster Schritt · {0}'}"
                            Style="{StaticResource SmallTextStyle}" Margin="0,10,0,0"
                            TextTrimming="CharacterEllipsis"/>

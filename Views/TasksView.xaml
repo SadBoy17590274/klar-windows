@@ -22,7 +22,7 @@
                             <TextBlock Tag="SummaryText" Text="4 von 6 erledigt"
                                        FontFamily="{StaticResource TextFont}" FontSize="12.5" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                            <ProgressBar Tag="SummaryProgress" Style="{StaticResource GradientProgressStyle}"
+                            <ProgressBar Tag="SummaryProgress" Style="{StaticResource AccentProgressStyle}"
                                          Width="84" Height="7" Margin="12,0,0,0" Minimum="0" Maximum="100"
                                          VerticalAlignment="Center"/>
                         </StackPanel>

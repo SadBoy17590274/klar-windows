@@ -5,22 +5,11 @@
     <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
 
-    <!-- Der eine Akzentverlauf: Blau → Gelb → Orange → Rot.
+    <!-- Der eine Akzentton: Terrakotta-Orange.
          Alle Akzente der App beziehen sich auf genau diese Ressource. -->
-    <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0.5" EndPoint="1,0.5">
-        <GradientStop Color="#2F7BFF" Offset="0"/>
-        <GradientStop Color="#FFD23E" Offset="0.38"/>
-        <GradientStop Color="#FF7A1A" Offset="0.69"/>
-        <GradientStop Color="#FF2E4D" Offset="1"/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key="AccentBrushVertical" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#2F7BFF" Offset="0"/>
-        <GradientStop Color="#FFD23E" Offset="0.38"/>
-        <GradientStop Color="#FF7A1A" Offset="0.69"/>
-        <GradientStop Color="#FF2E4D" Offset="1"/>
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="AccentBrush" Color="#D65A1E"/>
 
-    <!-- Fester Text auf dem Verlauf -->
+    <!-- Fester Text auf dem Akzentton -->
     <SolidColorBrush x:Key="OnAccentBrush" Color="#0B0B0B"/>
 
     <!-- Standardwerte Dunkelmodus; ThemeManager tauscht diese Pinsel zur Laufzeit. -->

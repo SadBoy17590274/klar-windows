@@ -6,7 +6,7 @@ namespace KlarPrototype.Controls;
 
 /// <summary>
 /// Zeichnet ein 24×24-Linienicon. Die Linienfarbe kommt aus Foreground und kann
-/// deshalb überall denselben Akzentverlauf oder eine Themenfarbe annehmen.
+/// deshalb überall denselben Akzentton oder eine Themenfarbe annehmen.
 /// </summary>
 public sealed class IconView : Control
 {

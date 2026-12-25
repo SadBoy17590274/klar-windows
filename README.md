@@ -1,17 +1,17 @@
-# Klar – UI-Prototyp 0.1
+# Klar – UI-Prototyp 0.2
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Dieser Stand ist **bewusst nur die Oberfläche**: ein klickbarer, animierter WPF-Prototyp mit Beispieldaten. Die echte Logik, lokale Speicherung und der Updater folgen erst nach deiner Freigabe dieses Entwurfs.
 
-[App herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v0.1.0/KlarPrototyp-0.1-win-x64.zip) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[App herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v0.2.0/KlarPrototyp-0.2-win-x64.zip) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Sofort starten
 
-**Über GitHub:** Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder direkt über das [Release v0.1.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v0.1.0) das ZIP `KlarPrototyp-0.1-win-x64.zip` herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Der Ordner-Build ist selbstständig und braucht keine separate .NET-Installation.
+**Über GitHub:** Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder direkt über das [Release v0.2.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v0.2.0) das ZIP `KlarPrototyp-0.2-win-x64.zip` herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Der Ordner-Build ist selbstständig und braucht keine separate .NET-Installation.
 
-**Lokale Download-Seite:** `docs\index.html` im Browser öffnen – dort gibt es Vorschau, Galerie und einen direkten Download-Button für das ZIP. Im lokalen Arbeitsordner liegt der Build zusätzlich unter `dist\KlarPrototyp-0.1-win-x64.zip` und ungepackt unter `publish\KlarPrototype.exe` (nicht Teil des Git-Repositorys).
+**Lokale Download-Seite:** `docs\index.html` im Browser öffnen – dort gibt es Vorschau, Galerie und einen direkten Download-Button für das ZIP. Im lokalen Arbeitsordner liegt der Build zusätzlich unter `dist\KlarPrototyp-0.2-win-x64.zip` und ungepackt unter `publish\KlarPrototype.exe` (nicht Teil des Git-Repositorys).
 
 **Aus dem Quellcode:**
 
@@ -84,7 +84,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 - **Dunkelmodus:** tiefes Schwarz `#060606`, Sidebar `#0D0D0D`, Karten `#121212` – kein Blauschwarz.
 - **Hellmodus:** warmes Papier `#F3F0EA` mit weißen Karten.
 - **Karten:** überall gleicher Radius (24 px), gleicher Rahmen, gleicher Schatten, gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
-- **Einziger Akzentverlauf:** `#2F7BFF` → `#FFD23E` → `#FF7A1A` → `#FF2E4D`. Alle Akzente – aktive Icons, gleitende Sidebar-Markierung, Zähler, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe Ressource `AccentBrush` (für die senkrechte Sidebar-Markierung gibt es die identische senkrechte Variante `AccentBrushVertical`).
+- **Ein Akzentton, keine Verläufe:** Terrakotta-Orange `#D65A1E`. Alle Akzente – aktive Icons, gleitende Sidebar-Markierung, Zähler, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe einfarbige Ressource `AccentBrush`. Dazu kommen ausschließlich neutrale Flächen: Schwarz, Anthrazit und warmes Papier.
 - **Bewegung:** weich und kurz. Gestaffelte Karten, gleitende Indikatoren, gerichtetes Kalenderblättern, aufklappende Suche, sanfte Dialoge, Federn beim Abhaken, leichte Drehung von Plus und Zahnrad, Hover-Skalierung. Die Einstellung „Animationen“ schaltet die großen Übergänge ab; einzelne Hover-Mikroanimationen sind noch fest im Prototyp-Styling.
 
 ## Projektstruktur

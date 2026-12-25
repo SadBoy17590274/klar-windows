@@ -60,7 +60,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <ProgressBar x:Name="TodayProgress" Grid.Row="3" Style="{StaticResource GradientProgressStyle}"
+            <ProgressBar x:Name="TodayProgress" Grid.Row="3" Style="{StaticResource AccentProgressStyle}"
                          Minimum="0" Maximum="100" Value="0"/>
             <TextBlock x:Name="TodayProgressText" Grid.Row="4" Style="{StaticResource SmallTextStyle}"
                        Margin="0,8,0,0" Text="0 von 0 erledigt"/>
