@@ -20,10 +20,12 @@ public enum SettingsCategory
 }
 
 /// <summary>
-/// Flüchtiger Prototyp-Zustand. Wird bewusst noch nicht gespeichert.
+/// Einstellungen und Sitzungszustand der App. Die dauerhaften Werte werden
+/// von <see cref="KlarPrototype.Services.LocalStore"/> gespeichert und geladen.
 /// </summary>
 public static class AppState
 {
+    public static bool OnboardingCompleted { get; set; }
     public static bool IsDark { get; set; } = true;
     public static bool AnimationsEnabled { get; set; } = true;
     public static bool HintsEnabled { get; set; } = true;

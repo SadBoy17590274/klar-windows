@@ -17,6 +17,7 @@
                       CornerRadius="0" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
+    <Grid>
     <Grid x:Name="Root" Background="{DynamicResource WindowBgBrush}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
@@ -61,7 +62,7 @@
                                 <TextBlock Text="Klar" FontFamily="{StaticResource DisplayFont}" FontSize="17"
                                            FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                            LineHeight="19"/>
-                                <TextBlock Text="Dein persönlicher Raum" FontFamily="{StaticResource TextFont}"
+                                <TextBlock x:Name="BrandSubtitle" Text="Dein persönlicher Raum" FontFamily="{StaticResource TextFont}"
                                            FontSize="9.5" Foreground="{DynamicResource TextTertiaryBrush}"
                                            Margin="0,-1,0,0"/>
                             </StackPanel>
@@ -220,9 +221,9 @@
                         <StackPanel x:Name="FolderList" Grid.Row="1"/>
                     </Grid>
 
-                    <Border x:Name="PrototypeBadge" Grid.Row="5" Background="{DynamicResource ChipBgBrush}"
+                    <Border x:Name="StorageBadge" Grid.Row="5" Background="{DynamicResource ChipBgBrush}"
                             CornerRadius="12" Padding="10,7" Margin="0,0,0,0">
-                        <TextBlock Text="UI-PROTOTYP · Beispieldaten" FontFamily="{StaticResource TextFont}"
+                        <TextBlock Text="LOKAL GESPEICHERT" FontFamily="{StaticResource TextFont}"
                                    FontSize="9.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
@@ -366,7 +367,7 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock x:Name="DialogHintText" Text="Prototyp · ohne Speicherung"
+                        <TextBlock x:Name="DialogHintText" Text="Wird automatisch lokal gespeichert"
                                    Style="{StaticResource SmallTextStyle}" VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
                         <StackPanel x:Name="DialogButtons" Grid.Column="1" Orientation="Horizontal"/>
@@ -416,5 +417,74 @@
                 <controls:IconView Data="{StaticResource IcoClose}" Width="15" Height="15"/>
             </Button>
         </StackPanel>
+    </Grid>
+
+        <!-- ============================================================= -->
+        <!-- Willkommensführung beim ersten Start                         -->
+        <!-- ============================================================= -->
+        <Grid x:Name="OnboardingLayer" Visibility="Collapsed"
+              Background="{DynamicResource WindowBgBrush}"
+              WindowChrome.IsHitTestVisibleInChrome="True">
+            <Ellipse Width="820" Height="820" Fill="{StaticResource AccentBrush}" Opacity="0.045"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            <Button Style="{StaticResource WindowButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,8,10,0" Click="Close_Click"
+                    AutomationProperties.Name="Fenster schließen" ToolTip="Schließen">
+                <controls:IconView Data="{StaticResource IcoClose}" Width="15" Height="15"/>
+            </Button>
+            <Border x:Name="OnboardingCard" Width="940" MaxHeight="660" Margin="26"
+                    Background="{DynamicResource CardBgBrush}" CornerRadius="32"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    Effect="{StaticResource DialogShadowEffect}"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid Margin="44,34,44,28">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="OnboardingHeader_MouseLeftButtonDown">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="38" Height="38" CornerRadius="13" Background="{StaticResource AccentBrush}">
+                                <TextBlock Text="K" FontFamily="{StaticResource DisplayFont}" FontSize="19"
+                                           FontWeight="Bold" Foreground="{StaticResource OnAccentBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                            </Border>
+                            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Klar" FontFamily="{StaticResource DisplayFont}" FontSize="18"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock x:Name="OnboardingStepLabel" Text="EINRICHTUNG · 1 VON 4"
+                                           Style="{StaticResource EyebrowTextStyle}" FontSize="9.5"
+                                           Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="OnboardingDots" Orientation="Horizontal"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" Margin="0,28,0,6" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                        <StackPanel x:Name="OnboardingContent"/>
+                    </ScrollViewer>
+
+                    <Grid Grid.Row="2" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Alles bleibt lokal auf diesem Gerät." Style="{StaticResource SmallTextStyle}"
+                                   VerticalAlignment="Center"/>
+                        <Button x:Name="OnboardingBackButton" Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}"
+                                Content="Zurück" Height="44" Padding="18,0" Click="OnboardingBack_Click"
+                                AutomationProperties.Name="Vorheriger Schritt"/>
+                        <Button x:Name="OnboardingNextButton" Grid.Column="2" Style="{StaticResource PrimaryButtonStyle}"
+                                Content="Weiter" Height="44" Padding="22,0" Margin="10,0,0,0"
+                                Click="OnboardingNext_Click" AutomationProperties.Name="Nächster Schritt"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

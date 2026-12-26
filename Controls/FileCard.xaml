@@ -31,7 +31,7 @@
             </StackPanel>
 
             <Grid Grid.Row="2">
-                <TextBlock Text="{Binding Modified, StringFormat='Geändert {0}'}" Style="{StaticResource SmallTextStyle}"
+                <TextBlock Text="{Binding ModifiedLabel, StringFormat='Geändert: {0}'}" Style="{StaticResource SmallTextStyle}"
                            VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBlock Text="Öffnen" Style="{StaticResource MetaTextStyle}" VerticalAlignment="Center"/>

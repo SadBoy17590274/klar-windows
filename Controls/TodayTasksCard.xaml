@@ -59,6 +59,9 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+            <TextBlock x:Name="EmptyHint" Grid.Row="1" Text="Für heute ist nichts fällig."
+                       Style="{StaticResource SmallTextStyle}" Margin="0,13,0,0"
+                       VerticalAlignment="Top" Visibility="Collapsed"/>
 
             <ProgressBar x:Name="TodayProgress" Grid.Row="3" Style="{StaticResource AccentProgressStyle}"
                          Minimum="0" Maximum="100" Value="0"/>

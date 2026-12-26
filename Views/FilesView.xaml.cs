@@ -15,17 +15,28 @@ public partial class FilesView : UserControl
 
     private MainWindow? Host => Window.GetWindow(this) as MainWindow;
 
+    public void Reload() => SetFolder(AppState.CurrentFolder);
+
     public void SetFolder(string folder)
     {
-        if (!DemoData.FilesByFolder.TryGetValue(folder, out var files)) return;
-        Header.Title = folder;
-        Header.Subtitle = $"{files.Count} Dateien · Beispieldaten für den Prototyp.";
+        var files = LocalData.FilesForFolder(folder);
+        Header.Title = string.IsNullOrWhiteSpace(folder) ? "Dateien" : folder;
+        Header.Subtitle = files.Count == 1
+            ? "1 Datei · lokal auf diesem Gerät gespeichert."
+            : $"{files.Count} Dateien · lokal auf diesem Gerät gespeichert.";
         FilesList.ItemsSource = files;
+
+        var hasFolder = !string.IsNullOrWhiteSpace(folder);
+        EmptyState.Visibility = files.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyTitle.Text = hasFolder ? "Noch keine Dateien" : "Noch keine Ordner";
+        EmptyText.Text = hasFolder
+            ? "Mit „Datei“ oben rechts fügst du eine Datei hinzu. Klar kopiert sie in deinen lokalen Datenordner."
+            : "Lege links in der Sidebar über das Plus deinen ersten Ordner an. Danach kannst du Dateien hinzufügen.";
     }
 
     private void NewFile_Click(object sender, RoutedEventArgs e)
-        => Host?.ShowPrototypeHint("Datei hinzufügen", "Die Dateiauswahl wird mit der echten App eingebaut. Im Prototyp werden keine Dateien angefasst.");
+        => Host?.AddFileFromDisk();
 
     private void FileCard_OpenRequested(object? sender, FileItem file)
-        => Host?.ShowPrototypeHint(file.Title, "Dateien werden im Prototyp nur gezeigt – noch nicht geöffnet oder verändert.");
+        => Host?.OpenStoredFile(file);
 }

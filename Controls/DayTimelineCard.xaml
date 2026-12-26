@@ -11,7 +11,7 @@
 
             <Grid Grid.Row="0">
                 <TextBlock Text="Dein Tag" Style="{StaticResource CardTitleTextStyle}"/>
-                <TextBlock Text="3 Termine" Style="{StaticResource SmallTextStyle}"
+                <TextBlock x:Name="CountText" Text="0 Termine" Style="{StaticResource SmallTextStyle}"
                            HorizontalAlignment="Right" VerticalAlignment="Center"/>
             </Grid>
 
@@ -45,6 +45,9 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+            <TextBlock x:Name="EmptyHint" Grid.Row="1" Text="Dein Tag ist noch frei."
+                       Style="{StaticResource SmallTextStyle}" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" Visibility="Collapsed"/>
         </Grid>
     </Border>
 </UserControl>

@@ -1,15 +1,15 @@
-# Klar 1.1.0 – Windows-App
+# Klar 1.2.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
-Dieses Release enthält die installierbare Windows-App mit automatischer Update-Prüfung über GitHub. Die übrigen App-Funktionen bleiben unverändert.
+Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/Klar-Setup-1.1.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/Klar-Portable-1.1.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/Klar-Setup-1.2.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/Klar-Portable-1.2.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.1.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.1.0) den Installer **`Klar-Setup-1.1.0-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.2.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.2.0) den Installer **`Klar-Setup-1.2.0-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -17,15 +17,15 @@ Dieses Release enthält die installierbare Windows-App mit automatischer Update-
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/Klar-Portable-1.1.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/Klar-Portable-1.2.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.1.0-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.1.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.2.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.2.0-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -44,6 +44,23 @@ Die App schließt sich anschließend, der Per-User-Installer wird still ausgefü
 
 Die Pakete sind weiterhin nicht code-signiert. Der Updater schützt die automatische Installation über HTTPS, feste GitHub-Release-URLs und die SHA-256-Prüfung. Beim erstmaligen manuellen Download kann Windows SmartScreen warnen.
 
+## Erster Start und lokale Speicherung
+
+Beim ersten Start (und nach einem Reset) erscheint die **Willkommensführung**. Sie besteht aus vier Schritten:
+
+1. **Willkommen** – was Klar ist.
+2. **So geht's** – Einträge anlegen, Karten öffnen, Aufgaben abhaken, suchen und Einstellungen finden.
+3. **Deine Daten** – wo und wie lokal gespeichert wird.
+4. **Fertig** – mit „Los geht's“ öffnet sich der Arbeitsraum.
+
+Die Führung wird mit **Weiter**, **Zurück** und am Ende **Los geht's** durchgeklickt. Erst nach dem letzten Klick ist der Arbeitsraum freigeschaltet. Wird das Fenster vorher geschlossen, erscheint die Führung beim nächsten Start erneut.
+
+Der gesamte Arbeitsraum wird als JSON-Datei unter `%LOCALAPPDATA%\Klar\Daten\klar.json` gespeichert. Importierte Dateien liegen unter `%LOCALAPPDATA%\Klar\Daten\Dateien`. Klar schreibt bei jeder Änderung sofort lokal; es gibt keine Cloud und kein Konto.
+
+- **Automatisch gespeichert:** Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner sowie Einstellungen bleiben nach dem Schließen und erneuten Öffnen erhalten.
+- **Sicherung:** Vor jedem Speichern wird die vorherige Fassung als `klar.json.bak` abgelegt. Ist die Hauptdatei beschädigt, lädt Klar die Sicherung und bewahrt die beschädigte Datei zur Untersuchung auf.
+- **Zurücksetzen:** Unter **Einstellungen → Daten → Daten zurücksetzen** werden alle Einträge, importierten Dateien und Einstellungen endgültig gelöscht. Danach startet die Willkommensführung erneut.
+
 **Aus dem Quellcode starten:**
 
 ```powershell
@@ -56,16 +73,17 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 | Bereich | Vorhandener Funktionsumfang |
 |---|---|
-| **Heute** | Sechs gleich große Karten: nächster Termin, Tagesablauf, fällige Aufgaben, drei angepinnte Notizen. Aufgaben lassen sich abhaken; Fortschritt und Sidebar-Zähler reagieren. |
-| **Kalender** | Monatsansicht mit Beispielterminen, Tagesauswahl, Vor-/Zurückblättern mit gerichteter Animation, „Heute“, Wochenbeginn Montag/Sonntag. Klick auf einen Termin öffnet den Bearbeiten-Dialog. |
-| **Notizen** | Sechs Karten, angepinnte Notizen erscheinen auch unter „Heute“. Karten öffnen den Editor; neue Notiz über „+ Neue Notiz“. |
-| **Tasks** | Sechs Aufgaben mit Abhaken, fliegendem Häkchen, Fortschrittsanzeige und Lösch-Dialogvorschau. |
-| **Projekte** | Sechs Projektkarten mit Status, Beschreibung, Fortschrittsbalken und nächstem Schritt. |
-| **Dateien** | Vier Beispielordner in der Sidebar; jeder Ordner öffnet eine eigene Kartenansicht mit sechs Beispieldateien. |
-| **Suche** | Lupe oben in der Sidebar öffnet die Suche animiert. In der breiten Sidebar klappt sie inline auf, in der schmalen Sidebar als schwebendes Feld. Sie findet Beispieldaten aus allen Bereichen; ein Klick außerhalb oder `Esc` schließt sie. |
+| **Willkommensführung** | Vier klickbare Schritte beim ersten Start und nach jedem Reset; der Abschluss wird gespeichert. |
+| **Heute** | Karten für nächsten Termin, Tagesablauf, fällige Aufgaben und angepinnte Notizen. Aufgaben lassen sich abhaken; Fortschritt und Sidebar-Zähler reagieren. Für leere Bereiche gibt es Hinweise zum Einstieg. |
+| **Kalender** | Monatsansicht mit den gespeicherten Terminen, Tagesauswahl, Vor-/Zurückblättern, „Heute“ und Wochenbeginn Montag/Sonntag. Termine lassen sich anlegen, bearbeiten und löschen. |
+| **Notizen** | Notizen anlegen, bearbeiten und löschen; angepinnte Notizen erscheinen auch unter „Heute“. |
+| **Tasks** | Aufgaben anlegen, abhaken und löschen; Fortschrittsanzeige und Sidebar-Zähler reagieren und der Status bleibt gespeichert. |
+| **Projekte** | Projekte mit Status, Beschreibung, Fortschritt, Horizont und nächstem Schritt anlegen, bearbeiten und löschen. |
+| **Dateien** | Eigene Ordner anlegen, Dateien per Dateiauswahl hinzufügen und mit dem Standardprogramm öffnen. Klar kopiert importierte Dateien in den lokalen Datenordner; die Sammlung bleibt erhalten. |
+| **Suche** | Lupe oben in der Sidebar öffnet die Suche animiert. Sie durchsucht die lokal gespeicherten Termine, Notizen, Aufgaben, Projekte und Dateien; ein Klick außerhalb oder `Esc` schließt sie. |
 | **Einstellungen** | Die normale Sidebar blendet aus und eine schmalere Kategorieleiste mit Darstellung, Allgemein, Kalender, Daten und Zurück-Pfeil kommt. |
-| **Darstellung** | Hell/Dunkel wird sofort auf die ganze App angewandt. Animationen, Hinweise und Wochenbeginn sind interaktiv (nur für die laufende Sitzung). |
-| **Daten** | Übersicht und „Daten zurücksetzen“ als Dialogvorschau – in diesem Stand wird nichts gelöscht. |
+| **Darstellung** | Hell/Dunkel, Animationen, Hinweise und Wochenbeginn werden auf die ganze App angewandt und gespeichert. |
+| **Daten** | Live-Übersicht über die gespeicherten Einträge und „Daten zurücksetzen“ mit Bestätigung; löscht Arbeitsraum, importierte Dateien und Einstellungen und startet die Willkommensführung neu. |
 | **Updates** | Prüft beim Start und auf Wunsch auf GitHub nach einer neuen Version. Nach Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu. |
 | **Fenster** | Eigene Minimieren-, Maximieren- und Schließen-Schaltflächen; Maximieren bleibt innerhalb der Taskleiste. Ziehen an der oberen freien Fläche verschiebt das Fenster. |
 
@@ -127,24 +145,27 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | `Views/` | Heute, Kalender, Notizen, Tasks, Projekte, Dateien, Einstellungen |
 | `Controls/` | Wiederverwendbare Karten, PageHeader, IconView, ToggleSwitch, Motion-Helfer |
 | `Styles/` | Theme-Farben, Icon-Pfade, Button-/Karten-/Eingabestile |
-| `Models/DemoData.cs` | Alle Beispieldaten der App (dynamisch relativ zum heutigen Datum) |
-| `Models/AppState.cs` | Flüchtiger Sitzungszustand – wird absichtlich noch nicht gespeichert |
+| `Models/LocalData.cs` | Datenmodelle und der aktuell geladene Arbeitsraum |
+| `Models/AppState.cs` | Einstellungen und Sitzungszustand |
+| `Services/LocalStore.cs` | Lokales Speichern und Laden, Sicherung, Dateiimport und Reset |
+| `tests/KlarUpdater.Tests/` | Tests für Auto-Updater und lokale Speicherung |
 | `docs/screenshots/` | Die Aufnahmen in diesem Dokument |
 | `installer/Klar.iss` | Inno-Setup-Skript für den Per-User-Installer |
 | `.github/workflows/release.yml` | Automatisierter Build, Installer, ZIP, Prüfsummen und GitHub Release |
 
-## Hinweis zum Funktionsumfang
+## Bewusste Grenzen
 
-- **Keine Speicherung:** Alle Daten und Einstellungen leben nur im Arbeitsspeicher und sind nach dem Schließen zurückgesetzt. Es wird nichts in `%LOCALAPPDATA%` oder sonst wo geschrieben.
-- **Kein echtes Anlegen, Bearbeiten oder Löschen:** Formulare und Bestätigungsdialoge sind vollständig gestaltet, zeigen beim Absenden aber einen Hinweis. Lediglich das Abhaken von Beispielaufgaben und die Themen-/Ansichtsumschaltung wirken in der laufenden Sitzung.
-- **Suche, Dateien, Hinweise:** Die Suche filtert ausschließlich die Beispieldaten. Dateien werden nur als Karten dargestellt, nicht geöffnet. Erinnerungen und Feiertage sind noch reine Einstellungsvorschauen.
+- **Lokal statt Cloud:** Es gibt keine Synchronisierung, kein Konto und keinen Export in andere Cloud-Dienste. Ein Backup des Arbeitsraums ist die Kopie des Ordners `%LOCALAPPDATA%\Klar\Daten`.
+- **Erinnerungen und Feiertage:** Die Schalter werden gespeichert; aktive Windows-Benachrichtigungen und eine Feiertagsmarkierung im Kalender folgen in einer späteren Version.
+- **Dateien:** Importierte Dateien sind lokale Kopien. Öffnen und Bearbeiten übernimmt das Standardprogramm von Windows; Klar selbst verändert den Dateiinhalt nicht. Einzelne Dateien oder Ordner lassen sich derzeit nicht in Klar löschen – dafür dient der vollständige Reset.
+- **Deinstallation:** Die Deinstallation entfernt die App. Der Datenordner unter `%LOCALAPPDATA%\Klar` bleibt standardmäßig erhalten und kann über „Daten zurücksetzen“ oder manuell gelöscht werden.
 - **Keine Code-Signatur:** Die Pakete sind nicht signiert; beim manuellen Erst-Download kann Windows SmartScreen warnen. Automatische Updates werden per SHA-256 geprüft.
 
 ## Release-Build & Automatisierung
 
 Der Workflow `.github/workflows/release.yml` läuft auf `windows-latest` und wird durch einen Tag `v*` oder manuell per `workflow_dispatch` ausgelöst:
 
-1. Abhängigkeiten wiederherstellen und die vorhandenen Updater-Tests unter `tests/KlarUpdater.Tests` ausführen.
+1. Abhängigkeiten wiederherstellen und die vorhandenen Tests unter `tests/KlarUpdater.Tests` ausführen (Auto-Updater und lokale Speicherung).
 2. Die App für `win-x64` bauen und selbstständig veröffentlichen (`--self-contained true`; die .NET-Laufzeit ist enthalten).
 3. Mit Inno Setup `Klar-Setup-<Version>-win-x64.exe` für die Per-User-Installation bauen und `Klar-Portable-<Version>-win-x64.zip` erstellen.
 4. `SHA256SUMS.txt` erzeugen und die Prüfsummen verifizieren.
@@ -152,4 +173,4 @@ Der Workflow `.github/workflows/release.yml` läuft auf `windows-latest` und wir
 
 Die Anwendung ist bewusst **nicht single-file** verpackt: Das selbstständige Ordner-Paket ist zuverlässiger für WPF und wird vom Inno-Setup-Installer sowie vom portablen ZIP verwendet.
 
-Der CI-Workflow `.github/workflows/ci.yml` prüft Pushes und Pull Requests auf `main` mit denselben Updater-Tests und einem Release-Build.
+Der CI-Workflow `.github/workflows/ci.yml` prüft Pushes und Pull Requests auf `main` mit denselben Tests und einem Release-Build.

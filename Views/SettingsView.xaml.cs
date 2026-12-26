@@ -42,10 +42,21 @@ public partial class SettingsView : UserControl
         if (busy) UpdateStatusText.Text = "Suche auf GitHub nach einer neuen Version …";
     }
 
+    public void RefreshDataSummary()
+    {
+        NotesCountText.Text = LocalData.Notes.Count.ToString();
+        TasksCountText.Text = LocalData.Tasks.Count.ToString();
+        EventsCountText.Text = LocalData.Events.Count.ToString();
+        ProjectsCountText.Text = LocalData.Projects.Count.ToString();
+        FilesCountText.Text = LocalData.Files.Count.ToString();
+        FoldersCountText.Text = LocalData.Folders.Count.ToString();
+    }
+
     public void ShowCategory(SettingsCategory category, bool animate = true)
     {
         _currentCategory = category;
         AppState.SettingsCategory = category;
+        LocalStore.Save();
 
         AppearancePanel.Visibility = category == SettingsCategory.Appearance ? Visibility.Visible : Visibility.Collapsed;
         GeneralPanel.Visibility = category == SettingsCategory.General ? Visibility.Visible : Visibility.Collapsed;
@@ -72,6 +83,8 @@ public partial class SettingsView : UserControl
                 break;
         }
 
+        RefreshDataSummary();
+
         if (animate)
         {
             Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => Host?.PlayReveal(ActivePanel)));
@@ -92,6 +105,7 @@ public partial class SettingsView : UserControl
         RemindersSwitch.IsChecked = AppState.CalendarReminders;
         HolidaysSwitch.IsChecked = AppState.CalendarHolidays;
         UpdateStateLabels();
+        RefreshDataSummary();
         _loading = false;
     }
 
@@ -125,6 +139,7 @@ public partial class SettingsView : UserControl
         if (_loading) return;
         AppState.IsDark = true;
         ThemeManager.Apply(ThemeMode.Dark);
+        LocalStore.Save();
     }
 
     private void LightOption_Checked(object sender, RoutedEventArgs e)
@@ -132,6 +147,7 @@ public partial class SettingsView : UserControl
         if (_loading) return;
         AppState.IsDark = false;
         ThemeManager.Apply(ThemeMode.Light);
+        LocalStore.Save();
     }
 
     private void AnimationSwitch_Changed(object sender, RoutedEventArgs e)
@@ -139,6 +155,7 @@ public partial class SettingsView : UserControl
         if (_loading) return;
         AppState.AnimationsEnabled = AnimationSwitch.IsChecked == true;
         UpdateStateLabels();
+        LocalStore.Save();
     }
 
     private void HintsSwitch_Changed(object sender, RoutedEventArgs e)
@@ -146,6 +163,7 @@ public partial class SettingsView : UserControl
         if (_loading) return;
         AppState.HintsEnabled = HintsSwitch.IsChecked == true;
         UpdateStateLabels();
+        LocalStore.Save();
     }
 
     private void WeekStart_Checked(object sender, RoutedEventArgs e)
@@ -155,6 +173,7 @@ public partial class SettingsView : UserControl
         if (AppState.WeekStart == next) return;
         AppState.WeekStart = next;
         SyncWeekRadios();
+        LocalStore.Save();
     }
 
     private void StartView_Checked(object sender, RoutedEventArgs e)
@@ -167,12 +186,15 @@ public partial class SettingsView : UserControl
         StartTodayOption.IsChecked = today;
         StartCalendarOption.IsChecked = !today;
         _loading = false;
+        LocalStore.Save();
     }
 
     private void WorkspaceNameBox_TextChanged(object sender, TextChangedEventArgs e)
     {
         if (_loading) return;
         AppState.WorkspaceName = WorkspaceNameBox.Text;
+        LocalStore.Save();
+        Host?.RefreshWorkspaceBrand();
     }
 
     private void RemindersSwitch_Changed(object sender, RoutedEventArgs e)
@@ -180,6 +202,7 @@ public partial class SettingsView : UserControl
         if (_loading) return;
         AppState.CalendarReminders = RemindersSwitch.IsChecked == true;
         UpdateStateLabels();
+        LocalStore.Save();
     }
 
     private void HolidaysSwitch_Changed(object sender, RoutedEventArgs e)
@@ -187,6 +210,7 @@ public partial class SettingsView : UserControl
         if (_loading) return;
         AppState.CalendarHolidays = HolidaysSwitch.IsChecked == true;
         UpdateStateLabels();
+        LocalStore.Save();
     }
 
     private void Reset_Click(object sender, RoutedEventArgs e) => Host?.OpenResetDialog();

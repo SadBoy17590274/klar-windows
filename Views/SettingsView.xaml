@@ -326,8 +326,8 @@
                                 <TextBox x:Name="WorkspaceNameBox" Style="{StaticResource InputTextBoxStyle}"
                                          TextChanged="WorkspaceNameBox_TextChanged"
                                          AutomationProperties.Name="Name des Arbeitsraums"/>
-                                <TextBlock Text="Wird im Prototyp noch nicht gespeichert." Style="{StaticResource SmallTextStyle}"
-                                           Margin="0,8,0,0"/>
+                                <TextBlock Text="Wird automatisch auf diesem Gerät gespeichert." Style="{StaticResource SmallTextStyle}"
+                                           Margin="0,8,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -514,12 +514,12 @@
                         </Grid.RowDefinitions>
                         <TextBlock Text="Übersicht" Style="{StaticResource SectionTitleTextStyle}"/>
                         <TextBlock Grid.Row="1" Style="{StaticResource BodyTextStyle}" Margin="0,6,0,13"
-                                   Text="Was gerade in deinem persönlichen Raum liegt. Alle Zahlen sind Beispieldaten."/>
+                                   Text="Was gerade in deinem persönlichen Raum liegt. Alle Einträge leben lokal auf diesem Gerät."/>
                         <UniformGrid Grid.Row="2" Columns="3" Rows="2">
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,10"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="6" FontFamily="{StaticResource DisplayFont}" FontSize="29"
+                                    <TextBlock x:Name="NotesCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
                                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     <TextBlock Text="Notizen" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
@@ -527,7 +527,7 @@
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,10"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="6" FontFamily="{StaticResource DisplayFont}" FontSize="29"
+                                    <TextBlock x:Name="TasksCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
                                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     <TextBlock Text="Aufgaben" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
@@ -535,7 +535,7 @@
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,0,10"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="10" FontFamily="{StaticResource DisplayFont}" FontSize="29"
+                                    <TextBlock x:Name="EventsCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
                                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     <TextBlock Text="Termine" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
@@ -543,7 +543,7 @@
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,0"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="6" FontFamily="{StaticResource DisplayFont}" FontSize="29"
+                                    <TextBlock x:Name="ProjectsCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
                                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     <TextBlock Text="Projekte" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
@@ -551,7 +551,7 @@
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,0"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="24" FontFamily="{StaticResource DisplayFont}" FontSize="29"
+                                    <TextBlock x:Name="FilesCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
                                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     <TextBlock Text="Dateien" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
@@ -559,7 +559,7 @@
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="4" FontFamily="{StaticResource DisplayFont}" FontSize="29"
+                                    <TextBlock x:Name="FoldersCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
                                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     <TextBlock Text="Ordner" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
@@ -612,7 +612,7 @@
                             <TextBlock Text="Neu anfangen" Style="{StaticResource SectionTitleTextStyle}" FontSize="22"/>
                             <TextBlock Style="{StaticResource BodyTextStyle}" Margin="0,7,0,0" MaxWidth="660"
                                        HorizontalAlignment="Left"
-                                       Text="Setzt Notizen, Termine, Aufgaben, Projekte und Einstellungen zurück. Im Prototyp wird dabei nichts gelöscht – der Ablauf ist nur als Vorschau sichtbar."/>
+                                       Text="Löscht Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen endgültig. Danach beginnt Klar wieder mit der Willkommensführung."/>
                         </StackPanel>
                         <Button Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Click="Reset_Click"
                                 AutomationProperties.Name="Daten zurücksetzen">

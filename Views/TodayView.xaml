@@ -33,7 +33,8 @@
 
             <UniformGrid Grid.Row="0" Columns="3" Rows="1">
                 <controls:NextEventCard Margin="8" DataContext="{Binding NextEvent}"
-                                        OpenRequested="NextEventCard_OpenRequested"/>
+                                        OpenRequested="NextEventCard_OpenRequested"
+                                        AddRequested="NextEventCard_AddRequested"/>
                 <controls:DayTimelineCard Margin="8" DataContext="{Binding}"/>
                 <controls:TodayTasksCard Margin="8" DataContext="{Binding}"/>
             </UniformGrid>
@@ -50,6 +51,27 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+
+            <Grid x:Name="PinnedEmptyState" Grid.Row="1" Margin="8" Visibility="Collapsed">
+                <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="22"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+                        <Border Width="44" Height="44" CornerRadius="14" Background="{DynamicResource ChipBgBrush}"
+                                HorizontalAlignment="Center">
+                            <controls:IconView Data="{StaticResource IcoPinSolid}" Width="19" Height="19"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Foreground="{DynamicResource TextTertiaryBrush}"/>
+                        </Border>
+                        <TextBlock Text="Noch keine Notiz angepinnt" FontFamily="{StaticResource TextFont}"
+                                   FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                        <TextBlock Text="Öffne eine Notiz und aktiviere „Auf der Heute-Seite anpinnen“ – dann erscheint sie hier."
+                                   Style="{StaticResource SmallTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                                   MaxWidth="360" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
         </Grid>
     </Grid>
 </UserControl>

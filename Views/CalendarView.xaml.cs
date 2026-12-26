@@ -12,8 +12,8 @@ namespace KlarPrototype.Views;
 
 public partial class CalendarView : UserControl
 {
-    private DateTime _displayMonth = new(DemoData.Today.Year, DemoData.Today.Month, 1);
-    private DateTime _selectedDate = DemoData.Today;
+    private DateTime _displayMonth = new(LocalData.Today.Year, LocalData.Today.Month, 1);
+    private DateTime _selectedDate = LocalData.Today;
     private int _maxEventsPerDay = 3;
     private bool _isAnimating;
     private bool _loaded;
@@ -38,6 +38,13 @@ public partial class CalendarView : UserControl
     public void RefreshWeekStart()
     {
         BuildWeekdays();
+        BuildMonth();
+    }
+
+    /// <summary>Aktualisiert die Monatsansicht, ohne den ausgewählten Monat zu verlassen.</summary>
+    public void RefreshData()
+    {
+        RefreshHeader();
         BuildMonth();
     }
 
@@ -82,7 +89,7 @@ public partial class CalendarView : UserControl
         {
             var date = gridStart.AddDays(i);
             var isOutside = date.Month != _displayMonth.Month;
-            var isToday = date.Date == DemoData.Today;
+            var isToday = date.Date == LocalData.Today;
             var isSelected = date.Date == _selectedDate.Date;
             var row = i / 7;
             var col = i % 7;
@@ -154,7 +161,7 @@ public partial class CalendarView : UserControl
             Grid.SetRow(dayCircle, 0);
             content.Children.Add(dayCircle);
 
-            var dayEvents = DemoData.Events.Where(e => e.Start.Date == date.Date).OrderBy(e => e.Start).ToList();
+            var dayEvents = LocalData.Events.Where(e => e.Start.Date == date.Date).OrderBy(e => e.Start).ToList();
             var eventsPanel = new StackPanel { Margin = new Thickness(0, 5, 0, 0) };
             if (dayEvents.Count > 0)
             {
@@ -248,8 +255,8 @@ public partial class CalendarView : UserControl
 
     private void Today_Click(object sender, RoutedEventArgs e)
     {
-        var targetMonth = new DateTime(DemoData.Today.Year, DemoData.Today.Month, 1);
-        _selectedDate = DemoData.Today;
+        var targetMonth = new DateTime(LocalData.Today.Year, LocalData.Today.Month, 1);
+        _selectedDate = LocalData.Today;
         if (targetMonth != _displayMonth)
         {
             _ = AnimateMonthChangeAsync(_displayMonth, targetMonth);

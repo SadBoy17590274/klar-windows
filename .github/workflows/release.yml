@@ -211,6 +211,8 @@ jobs:
 
             **Automatische Updates:** Klar prüft beim Start und in den Einstellungen auf GitHub nach einer neuen Version. Nach deiner Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu.
 
+            **Willkommensführung & lokale Daten:** Beim ersten Start (und nach einem Reset) führt Klar in vier klickbaren Schritten durch die App. Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen werden automatisch lokal unter `%LOCALAPPDATA%\Klar\Daten` gespeichert und bleiben nach dem Neustart erhalten.
+
             - `Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe` – Installer für die Einzelplatz-Installation ohne Administratorrechte, mit Startmenü-Verknüpfung und optionaler Desktop-Verknüpfung
             - `Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip` – selbstständiges portables Paket
             - `SHA256SUMS.txt` – SHA-256-Prüfsummen für Installer und ZIP

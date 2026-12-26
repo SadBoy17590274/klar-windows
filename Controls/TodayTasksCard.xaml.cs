@@ -28,5 +28,6 @@ public partial class TodayTasksCard : UserControl
         OpenBadgeText.Text = $"{open} OFFEN";
         TodayProgress.Value = total == 0 ? 0 : done * 100.0 / total;
         TodayProgressText.Text = $"{done} von {total} erledigt";
+        EmptyHint.Visibility = total == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 }

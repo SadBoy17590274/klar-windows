@@ -36,5 +36,25 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+
+        <Grid x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed">
+            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="22"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
+                    <Border Width="48" Height="48" CornerRadius="16" Background="{DynamicResource ChipBgBrush}"
+                            HorizontalAlignment="Center">
+                        <controls:IconView Data="{StaticResource IcoProjects}" Width="22" Height="22"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Foreground="{DynamicResource TextTertiaryBrush}"/>
+                    </Border>
+                    <TextBlock Text="Noch keine Projekte" FontFamily="{StaticResource DisplayFont}" FontSize="24"
+                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                               HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                    <TextBlock Text="Mit „Projekt“ oben rechts gibst du einer Idee eine Richtung. Fortschritt und nächster Schritt bleiben lokal gespeichert."
+                               Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                               MaxWidth="460" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

@@ -1,9 +1,14 @@
+using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -13,6 +18,7 @@ using KlarPrototype.Controls;
 using KlarPrototype.Models;
 using KlarPrototype.Services;
 using KlarPrototype.Views;
+using Microsoft.Win32;
 
 namespace KlarPrototype;
 
@@ -64,6 +70,11 @@ public partial class MainWindow : Window
     private bool _updateCheckInProgress;
     private bool _updateDownloadInProgress;
     private string _updateStatus = "Automatische Update-Prüfung beim Start aktiv.";
+    private bool _startupUpdateCheckStarted;
+    private bool _loadWarningShown;
+    private string? _lastSaveErrorMessage;
+    private bool _onboardingActive;
+    private int _onboardingStep;
     private HwndSource? _hwndSource;
 
     public MainWindow()
@@ -84,8 +95,9 @@ public partial class MainWindow : Window
         SettingsSidebar.CategoryChanged += SettingsSidebar_CategoryChanged;
         SettingsSidebar.BackRequested += SettingsSidebar_BackRequested;
         Loaded += MainWindow_Loaded;
-        foreach (var task in DemoData.Tasks)
-            task.PropertyChanged += Task_PropertyChanged;
+        LocalData.Tasks.CollectionChanged += Tasks_CollectionChanged;
+        AttachTaskHandlers();
+        LocalStore.SaveFailed += LocalStore_SaveFailed;
     }
 
     // ==================================================================
@@ -102,6 +114,8 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        LocalStore.Save();
+        LocalStore.SaveFailed -= LocalStore_SaveFailed;
         _lifetimeCts.Cancel();
         _lifetimeCts.Dispose();
         _hwndSource?.RemoveHook(WndProc);
@@ -193,23 +207,350 @@ public partial class MainWindow : Window
     {
         if (_windowLoaded) return;
         _windowLoaded = true;
+        if (!AppState.OnboardingCompleted)
+        {
+            ShowOnboarding();
+            return;
+        }
+        EnterMainWorkspace();
+    }
+
+    // ==================================================================
+    //  Willkommensführung beim ersten Start
+    // ==================================================================
+
+    private sealed record OnboardingFeature(string IconKey, string Title, string Text);
+
+    private sealed record OnboardingStep(
+        string Eyebrow,
+        string Title,
+        string Summary,
+        IReadOnlyList<OnboardingFeature> Features,
+        string? CalloutTitle = null,
+        string? CalloutText = null);
+
+    private static readonly OnboardingStep[] OnboardingSteps =
+    {
+        new("WILLKOMMEN", "Schön, dass du da bist.",
+            "Klar ist dein persönlicher Raum für Notizen, Termine, Aufgaben und Projekte. Ruhig, übersichtlich und ganz auf diesem Gerät.",
+            new[]
+            {
+                new OnboardingFeature("IcoToday", "Heute", "Dein Tag auf einen Blick"),
+                new OnboardingFeature("IcoCalendar", "Kalender", "Termine planen und sehen"),
+                new OnboardingFeature("IcoNote", "Notizen & Aufgaben", "Gedanken und Schritte festhalten"),
+                new OnboardingFeature("IcoProjects", "Projekte", "Ideen mit Richtung")
+            }),
+        new("SO GEHT'S", "In vier Klicks startklar.",
+            "Du brauchst keine Einrichtung. Alles funktioniert direkt mit der Maus.",
+            new[]
+            {
+                new OnboardingFeature("IcoPlus", "Neu anlegen", "Mit dem orangefarbenen Plus oben rechts erstellst du Termine, Notizen, Aufgaben und Projekte."),
+                new OnboardingFeature("IcoEdit", "Öffnen & bearbeiten", "Klicke auf eine Karte, um sie zu bearbeiten. Aufgaben hakst du direkt in der Liste ab."),
+                new OnboardingFeature("IcoSearch", "Alles durchsuchen", "Über die Lupe findest du Termine, Notizen, Aufgaben, Projekte und Dateien."),
+                new OnboardingFeature("IcoGear", "Einstellungen", "Unten links stellst du Darstellung, Kalender, Daten und Updates ein.")
+            }),
+        new("DEINE DATEN", "Bleibt bei dir. Dauerhaft.",
+            "Klar speichert jede Änderung automatisch lokal auf deinem PC. Kein Konto, keine Cloud, kein Tracking.",
+            new[]
+            {
+                new OnboardingFeature("IcoCheck", "Automatisch gespeichert", "Neue Einträge und Änderungen werden sofort auf der Festplatte abgelegt."),
+                new OnboardingFeature("IcoDatabase", "Nach dem Neustart noch da", "Schließe Klar und öffne die App wieder – alle Daten sind weiterhin vorhanden."),
+                new OnboardingFeature("IcoTrash", "Du behältst die Kontrolle", "Unter Einstellungen → Daten kannst du jederzeit alles zurücksetzen.")
+            },
+            "SPEICHERORT", @"%LOCALAPPDATA%\Klar\Daten"),
+        new("FERTIG", "Dein Raum wartet.",
+            "Du bist startklar. Lege deinen ersten Termin, deine erste Notiz oder deine erste Aufgabe an. Klar prüft beim Start außerdem automatisch auf Updates.",
+            new[]
+            {
+                new OnboardingFeature("IcoSparkles", "Tipp", "Mit „Eintrag“ oben rechts beginnst du mit einem Termin. Alles andere findest du in der linken Leiste.")
+            })
+    };
+
+    private void ShowOnboarding()
+    {
+        _onboardingActive = true;
+        _onboardingStep = 0;
+        CloseSearch(true);
+        Root.Visibility = Visibility.Collapsed;
+        OnboardingLayer.Visibility = Visibility.Visible;
+        OnboardingLayer.Opacity = 1;
+        RenderOnboardingStep();
+    }
+
+    private void RenderOnboardingStep()
+    {
+        var step = OnboardingSteps[_onboardingStep];
+        OnboardingStepLabel.Text = $"EINRICHTUNG · {_onboardingStep + 1} VON {OnboardingSteps.Length}";
+        OnboardingBackButton.Visibility = _onboardingStep > 0 ? Visibility.Visible : Visibility.Collapsed;
+        var nextLabel = _onboardingStep == OnboardingSteps.Length - 1 ? "Los geht's" : "Weiter";
+        OnboardingNextButton.Content = nextLabel;
+        AutomationProperties.SetName(OnboardingNextButton, nextLabel);
+
+        OnboardingDots.Children.Clear();
+        for (var i = 0; i < OnboardingSteps.Length; i++)
+        {
+            var dot = new Border
+            {
+                Width = i == _onboardingStep ? 24 : 8,
+                Height = 8,
+                CornerRadius = new CornerRadius(4),
+                Margin = new Thickness(4, 0, 0, 0),
+                Opacity = i == _onboardingStep ? 1 : i < _onboardingStep ? 0.55 : 0.22
+            };
+            dot.SetResourceReference(Border.BackgroundProperty, "AccentBrush");
+            OnboardingDots.Children.Add(dot);
+        }
+
+        OnboardingContent.Children.Clear();
+        OnboardingContent.Children.Add(new TextBlock
+        {
+            Text = step.Eyebrow,
+            Style = (Style)FindResource("EyebrowTextStyle")
+        });
+        var title = new TextBlock
+        {
+            Text = step.Title,
+            FontFamily = (FontFamily)FindResource("DisplayFont"),
+            FontSize = 34,
+            FontWeight = FontWeights.SemiBold,
+            LineHeight = 40,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 9, 0, 0)
+        };
+        title.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
+        OnboardingContent.Children.Add(title);
+
+        var summary = new TextBlock
+        {
+            Text = step.Summary,
+            Style = (Style)FindResource("BodyTextStyle"),
+            FontSize = 14,
+            LineHeight = 21,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 12, 0, 0)
+        };
+        OnboardingContent.Children.Add(summary);
+
+        var featureGrid = new UniformGrid
+        {
+            Columns = 2,
+            Margin = new Thickness(-6, 16, -6, 0)
+        };
+        foreach (var feature in step.Features)
+            featureGrid.Children.Add(BuildOnboardingFeature(feature));
+        OnboardingContent.Children.Add(featureGrid);
+
+        if (!string.IsNullOrWhiteSpace(step.CalloutText))
+        {
+            var callout = new Border
+            {
+                CornerRadius = new CornerRadius(16),
+                Padding = new Thickness(14, 12, 14, 12),
+                Margin = new Thickness(0, 16, 0, 0)
+            };
+            callout.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+            var calloutPanel = new StackPanel();
+            calloutPanel.Children.Add(new TextBlock
+            {
+                Text = step.CalloutTitle ?? string.Empty,
+                Style = (Style)FindResource("EyebrowTextStyle"),
+                FontSize = 9.5
+            });
+            var path = new TextBlock
+            {
+                Text = step.CalloutText,
+                FontFamily = new FontFamily("Cascadia Mono, Consolas"),
+                FontSize = 12.5,
+                Margin = new Thickness(0, 5, 0, 0),
+                TextWrapping = TextWrapping.Wrap
+            };
+            path.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+            calloutPanel.Children.Add(path);
+            callout.Child = calloutPanel;
+            OnboardingContent.Children.Add(callout);
+        }
+
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
+        {
+            if (_onboardingActive) OnboardingNextButton.Focus();
+        }));
+    }
+
+    private Border BuildOnboardingFeature(OnboardingFeature feature)
+    {
+        var border = new Border
+        {
+            CornerRadius = new CornerRadius(16),
+            Padding = new Thickness(14, 12, 14, 12),
+            Margin = new Thickness(6)
+        };
+        border.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+
+        var row = new Grid();
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(32) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        var icon = new IconView
+        {
+            Data = (Geometry)FindResource(feature.IconKey),
+            Width = 20,
+            Height = 20,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, 1, 0, 0)
+        };
+        icon.SetResourceReference(Control.ForegroundProperty, "AccentBrush");
+        row.Children.Add(icon);
+
+        var textPanel = new StackPanel();
+        var featureTitle = new TextBlock
+        {
+            Text = feature.Title,
+            FontFamily = (FontFamily)FindResource("TextFont"),
+            FontSize = 12.5,
+            FontWeight = FontWeights.SemiBold
+        };
+        featureTitle.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
+        textPanel.Children.Add(featureTitle);
+        var description = new TextBlock
+        {
+            Text = feature.Text,
+            Style = (Style)FindResource("SmallTextStyle"),
+            FontSize = 11.5,
+            LineHeight = 16,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 4, 0, 0)
+        };
+        textPanel.Children.Add(description);
+        Grid.SetColumn(textPanel, 1);
+        row.Children.Add(textPanel);
+        border.Child = row;
+        return border;
+    }
+
+    private void OnboardingBack_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_onboardingActive || _onboardingStep == 0) return;
+        _onboardingStep--;
+        RenderOnboardingStep();
+    }
+
+    private void OnboardingNext_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_onboardingActive) return;
+        if (_onboardingStep < OnboardingSteps.Length - 1)
+        {
+            _onboardingStep++;
+            RenderOnboardingStep();
+            return;
+        }
+        CompleteOnboarding();
+    }
+
+    private void OnboardingHeader_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed) return;
+        try
+        {
+            DragMove();
+        }
+        catch (InvalidOperationException)
+        {
+            // Die Maustaste wurde zwischenzeitlich losgelassen.
+        }
+    }
+
+    private void CompleteOnboarding()
+    {
+        AppState.OnboardingCompleted = true;
+        LocalStore.Save();
+        _onboardingActive = false;
+        OnboardingLayer.Visibility = Visibility.Collapsed;
+        OnboardingContent.Children.Clear();
+        Root.Visibility = Visibility.Visible;
+        EnterMainWorkspace();
+    }
+
+    private void EnterMainWorkspace()
+    {
+        RefreshWorkspaceBrand();
         UpdateSidebarCounts();
-        Navigate(DemoView.Today, animate: true, animateIndicator: false);
-        _ = RunStartupUpdateCheckAsync();
+        var startView = AppState.StartOnToday ? DemoView.Today : DemoView.Calendar;
+        Navigate(startView, animate: true, animateIndicator: false);
+        if (!_loadWarningShown && LocalStore.LoadWarning is { Length: > 0 } warning)
+        {
+            _loadWarningShown = true;
+            Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
+                new Action(() => ShowNoticeDialog("Lokale Daten", warning)));
+        }
+        if (!_startupUpdateCheckStarted)
+        {
+            _startupUpdateCheckStarted = true;
+            _ = RunStartupUpdateCheckAsync();
+        }
     }
 
     private void Task_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(TaskItem.IsDone))
+        {
+            LocalStore.Save();
             Dispatcher.BeginInvoke(DispatcherPriority.DataBind, new Action(UpdateSidebarCounts));
+        }
+    }
+
+    private void AttachTaskHandlers()
+    {
+        foreach (var task in LocalData.Tasks)
+        {
+            task.PropertyChanged -= Task_PropertyChanged;
+            task.PropertyChanged += Task_PropertyChanged;
+        }
+    }
+
+    private void DetachTaskHandlers()
+    {
+        foreach (var task in LocalData.Tasks)
+            task.PropertyChanged -= Task_PropertyChanged;
+    }
+
+    private void Tasks_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.OldItems is not null)
+        {
+            foreach (TaskItem task in e.OldItems)
+                task.PropertyChanged -= Task_PropertyChanged;
+        }
+        if (e.NewItems is not null)
+        {
+            foreach (TaskItem task in e.NewItems)
+                task.PropertyChanged += Task_PropertyChanged;
+        }
+    }
+
+    private void LocalStore_SaveFailed(string message)
+    {
+        _lastSaveErrorMessage = message;
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (_windowLoaded)
+                ShowToast($"Speichern nicht möglich: {message}");
+        }));
     }
 
     private void UpdateSidebarCounts()
     {
-        NavTodayCount.Text = (DemoData.EventsToday.Count + DemoData.TasksDueToday.Count).ToString();
-        NavNotesCount.Text = DemoData.Notes.Count.ToString();
-        NavTasksCount.Text = DemoData.OpenTasks.Count.ToString();
-        NavProjectsCount.Text = DemoData.Projects.Count.ToString();
+        NavTodayCount.Text = (LocalData.EventsToday.Count + LocalData.TasksDueToday.Count).ToString();
+        NavNotesCount.Text = LocalData.Notes.Count.ToString();
+        NavTasksCount.Text = LocalData.OpenTasks.Count.ToString();
+        NavProjectsCount.Text = LocalData.Projects.Count.ToString();
+    }
+
+    public void RefreshWorkspaceBrand()
+    {
+        BrandSubtitle.Text = string.IsNullOrWhiteSpace(AppState.WorkspaceName)
+            ? "Dein persönlicher Raum"
+            : AppState.WorkspaceName;
     }
 
     // ==================================================================
@@ -225,7 +566,7 @@ public partial class MainWindow : Window
         var textFont = (FontFamily)FindResource("TextFont");
         var style = (Style)FindResource("FolderButtonStyle");
 
-        foreach (var folder in DemoData.Folders)
+        foreach (var folder in LocalData.Folders)
         {
             var icon = new IconView
             {
@@ -382,9 +723,109 @@ public partial class MainWindow : Window
             Navigate(DemoView.Files, folder);
     }
 
-    private void AddFolder_Click(object sender, RoutedEventArgs e)
-        => ShowPrototypeHint("Ordner hinzufügen",
-            "Eigene Ordner und die Dateiablage werden mit der echten App eingebaut. Im Prototyp bleiben die Beispielordner unverändert.");
+    private void AddFolder_Click(object sender, RoutedEventArgs e) => OpenAddFolderDialog();
+
+    private void OpenAddFolderDialog()
+    {
+        if (_dialogOpen) return;
+        var nameBox = NewTextBox(string.Empty);
+        var body = new StackPanel();
+        body.Children.Add(Field("NAME DES ORDNERS", nameBox, 10));
+        body.Children.Add(new TextBlock
+        {
+            Text = "Der Ordner wird in der linken Seitenleiste angezeigt. Seine Dateien bleiben ausschließlich auf diesem Gerät.",
+            Style = (Style)FindResource("SmallTextStyle"),
+            TextWrapping = TextWrapping.Wrap
+        });
+        var buttons = new List<Button>
+        {
+            DialogButton("Abbrechen", false, CloseDialog),
+            DialogButton("Ordner anlegen", true, () =>
+            {
+                var name = nameBox.Text.Trim();
+                if (name.Length == 0)
+                {
+                    ShowToast("Bitte gib einen Namen für den Ordner ein.");
+                    nameBox.Focus();
+                    return;
+                }
+                if (LocalData.Folders.Contains(name, StringComparer.OrdinalIgnoreCase))
+                {
+                    ShowToast($"Der Ordner „{name}“ existiert bereits.");
+                    nameBox.Focus();
+                    return;
+                }
+
+                LocalData.Folders.Add(name);
+                var saved = LocalStore.Save();
+                CloseDialog();
+                BuildFolderEntries();
+                if (AppState.CurrentView == DemoView.Files)
+                    Navigate(DemoView.Files, name);
+                ShowToast(saved ? $"Ordner „{name}“ wurde angelegt." : "Der Ordner konnte nicht gespeichert werden.");
+            })
+        };
+        ShowDialog("NEUER ORDNER", "Wie soll er heißen?", body, "Wird automatisch lokal gespeichert", buttons);
+    }
+
+    public void AddFileFromDisk()
+    {
+        if (string.IsNullOrWhiteSpace(AppState.CurrentFolder) ||
+            !LocalData.Folders.Contains(AppState.CurrentFolder, StringComparer.OrdinalIgnoreCase))
+        {
+            ShowToast("Lege zuerst über das Plus neben „Dateien“ einen Ordner an.");
+            return;
+        }
+
+        var picker = new OpenFileDialog
+        {
+            Title = "Datei zu Klar hinzufügen",
+            Filter = "Alle Dateien (*.*)|*.*",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+        if (picker.ShowDialog(this) != true) return;
+
+        try
+        {
+            var item = LocalStore.ImportFile(picker.FileName, AppState.CurrentFolder);
+            LocalData.Files.Add(item);
+            var saved = LocalStore.Save();
+            RefreshCurrentView();
+            ShowToast(saved
+                ? $"„{item.Title}“ wurde lokal gespeichert."
+                : "Die Datei wurde kopiert, aber der Eintrag konnte nicht gespeichert werden.");
+        }
+        catch (Exception ex)
+        {
+            ShowNoticeDialog("DATEI HINZUFÜGEN", "Datei konnte nicht hinzugefügt werden", ex.Message);
+        }
+    }
+
+    public void OpenStoredFile(FileItem file)
+    {
+        try
+        {
+            var path = LocalStore.GetStoredFilePath(file.StoredFileName);
+            if (!File.Exists(path))
+            {
+                ShowNoticeDialog("DATEI NICHT GEFUNDEN", file.Title,
+                    "Die Datei wurde im lokalen Datenordner nicht gefunden. Füge sie bei Bedarf erneut hinzu.");
+                return;
+            }
+
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = path,
+                UseShellExecute = true,
+                WorkingDirectory = Path.GetDirectoryName(path) ?? string.Empty
+            });
+        }
+        catch (Exception ex)
+        {
+            ShowNoticeDialog("DATEI ÖFFNEN", "Datei konnte nicht geöffnet werden", ex.Message);
+        }
+    }
 
     // ==================================================================
     //  Navigation und View-Wechsel
@@ -402,7 +843,10 @@ public partial class MainWindow : Window
         if (view == DemoView.Files)
         {
             var chosen = folder ?? AppState.CurrentFolder;
-            if (!DemoData.FilesByFolder.ContainsKey(chosen)) chosen = DemoData.Folders[0];
+            if (!LocalData.Folders.Contains(chosen, StringComparer.OrdinalIgnoreCase))
+                chosen = LocalData.Folders.FirstOrDefault() ?? string.Empty;
+            else
+                chosen = LocalData.Folders.First(f => f.Equals(chosen, StringComparison.OrdinalIgnoreCase));
             AppState.CurrentFolder = chosen;
         }
 
@@ -490,7 +934,7 @@ public partial class MainWindow : Window
             if (entry.CounterHost is not null) list.Add(entry.CounterHost);
         }
         list.Add(FilesSection);
-        list.Add(PrototypeBadge);
+        list.Add(StorageBadge);
         list.Add(SettingsLabel);
         return list.ToArray();
     }
@@ -634,6 +1078,22 @@ public partial class MainWindow : Window
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
         if (!_inSettings) OpenSettings();
+    }
+
+    private void ExitSettingsImmediately()
+    {
+        _settingsCts?.Cancel();
+        _inSettings = false;
+        SidebarHost.BeginAnimation(WidthProperty, null);
+        _sidebarCollapsed = false;
+        SidebarHost.Width = ExpandedSidebarWidth;
+        MainSidebar.Visibility = Visibility.Visible;
+        MainSidebar.Opacity = 1;
+        SettingsSidebar.Visibility = Visibility.Collapsed;
+        SettingsSidebar.Opacity = 0;
+        UpdateCollapseButtonState();
+        ApplySidebarAppearance(false, beforeReveal: false);
+        foreach (var element in GetSidebarFadeElements()) element.Opacity = 1;
     }
 
     private async void OpenSettings()
@@ -916,7 +1376,7 @@ public partial class MainWindow : Window
 
     private void PopulateSearchResults(string query, bool flyout)
     {
-        var results = DemoData.Search(query).Take(6).ToList();
+        var results = LocalData.Search(query).Take(6).ToList();
         var host = flyout ? FlyoutResultsList : SearchResultsList;
         host.Children.Clear();
 
@@ -1037,7 +1497,7 @@ public partial class MainWindow : Window
     {
         if (e.Key != Key.Enter) return;
         var query = sender is TextBox box ? box.Text : string.Empty;
-        var first = DemoData.Search(query).FirstOrDefault();
+        var first = LocalData.Search(query).FirstOrDefault();
         if (first is not null)
         {
             e.Handled = true;
@@ -1051,6 +1511,7 @@ public partial class MainWindow : Window
 
     private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
+        if (_onboardingActive) return;
         if (!_searchOpen) return;
         var source = e.OriginalSource as DependencyObject;
         if (IsWithin(source, InlineSearchPanel) || IsWithin(source, SearchResultsCard) ||
@@ -1072,7 +1533,8 @@ public partial class MainWindow : Window
         var fromBox = NewTextBox(existing?.Start.ToString("HH:mm") ?? "10:00");
         var toBox = NewTextBox(existing?.End.ToString("HH:mm") ?? "11:00");
         var placeBox = NewTextBox(existing?.Place ?? string.Empty);
-        var noteBox = NewTextBox(string.Empty, multiline: true, height: 94);
+        var kindBox = NewTextBox(existing?.Kind ?? "Persönlich");
+        var noteBox = NewTextBox(existing?.Note ?? string.Empty, multiline: true, height: 94);
 
         var row = new Grid { Margin = new Thickness(0, 0, 0, 14) };
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.25, GridUnitType.Star) });
@@ -1094,25 +1556,87 @@ public partial class MainWindow : Window
         body.Children.Add(Field("TITEL", titleBox, 14));
         body.Children.Add(row);
         body.Children.Add(Field("ORT", placeBox, 14));
+        body.Children.Add(Field("KATEGORIE", kindBox, 14));
         body.Children.Add(Field("NOTIZ", noteBox, 0));
 
         var buttons = new List<Button>();
         if (existing is not null)
         {
-            buttons.Add(DialogButton("Löschen", false,
-                () => { CloseDialog(); ShowToast("Löschen wird mit der echten App eingebaut – im Prototyp bleibt der Termin erhalten."); },
-                "IcoTrash"));
+            buttons.Add(DialogButton("Löschen", false, () => DeleteEvent(existing), "IcoTrash"));
         }
         buttons.Add(DialogButton("Abbrechen", false, CloseDialog));
         buttons.Add(DialogButton(existing is null ? "Termin anlegen" : "Termin speichern", true, () =>
         {
+            var title = titleBox.Text.Trim();
+            if (title.Length == 0)
+            {
+                ShowToast("Bitte gib einen Titel für den Termin ein.");
+                titleBox.Focus();
+                return;
+            }
+            if (!TryParseDate(dateBox.Text, out var day))
+            {
+                ShowToast("Bitte gib das Datum im Format TT.MM.JJJJ ein.");
+                dateBox.Focus();
+                return;
+            }
+            if (!TryParseTime(fromBox.Text, out var startTime) || !TryParseTime(toBox.Text, out var endTime))
+            {
+                ShowToast("Bitte gib die Uhrzeiten im Format HH:MM ein.");
+                fromBox.Focus();
+                return;
+            }
+
+            var start = day.Date + startTime;
+            var end = day.Date + endTime;
+            if (end <= start)
+            {
+                ShowToast("Die Endzeit muss nach der Startzeit liegen.");
+                toBox.Focus();
+                return;
+            }
+
+            var kind = kindBox.Text.Trim();
+            var updated = new CalendarEvent(
+                existing?.Id ?? Guid.NewGuid(),
+                start,
+                end,
+                title,
+                placeBox.Text.Trim(),
+                kind.Length == 0 ? "Allgemein" : kind,
+                noteBox.Text.Trim());
+
+            if (existing is not null)
+            {
+                var current = LocalData.Events.FirstOrDefault(e => e.Id == existing.Id);
+                if (current is not null) LocalData.Events.Remove(current);
+            }
+            var insertIndex = 0;
+            while (insertIndex < LocalData.Events.Count && LocalData.Events[insertIndex].Start <= start)
+                insertIndex++;
+            LocalData.Events.Insert(insertIndex, updated);
+
+            var saved = LocalStore.Save();
             CloseDialog();
-            ShowToast("Prototyp: Der Termin wird noch nicht gespeichert.");
+            RefreshCurrentView();
+            ShowToast(saved
+                ? (existing is null ? "Termin wurde gespeichert." : "Termin wurde aktualisiert.")
+                : "Der Termin konnte nicht gespeichert werden. Bitte prüfe den Speicherplatz.");
         }));
 
         ShowDialog(existing is null ? "NEUER TERMIN" : "TERMIN BEARBEITEN",
             existing is null ? "Was steht an?" : "Termin anpassen",
-            body, "Prototyp · ohne Speicherung", buttons);
+            body, "Wird automatisch lokal gespeichert", buttons);
+    }
+
+    private void DeleteEvent(CalendarEvent existing)
+    {
+        var item = LocalData.Events.FirstOrDefault(e => e.Id == existing.Id);
+        if (item is not null) LocalData.Events.Remove(item);
+        var saved = LocalStore.Save();
+        CloseDialog();
+        RefreshCurrentView();
+        ShowToast(saved ? "Termin wurde gelöscht." : "Der Termin konnte nicht gelöscht werden.");
     }
 
     public void OpenNoteDialog(NoteItem? existing)
@@ -1121,7 +1645,7 @@ public partial class MainWindow : Window
         var titleBox = NewTextBox(existing?.Title ?? string.Empty);
         var contentBox = NewTextBox(existing?.Excerpt ?? string.Empty, multiline: true, height: 150);
         var tagBox = NewTextBox(existing?.Tag ?? "Persönlich");
-        var pinRow = CreateToggleRow("Auf der Heute-Seite anpinnen", existing?.Pinned ?? false);
+        var pinRow = CreateToggleRow("Auf der Heute-Seite anpinnen", existing?.Pinned ?? false, out var pinToggle);
 
         var body = new StackPanel();
         body.Children.Add(Field("TITEL", titleBox, 14));
@@ -1132,20 +1656,66 @@ public partial class MainWindow : Window
         var buttons = new List<Button>();
         if (existing is not null)
         {
-            buttons.Add(DialogButton("Löschen", false,
-                () => { CloseDialog(); ShowToast("Löschen wird mit der echten App eingebaut – im Prototyp bleibt die Notiz erhalten."); },
-                "IcoTrash"));
+            buttons.Add(DialogButton("Löschen", false, () => DeleteNote(existing), "IcoTrash"));
         }
         buttons.Add(DialogButton("Abbrechen", false, CloseDialog));
         buttons.Add(DialogButton(existing is null ? "Notiz anlegen" : "Notiz speichern", true, () =>
         {
+            var title = titleBox.Text.Trim();
+            if (title.Length == 0)
+            {
+                ShowToast("Bitte gib einen Titel für die Notiz ein.");
+                titleBox.Focus();
+                return;
+            }
+
+            var tag = tagBox.Text.Trim();
+            var updated = new NoteItem(
+                existing?.Id ?? Guid.NewGuid(),
+                title,
+                contentBox.Text.Trim(),
+                tag.Length == 0 ? "Persönlich" : tag,
+                DateTime.Now,
+                pinToggle.IsChecked == true);
+
+            if (existing is not null)
+            {
+                var index = -1;
+                for (var i = 0; i < LocalData.Notes.Count; i++)
+                {
+                    if (LocalData.Notes[i].Id != existing.Id) continue;
+                    index = i;
+                    break;
+                }
+                if (index >= 0) LocalData.Notes[index] = updated;
+                else LocalData.Notes.Insert(0, updated);
+            }
+            else
+            {
+                LocalData.Notes.Insert(0, updated);
+            }
+
+            var saved = LocalStore.Save();
             CloseDialog();
-            ShowToast("Prototyp: Die Notiz wird noch nicht gespeichert.");
+            RefreshCurrentView();
+            ShowToast(saved
+                ? (existing is null ? "Notiz wurde gespeichert." : "Notiz wurde aktualisiert.")
+                : "Die Notiz konnte nicht gespeichert werden. Bitte prüfe den Speicherplatz.");
         }));
 
         ShowDialog(existing is null ? "NEUE NOTIZ" : "NOTIZ BEARBEITEN",
             existing is null ? "Was möchtest du festhalten?" : "Gedanke bearbeiten",
-            body, "Prototyp · ohne Speicherung", buttons);
+            body, "Wird automatisch lokal gespeichert", buttons);
+    }
+
+    private void DeleteNote(NoteItem existing)
+    {
+        var item = LocalData.Notes.FirstOrDefault(n => n.Id == existing.Id);
+        if (item is not null) LocalData.Notes.Remove(item);
+        var saved = LocalStore.Save();
+        CloseDialog();
+        RefreshCurrentView();
+        ShowToast(saved ? "Notiz wurde gelöscht." : "Die Notiz konnte nicht gelöscht werden.");
     }
 
     public void OpenTaskDialog(TaskItem? existing)
@@ -1177,13 +1747,59 @@ public partial class MainWindow : Window
             DialogButton("Abbrechen", false, CloseDialog),
             DialogButton(existing is null ? "Aufgabe anlegen" : "Aufgabe speichern", true, () =>
             {
+                var title = titleBox.Text.Trim();
+                if (title.Length == 0)
+                {
+                    ShowToast("Bitte gib einen Titel für die Aufgabe ein.");
+                    titleBox.Focus();
+                    return;
+                }
+                if (!TryParseDate(dueBox.Text, out var due))
+                {
+                    ShowToast("Bitte gib das Fälligkeitsdatum im Format TT.MM.JJJJ ein.");
+                    dueBox.Focus();
+                    return;
+                }
+
+                var area = areaBox.Text.Trim();
+                var updated = new TaskItem
+                {
+                    Id = existing?.Id ?? Guid.NewGuid(),
+                    Title = title,
+                    Detail = detailBox.Text.Trim(),
+                    Area = area.Length == 0 ? "Allgemein" : area,
+                    Due = due.Date,
+                    IsDone = existing?.IsDone ?? false
+                };
+
+                if (existing is not null)
+                {
+                    var index = -1;
+                    for (var i = 0; i < LocalData.Tasks.Count; i++)
+                    {
+                        if (LocalData.Tasks[i].Id != existing.Id) continue;
+                        index = i;
+                        break;
+                    }
+                    if (index >= 0) LocalData.Tasks[index] = updated;
+                    else LocalData.Tasks.Insert(0, updated);
+                }
+                else
+                {
+                    LocalData.Tasks.Insert(0, updated);
+                }
+
+                var saved = LocalStore.Save();
                 CloseDialog();
-                ShowToast("Prototyp: Die Aufgabe wird noch nicht gespeichert.");
+                RefreshCurrentView();
+                ShowToast(saved
+                    ? (existing is null ? "Aufgabe wurde gespeichert." : "Aufgabe wurde aktualisiert.")
+                    : "Die Aufgabe konnte nicht gespeichert werden. Bitte prüfe den Speicherplatz.");
             })
         };
         ShowDialog(existing is null ? "NEUE AUFGABE" : "AUFGABE BEARBEITEN",
             existing is null ? "Ein kleiner nächster Schritt" : "Aufgabe anpassen",
-            body, "Prototyp · ohne Speicherung", buttons);
+            body, "Wird automatisch lokal gespeichert", buttons);
     }
 
     public void OpenProjectDialog(ProjectItem? existing)
@@ -1192,25 +1808,134 @@ public partial class MainWindow : Window
         var titleBox = NewTextBox(existing?.Title ?? string.Empty);
         var ideaBox = NewTextBox(existing?.Description ?? string.Empty, multiline: true, height: 108);
         var status = existing?.Status ?? "In Arbeit";
-        var statusRow = CreateStatusRow(status);
+        var statusRadios = new List<RadioButton>();
+        var statusRow = CreateStatusRow(status, statusRadios);
+        var nextStepBox = NewTextBox(existing?.NextStep ?? "Ersten Schritt festlegen");
+        var horizonBox = NewTextBox(existing?.Horizon ?? "Diese Woche");
+        var progressBox = NewTextBox((existing?.Progress ?? 0).ToString(CultureInfo.InvariantCulture));
+
+        var metaRow = new Grid { Margin = new Thickness(0, 0, 0, 14) };
+        metaRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        metaRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        var horizonField = Field("HORIZONT", horizonBox, 0);
+        horizonField.Margin = new Thickness(0, 0, 7, 0);
+        var progressField = Field("FORTSCHRITT IN %", progressBox, 0);
+        progressField.Margin = new Thickness(7, 0, 0, 0);
+        Grid.SetColumn(progressField, 1);
+        metaRow.Children.Add(horizonField);
+        metaRow.Children.Add(progressField);
 
         var body = new StackPanel();
         body.Children.Add(Field("PROJEKT", titleBox, 14));
         body.Children.Add(Field("IDEE", ideaBox, 14));
+        body.Children.Add(Field("NÄCHSTER SCHRITT", nextStepBox, 14));
+        body.Children.Add(metaRow);
         body.Children.Add(statusRow);
 
-        var buttons = new List<Button>
+        var buttons = new List<Button>();
+        if (existing is not null)
+            buttons.Add(DialogButton("Löschen", false, () => DeleteProject(existing), "IcoTrash"));
+        buttons.Add(DialogButton("Abbrechen", false, CloseDialog));
+        buttons.Add(DialogButton(existing is null ? "Projekt anlegen" : "Projekt speichern", true, () =>
         {
-            DialogButton("Abbrechen", false, CloseDialog),
-            DialogButton(existing is null ? "Projekt anlegen" : "Projekt speichern", true, () =>
+            var title = titleBox.Text.Trim();
+            if (title.Length == 0)
             {
-                CloseDialog();
-                ShowToast("Prototyp: Das Projekt wird noch nicht gespeichert.");
-            })
-        };
+                ShowToast("Bitte gib einen Titel für das Projekt ein.");
+                titleBox.Focus();
+                return;
+            }
+            if (!int.TryParse(progressBox.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var progress) ||
+                progress is < 0 or > 100)
+            {
+                ShowToast("Bitte gib den Fortschritt als Zahl zwischen 0 und 100 ein.");
+                progressBox.Focus();
+                return;
+            }
+
+            var chosenStatus = statusRadios.FirstOrDefault(r => r.IsChecked == true)?.Content?.ToString() ?? "In Arbeit";
+            var updated = new ProjectItem(
+                existing?.Id ?? Guid.NewGuid(),
+                title,
+                ideaBox.Text.Trim(),
+                chosenStatus,
+                progress,
+                nextStepBox.Text.Trim().Length == 0 ? "Ersten Schritt festlegen" : nextStepBox.Text.Trim(),
+                horizonBox.Text.Trim().Length == 0 ? "Diese Woche" : horizonBox.Text.Trim());
+
+            if (existing is not null)
+            {
+                var index = -1;
+                for (var i = 0; i < LocalData.Projects.Count; i++)
+                {
+                    if (LocalData.Projects[i].Id != existing.Id) continue;
+                    index = i;
+                    break;
+                }
+                if (index >= 0) LocalData.Projects[index] = updated;
+                else LocalData.Projects.Insert(0, updated);
+            }
+            else
+            {
+                LocalData.Projects.Insert(0, updated);
+            }
+
+            var saved = LocalStore.Save();
+            CloseDialog();
+            RefreshCurrentView();
+            ShowToast(saved
+                ? (existing is null ? "Projekt wurde gespeichert." : "Projekt wurde aktualisiert.")
+                : "Das Projekt konnte nicht gespeichert werden. Bitte prüfe den Speicherplatz.");
+        }));
         ShowDialog(existing is null ? "NEUES PROJEKT" : "PROJEKT BEARBEITEN",
             existing is null ? "Eine Idee bekommt Richtung" : "Projekt anpassen",
-            body, "Prototyp · ohne Speicherung", buttons);
+            body, "Wird automatisch lokal gespeichert", buttons);
+    }
+
+    private void DeleteProject(ProjectItem existing)
+    {
+        var item = LocalData.Projects.FirstOrDefault(p => p.Id == existing.Id);
+        if (item is not null) LocalData.Projects.Remove(item);
+        var saved = LocalStore.Save();
+        CloseDialog();
+        RefreshCurrentView();
+        ShowToast(saved ? "Projekt wurde gelöscht." : "Das Projekt konnte nicht gelöscht werden.");
+    }
+
+    private static bool TryParseDate(string text, out DateTime date)
+        => DateTime.TryParseExact(
+            text.Trim(),
+            new[] { "dd.MM.yyyy", "d.M.yyyy", "yyyy-MM-dd" },
+            GermanFormat.Culture,
+            DateTimeStyles.None,
+            out date);
+
+    private static bool TryParseTime(string text, out TimeSpan time)
+    {
+        if (DateTime.TryParseExact(
+                text.Trim(),
+                new[] { "H:mm", "HH:mm" },
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out var parsed))
+        {
+            time = parsed.TimeOfDay;
+            return true;
+        }
+        time = default;
+        return false;
+    }
+
+    private void RefreshCurrentView()
+    {
+        UpdateSidebarCounts();
+        if (_currentView is TodayView today) today.RefreshData();
+        else if (_currentView is CalendarView calendar) calendar.RefreshData();
+        else if (_currentView is TasksView tasks) tasks.Refresh();
+        else if (_currentView is FilesView files) files.Reload();
+        else if (_currentView is NotesView notes) notes.Refresh();
+        else if (_currentView is ProjectsView projects) projects.Refresh();
+        _settingsView?.RefreshDataSummary();
     }
 
     public void OpenDeleteTaskDialog(TaskItem task)
@@ -1219,7 +1944,7 @@ public partial class MainWindow : Window
         var body = new StackPanel();
         body.Children.Add(new TextBlock
         {
-            Text = $"Möchtest du „{task.Title}“ wirklich löschen? In der echten App verschwindet die Aufgabe dann aus deiner Liste.",
+            Text = $"Möchtest du „{task.Title}“ wirklich löschen? Die Aufgabe wird dauerhaft von diesem Gerät entfernt.",
             Style = (Style)FindResource("BodyTextStyle"),
             Margin = new Thickness(0, 0, 0, 4)
         });
@@ -1228,12 +1953,16 @@ public partial class MainWindow : Window
             DialogButton("Abbrechen", false, CloseDialog),
             DialogButton("Aufgabe löschen", true, () =>
             {
+                var item = LocalData.Tasks.FirstOrDefault(t => t.Id == task.Id);
+                if (item is not null) LocalData.Tasks.Remove(item);
+                var saved = LocalStore.Save();
                 CloseDialog();
-                ShowToast("Prototyp: Aufgaben werden noch nicht gelöscht.");
+                RefreshCurrentView();
+                ShowToast(saved ? "Aufgabe wurde gelöscht." : "Die Aufgabe konnte nicht gelöscht werden.");
             }, "IcoTrash")
         };
         ShowDialog("AUFGABE LÖSCHEN", "Diese Aufgabe entfernen?", body,
-            "Prototyp · nichts wird gelöscht", buttons);
+            "Wird automatisch lokal gespeichert", buttons);
     }
 
     public void OpenResetDialog()
@@ -1242,7 +1971,7 @@ public partial class MainWindow : Window
         var body = new StackPanel();
         body.Children.Add(new TextBlock
         {
-            Text = "Alle Notizen, Termine, Aufgaben, Projekte und Einstellungen werden auf den Ausgangszustand zurückgesetzt. Dieser Schritt lässt sich nicht rückgängig machen.",
+            Text = "Alle Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen werden dauerhaft von diesem Gerät gelöscht. Danach beginnst du wieder mit der Willkommensführung.",
             Style = (Style)FindResource("BodyTextStyle"),
             Margin = new Thickness(0, 0, 0, 14)
         });
@@ -1250,7 +1979,7 @@ public partial class MainWindow : Window
         notice.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
         notice.Child = new TextBlock
         {
-            Text = "Nur Vorschau: Im Prototyp werden keine Daten gelöscht.",
+            Text = "Dieser Schritt lässt sich nicht rückgängig machen. Der Updater-Verlauf bleibt erhalten.",
             Style = (Style)FindResource("SmallTextStyle"),
             TextWrapping = TextWrapping.Wrap
         };
@@ -1261,14 +1990,28 @@ public partial class MainWindow : Window
             DialogButton("Alles zurücksetzen", true, () =>
             {
                 CloseDialog();
-                ShowToast("Prototyp: Es wurden keine Daten gelöscht.");
+                ResetAllData();
             }, "IcoTrash")
         };
         ShowDialog("DATEN ZURÜCKSETZEN", "Wirklich neu anfangen?", body,
-            "Prototyp · keine Daten werden gelöscht", buttons);
+            "Daten bleiben bis zur Bestätigung erhalten", buttons);
     }
 
-    public void ShowPrototypeHint(string title, string message)
+    private void ResetAllData()
+    {
+        DetachTaskHandlers();
+        LocalStore.ResetAll();
+        ThemeManager.Apply(KlarPrototype.ThemeMode.Dark);
+        _settingsView = null;
+        ExitSettingsImmediately();
+        BuildFolderEntries();
+        UpdateSidebarCounts();
+        _currentView = null;
+        ViewHost.Content = null;
+        ShowOnboarding();
+    }
+
+    public void ShowNoticeDialog(string title, string message)
     {
         if (_dialogOpen) return;
         var body = new StackPanel();
@@ -1278,7 +2021,21 @@ public partial class MainWindow : Window
             Style = (Style)FindResource("BodyTextStyle")
         });
         var buttons = new List<Button> { DialogButton("Verstanden", true, CloseDialog) };
-        ShowDialog("HINWEIS", title, body, "UI-Prototyp · keine Änderung an deinen Daten", buttons);
+        ShowDialog("HINWEIS", title, body, "Klar · lokal auf diesem Gerät", buttons);
+    }
+
+    private void ShowNoticeDialog(string eyebrow, string title, string message)
+    {
+        if (_dialogOpen) return;
+        var body = new StackPanel();
+        body.Children.Add(new TextBlock
+        {
+            Text = message,
+            Style = (Style)FindResource("BodyTextStyle"),
+            TextWrapping = TextWrapping.Wrap
+        });
+        var buttons = new List<Button> { DialogButton("Verstanden", true, CloseDialog) };
+        ShowDialog(eyebrow, title, body, "Klar · lokal auf diesem Gerät", buttons);
     }
 
     private TextBox NewTextBox(string text, bool multiline = false, double height = 0)
@@ -1310,11 +2067,12 @@ public partial class MainWindow : Window
             Style = (Style)FindResource("LabelTextStyle"),
             FontSize = 10.5
         });
+        AutomationProperties.SetName(box, GermanFormat.Capitalize(label.ToLower(GermanFormat.Culture)));
         panel.Children.Add(box);
         return panel;
     }
 
-    private FrameworkElement CreateToggleRow(string label, bool isChecked)
+    private FrameworkElement CreateToggleRow(string label, bool isChecked, out ToggleSwitch toggle)
     {
         var grid = new Grid { Margin = new Thickness(0, 1, 0, 8) };
         var text = new TextBlock
@@ -1322,7 +2080,7 @@ public partial class MainWindow : Window
             Text = label, Style = (Style)FindResource("BodyTextStyle"),
             VerticalAlignment = VerticalAlignment.Center
         };
-        var toggle = new ToggleSwitch
+        toggle = new ToggleSwitch
         {
             IsChecked = isChecked, HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center
@@ -1333,7 +2091,7 @@ public partial class MainWindow : Window
         return grid;
     }
 
-    private FrameworkElement CreateStatusRow(string selected)
+    private FrameworkElement CreateStatusRow(string selected, List<RadioButton>? radios = null)
     {
         var wrapper = new StackPanel { Margin = new Thickness(0, 0, 0, 2) };
         wrapper.Children.Add(new TextBlock
@@ -1346,12 +2104,14 @@ public partial class MainWindow : Window
         var groupName = $"ProjectStatus{_dialogVersion}";
         foreach (var status in new[] { "In Arbeit", "Geplant", "Pausiert" })
         {
-            stack.Children.Add(new RadioButton
+            var radio = new RadioButton
             {
                 Content = status, GroupName = groupName,
                 Style = (Style)FindResource("SegmentRadioStyle"),
                 IsChecked = status == selected
-            });
+            };
+            radios?.Add(radio);
+            stack.Children.Add(radio);
         }
         holder.Child = stack;
         wrapper.Children.Add(holder);
@@ -1388,6 +2148,7 @@ public partial class MainWindow : Window
             });
             button.Content = content;
         }
+        AutomationProperties.SetName(button, label);
         button.Click += (_, _) => onClick();
         return button;
     }
@@ -1878,6 +2639,11 @@ public partial class MainWindow : Window
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (_onboardingActive)
+        {
+            if (e.Key == Key.Escape) e.Handled = true;
+            return;
+        }
         if (e.Key == Key.Escape)
         {
             if (_dialogOpen)
@@ -1913,6 +2679,7 @@ public partial class MainWindow : Window
         {
             ThemeManager.Toggle();
             AppState.IsDark = ThemeManager.Current == KlarPrototype.ThemeMode.Dark;
+            LocalStore.Save();
             _settingsView?.SyncFromAppState();
             e.Handled = true;
             return;

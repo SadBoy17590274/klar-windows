@@ -9,10 +9,16 @@ public partial class ProjectsView : UserControl
     public ProjectsView()
     {
         InitializeComponent();
-        DataContext = DemoData.Projects;
+        Refresh();
     }
 
     private MainWindow? Host => Window.GetWindow(this) as MainWindow;
+
+    public void Refresh()
+    {
+        DataContext = LocalData.Projects;
+        EmptyState.Visibility = LocalData.Projects.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
 
     private void NewProject_Click(object sender, RoutedEventArgs e)
         => Host?.OpenProjectDialog(null);
