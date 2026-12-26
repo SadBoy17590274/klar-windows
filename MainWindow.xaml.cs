@@ -24,13 +24,6 @@ namespace KlarPrototype;
 
 public partial class MainWindow : Window
 {
-    private const double ExpandedSidebarWidth = 292;
-    private const double CollapsedSidebarWidth = 78;
-    private const double SettingsSidebarWidth = 244;
-    private const double ExpandDuration = 430;
-    private const double IndicatorStep = 52;
-    private const double InlineSearchOpenHeight = 52;
-
     private sealed class NavEntry
     {
         public required DemoView View { get; init; }
@@ -51,10 +44,7 @@ public partial class MainWindow : Window
     private readonly List<NavEntry> _navEntries = new();
     private readonly List<FolderEntry> _folderEntries = new();
     private bool _windowLoaded;
-    private bool _sidebarCollapsed;
     private bool _inSettings;
-    private bool _searchOpen;
-    private bool _searchIsFlyout;
     private bool _suppressSearchChange;
     private bool _dialogOpen;
     private bool _dialogDismissable = true;
@@ -62,9 +52,6 @@ public partial class MainWindow : Window
     private DemoView _returnView = DemoView.Today;
     private UserControl? _currentView;
     private SettingsView? _settingsView;
-    private CancellationTokenSource? _sidebarCts;
-    private CancellationTokenSource? _searchCts;
-    private CancellationTokenSource? _settingsCts;
     private CancellationTokenSource? _toastCts;
     private readonly CancellationTokenSource _lifetimeCts = new();
     private bool _updateCheckInProgress;
@@ -92,8 +79,6 @@ public partial class MainWindow : Window
         });
 
         BuildFolderEntries();
-        SettingsSidebar.CategoryChanged += SettingsSidebar_CategoryChanged;
-        SettingsSidebar.BackRequested += SettingsSidebar_BackRequested;
         Loaded += MainWindow_Loaded;
         LocalData.Tasks.CollectionChanged += Tasks_CollectionChanged;
         AttachTaskHandlers();
@@ -246,8 +231,8 @@ public partial class MainWindow : Window
             {
                 new OnboardingFeature("IcoPlus", "Neu anlegen", "Mit dem orangefarbenen Plus oben rechts erstellst du Termine, Notizen, Aufgaben und Projekte."),
                 new OnboardingFeature("IcoEdit", "Öffnen & bearbeiten", "Klicke auf eine Karte, um sie zu bearbeiten. Aufgaben hakst du direkt in der Liste ab."),
-                new OnboardingFeature("IcoSearch", "Alles durchsuchen", "Über die Lupe findest du Termine, Notizen, Aufgaben, Projekte und Dateien."),
-                new OnboardingFeature("IcoGear", "Einstellungen", "Unten links stellst du Darstellung, Kalender, Daten und Updates ein.")
+                new OnboardingFeature("IcoSearch", "Alles durchsuchen", "Über die Suchleiste oben in der Mitte findest du Termine, Notizen, Aufgaben, Projekte und Dateien."),
+                new OnboardingFeature("IcoGear", "Einstellungen", "Oben rechts in der Leiste stellst du Darstellung, Kalender, Daten und Updates ein.")
             }),
         new("DEINE DATEN", "Bleibt bei dir. Dauerhaft.",
             "Klar speichert jede Änderung automatisch lokal auf deinem PC. Kein Konto, keine Cloud, kein Tracking.",
@@ -262,7 +247,7 @@ public partial class MainWindow : Window
             "Du bist startklar. Lege deinen ersten Termin, deine erste Notiz oder deine erste Aufgabe an. Klar prüft beim Start außerdem automatisch auf Updates.",
             new[]
             {
-                new OnboardingFeature("IcoSparkles", "Tipp", "Mit „Eintrag“ oben rechts beginnst du mit einem Termin. Alles andere findest du in der linken Leiste.")
+                new OnboardingFeature("IcoSparkles", "Tipp", "Mit „Eintrag“ oben rechts beginnst du mit einem Termin. Alles andere findest du in der schmalen Leiste oben.")
             })
     };
 
@@ -271,6 +256,7 @@ public partial class MainWindow : Window
         _onboardingActive = true;
         _onboardingStep = 0;
         CloseSearch(true);
+        HideFilesMenu();
         Root.Visibility = Visibility.Collapsed;
         OnboardingLayer.Visibility = Visibility.Visible;
         OnboardingLayer.Opacity = 1;
@@ -548,14 +534,51 @@ public partial class MainWindow : Window
 
     public void RefreshWorkspaceBrand()
     {
-        BrandSubtitle.Text = string.IsNullOrWhiteSpace(AppState.WorkspaceName)
+        var name = string.IsNullOrWhiteSpace(AppState.WorkspaceName)
             ? "Dein persönlicher Raum"
             : AppState.WorkspaceName;
+        BrandPanel.ToolTip = name;
+        Title = name == "Mein Klar" ? "Klar" : $"Klar – {name}";
     }
 
     // ==================================================================
-    //  Sidebar: Ordner, Navigation, aktive Zustände
+    //  Obere Leiste: Ordner, Navigation, aktive Zustände
     // ==================================================================
+
+    private void TopBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed) return;
+        var source = e.OriginalSource as DependencyObject;
+        if (IsWithin(source, TopNav) || IsWithin(source, TopSearchPanel) ||
+            IsWithin(source, TopActions) || IsWithin(source, WindowControls))
+            return;
+        try
+        {
+            DragMove();
+        }
+        catch (InvalidOperationException)
+        {
+            // Die Maustaste wurde zwischenzeitlich losgelassen.
+        }
+    }
+
+    private void FilesButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_dialogOpen || _onboardingActive) return;
+        CloseSearch(true);
+        if (FilesMenuCard.Visibility == Visibility.Visible)
+        {
+            HideFilesMenu();
+            return;
+        }
+        BuildFolderEntries();
+        FilesMenuCard.Visibility = Visibility.Visible;
+    }
+
+    private void HideFilesMenu()
+    {
+        FilesMenuCard.Visibility = Visibility.Collapsed;
+    }
 
     private void BuildFolderEntries()
     {
@@ -565,6 +588,18 @@ public partial class MainWindow : Window
         var chevron = (Geometry)FindResource("IcoChevronRight");
         var textFont = (FontFamily)FindResource("TextFont");
         var style = (Style)FindResource("FolderButtonStyle");
+
+        if (LocalData.Folders.Count == 0)
+        {
+            FolderList.Children.Add(new TextBlock
+            {
+                Text = "Noch keine Ordner. Lege mit dem Plus oben deinen ersten Ordner an.",
+                Style = (Style)FindResource("SmallTextStyle"),
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(11, 8, 11, 10)
+            });
+            return;
+        }
 
         foreach (var folder in LocalData.Folders)
         {
@@ -656,74 +691,51 @@ public partial class MainWindow : Window
     private void UpdateNavSelection(DemoView view, bool animateIndicator)
     {
         var isFiles = view == DemoView.Files;
-        var index = -1;
-        for (var i = 0; i < _navEntries.Count; i++)
+        foreach (var entry in _navEntries)
         {
-            var active = !isFiles && _navEntries[i].View == view;
-            SetNavEntryActive(_navEntries[i], active);
-            if (active) index = i;
+            SetNavEntryActive(entry, !isFiles && view != DemoView.Settings && entry.View == view);
         }
         SetFolderEntriesState(isFiles);
+        SetTopActionActive(FilesButton, FilesIcon, FilesLabel, isFiles);
+        SetTopActionActive(SettingsButton, SettingsGearIcon, SettingsLabel, view == DemoView.Settings);
+    }
 
-        if (isFiles || index < 0)
+    private void SetTopActionActive(Button button, IconView icon, TextBlock label, bool active)
+    {
+        if (active)
         {
-            AnimateIndicatorY(NavIndicatorTransform.Y, animateIndicator);
-            AnimateIndicatorOpacity(0, animateIndicator);
+            icon.Foreground = (Brush)FindResource("AccentBrush");
+            label.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
+            label.FontWeight = FontWeights.SemiBold;
+            button.SetResourceReference(Control.BackgroundProperty, "SelectedBgBrush");
         }
         else
         {
-            AnimateIndicatorY(index * IndicatorStep, animateIndicator);
-            AnimateIndicatorOpacity(1, false);
+            icon.SetResourceReference(Control.ForegroundProperty, "TextSecondaryBrush");
+            label.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+            label.FontWeight = FontWeights.Medium;
+            button.Background = Brushes.Transparent;
         }
-    }
-
-    private void AnimateIndicatorY(double target, bool animate)
-    {
-        if (!animate || !AppState.AnimationsEnabled)
-        {
-            NavIndicatorTransform.BeginAnimation(TranslateTransform.YProperty, null);
-            NavIndicatorTransform.Y = target;
-            return;
-        }
-        var from = NavIndicatorTransform.Y;
-        if (Math.Abs(from - target) < 0.5) return;
-        NavIndicatorTransform.Y = target;
-        NavIndicatorTransform.BeginAnimation(TranslateTransform.YProperty,
-            new DoubleAnimation(from, target, TimeSpan.FromMilliseconds(320))
-            {
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                FillBehavior = FillBehavior.Stop
-            });
-    }
-
-    private void AnimateIndicatorOpacity(double target, bool animate)
-    {
-        if (!animate || !AppState.AnimationsEnabled)
-        {
-            NavIndicator.BeginAnimation(OpacityProperty, null);
-            NavIndicator.Opacity = target;
-            return;
-        }
-        var from = NavIndicator.Opacity;
-        if (Math.Abs(from - target) < 0.01) return;
-        AnimateOpacityNow(NavIndicator, target, 180);
     }
 
     private void Nav_Click(object sender, RoutedEventArgs e)
     {
-        if (_inSettings) return;
         if (sender is Button { Tag: string tag } && Enum.TryParse<DemoView>(tag, out var view))
             Navigate(view);
     }
 
     private void Folder_Click(object sender, RoutedEventArgs e)
     {
-        if (_inSettings) return;
+        HideFilesMenu();
         if (sender is Button { Tag: string folder })
             Navigate(DemoView.Files, folder);
     }
 
-    private void AddFolder_Click(object sender, RoutedEventArgs e) => OpenAddFolderDialog();
+    private void AddFolder_Click(object sender, RoutedEventArgs e)
+    {
+        HideFilesMenu();
+        OpenAddFolderDialog();
+    }
 
     private void OpenAddFolderDialog()
     {
@@ -733,7 +745,7 @@ public partial class MainWindow : Window
         body.Children.Add(Field("NAME DES ORDNERS", nameBox, 10));
         body.Children.Add(new TextBlock
         {
-            Text = "Der Ordner wird in der linken Seitenleiste angezeigt. Seine Dateien bleiben ausschließlich auf diesem Gerät.",
+            Text = "Der Ordner erscheint oben unter „Dateien“. Seine Dateien bleiben ausschließlich auf diesem Gerät.",
             Style = (Style)FindResource("SmallTextStyle"),
             TextWrapping = TextWrapping.Wrap
         });
@@ -773,7 +785,7 @@ public partial class MainWindow : Window
         if (string.IsNullOrWhiteSpace(AppState.CurrentFolder) ||
             !LocalData.Folders.Contains(AppState.CurrentFolder, StringComparer.OrdinalIgnoreCase))
         {
-            ShowToast("Lege zuerst über das Plus neben „Dateien“ einen Ordner an.");
+            ShowToast("Lege zuerst oben unter „Dateien“ einen Ordner an.");
             return;
         }
 
@@ -833,13 +845,13 @@ public partial class MainWindow : Window
 
     private void Navigate(DemoView view, string? folder = null, bool animate = true, bool animateIndicator = true)
     {
-        if (_inSettings) return;
         if (view == DemoView.Settings)
         {
             OpenSettings();
             return;
         }
 
+        _inSettings = false;
         if (view == DemoView.Files)
         {
             var chosen = folder ?? AppState.CurrentFolder;
@@ -851,6 +863,7 @@ public partial class MainWindow : Window
         }
 
         CloseSearch(true);
+        HideFilesMenu();
         AppState.CurrentView = view;
         _currentView = view switch
         {
@@ -922,157 +935,7 @@ public partial class MainWindow : Window
     }
 
     // ==================================================================
-    //  Sidebar: Ein-/Ausklappen
-    // ==================================================================
-
-    private FrameworkElement[] GetSidebarFadeElements()
-    {
-        var list = new List<FrameworkElement> { BrandPanel };
-        foreach (var entry in _navEntries)
-        {
-            list.Add(entry.Label);
-            if (entry.CounterHost is not null) list.Add(entry.CounterHost);
-        }
-        list.Add(FilesSection);
-        list.Add(StorageBadge);
-        list.Add(SettingsLabel);
-        return list.ToArray();
-    }
-
-    private void SidebarCollapseButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_inSettings) return;
-        _ = SetSidebarCollapsedAsync(!_sidebarCollapsed);
-    }
-
-    private void UpdateCollapseButtonState()
-    {
-        CollapseIcon.Data = (Geometry)FindResource(_sidebarCollapsed ? "IcoChevronRight" : "IcoChevronLeft");
-        SidebarCollapseButton.ToolTip = _sidebarCollapsed ? "Sidebar ausklappen" : "Sidebar minimieren";
-        AutomationProperties.SetName(SidebarCollapseButton,
-            _sidebarCollapsed ? "Sidebar ausklappen" : "Sidebar minimieren");
-    }
-
-    private async Task SetSidebarCollapsedAsync(bool collapse)
-    {
-        _sidebarCollapsed = collapse;
-        UpdateCollapseButtonState();
-        CloseSearch(true);
-        _sidebarCts?.Cancel();
-        var cts = new CancellationTokenSource();
-        _sidebarCts = cts;
-        var animate = AppState.AnimationsEnabled;
-        var targetWidth = collapse ? CollapsedSidebarWidth : ExpandedSidebarWidth;
-
-        if (!animate)
-        {
-            SidebarHost.Width = targetWidth;
-            ApplySidebarAppearance(collapse, beforeReveal: false);
-            return;
-        }
-
-        if (collapse)
-        {
-            foreach (var el in GetSidebarFadeElements())
-                AnimateOpacityNow(el, 0, 155);
-            AnimateSidebarWidth(targetWidth, ExpandDuration);
-            try { await Task.Delay(165, cts.Token); } catch { return; }
-            if (cts != _sidebarCts) return;
-            ApplySidebarAppearance(true, beforeReveal: false);
-        }
-        else
-        {
-            ApplySidebarAppearance(false, beforeReveal: true);
-            AnimateSidebarWidth(targetWidth, ExpandDuration);
-            try { await Task.Delay(105, cts.Token); } catch { return; }
-            if (cts != _sidebarCts) return;
-            foreach (var el in GetSidebarFadeElements())
-                AnimateOpacityNow(el, 1, 250);
-        }
-    }
-
-    /// <summary>
-    /// Setzt das kompakte oder breite Erscheinungsbild der Sidebar. Die Breite
-    /// selbst wird separat animiert.
-    /// </summary>
-    private void ApplySidebarAppearance(bool compact, bool beforeReveal)
-    {
-        var fadeElements = GetSidebarFadeElements();
-        foreach (var entry in _navEntries)
-        {
-            var grid = (Grid)entry.Button.Content;
-            if (compact)
-            {
-                entry.Button.Padding = new Thickness(0);
-                entry.Button.HorizontalContentAlignment = HorizontalAlignment.Center;
-                grid.ColumnDefinitions[0].Width = new GridLength(20);
-            }
-            else
-            {
-                entry.Button.Padding = new Thickness(10, 0, 10, 0);
-                entry.Button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-                grid.ColumnDefinitions[0].Width = new GridLength(30);
-            }
-        }
-
-        if (SettingsButton.Content is Grid settingsGrid)
-        {
-            SettingsButton.Padding = compact ? new Thickness(0) : new Thickness(10, 0, 10, 0);
-            SettingsButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
-            settingsGrid.ColumnDefinitions[0].Width = new GridLength(compact ? 20 : 30);
-        }
-
-        var topButtonWidth = compact ? 28d : 34d;
-        var topButtonHeight = compact ? 30d : 34d;
-        SidebarSearchButton.Width = topButtonWidth;
-        SidebarSearchButton.Height = topButtonHeight;
-        SidebarCollapseButton.Width = topButtonWidth;
-        SidebarCollapseButton.Height = topButtonHeight;
-
-        foreach (var element in fadeElements)
-        {
-            element.BeginAnimation(OpacityProperty, null);
-            if (compact)
-            {
-                element.Visibility = Visibility.Collapsed;
-                element.Opacity = 1; // bereit für das nächste Ausklappen
-            }
-            else
-            {
-                element.Visibility = Visibility.Visible;
-                element.Opacity = beforeReveal ? 0 : 1;
-            }
-        }
-
-        if (compact)
-        {
-            InlineSearchPanel.Visibility = Visibility.Collapsed;
-            InlineSearchPanel.Height = 0;
-            InlineSearchPanel.Opacity = 0;
-        }
-    }
-
-    private void AnimateSidebarWidth(double target, double milliseconds)
-    {
-        if (!AppState.AnimationsEnabled)
-        {
-            SidebarHost.BeginAnimation(WidthProperty, null);
-            SidebarHost.Width = target;
-            return;
-        }
-        var from = SidebarHost.ActualWidth > 1 ? SidebarHost.ActualWidth : SidebarHost.Width;
-        SidebarHost.Width = target;
-        if (Math.Abs(from - target) < 0.5) return;
-        SidebarHost.BeginAnimation(WidthProperty,
-            new DoubleAnimation(from, target, TimeSpan.FromMilliseconds(milliseconds))
-            {
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut },
-                FillBehavior = FillBehavior.Stop
-            });
-    }
-
-    // ==================================================================
-    //  Einstellungen: Kategorieleiste ein- und ausblenden
+    //  Einstellungen
     // ==================================================================
 
     private void Settings_Click(object sender, RoutedEventArgs e)
@@ -1080,332 +943,112 @@ public partial class MainWindow : Window
         if (!_inSettings) OpenSettings();
     }
 
-    private void ExitSettingsImmediately()
-    {
-        _settingsCts?.Cancel();
-        _inSettings = false;
-        SidebarHost.BeginAnimation(WidthProperty, null);
-        _sidebarCollapsed = false;
-        SidebarHost.Width = ExpandedSidebarWidth;
-        MainSidebar.Visibility = Visibility.Visible;
-        MainSidebar.Opacity = 1;
-        SettingsSidebar.Visibility = Visibility.Collapsed;
-        SettingsSidebar.Opacity = 0;
-        UpdateCollapseButtonState();
-        ApplySidebarAppearance(false, beforeReveal: false);
-        foreach (var element in GetSidebarFadeElements()) element.Opacity = 1;
-    }
-
-    private async void OpenSettings()
+    private void OpenSettings()
     {
         if (_inSettings) return;
         _inSettings = true;
         _returnView = AppState.CurrentView is DemoView.Settings ? DemoView.Today : AppState.CurrentView;
         AppState.CurrentView = DemoView.Settings;
         CloseSearch(true);
-        _sidebarCts?.Cancel();
-        _settingsCts?.Cancel();
-        var cts = new CancellationTokenSource();
-        _settingsCts = cts;
-
+        HideFilesMenu();
         _settingsView ??= new SettingsView();
+        _settingsView.SyncFromAppState();
         _settingsView.SetUpdateStatus(_updateStatus);
         _settingsView.SetUpdateBusy(_updateCheckInProgress);
         _settingsView.ShowCategory(AppState.SettingsCategory, false);
         ViewHost.Content = _settingsView;
-        SettingsSidebar.SetCategory(AppState.SettingsCategory, false);
-        SettingsSidebar.Visibility = Visibility.Visible;
-        SettingsSidebar.Opacity = 0;
-
-        var animate = AppState.AnimationsEnabled;
-        if (animate)
-        {
-            AnimateSidebarWidth(SettingsSidebarWidth, 380);
-            AnimateOpacityNow(MainSidebar, 0, 170);
-            AnimateOpacityNow(SettingsSidebar, 1, 270);
-        }
-        else
-        {
-            SidebarHost.Width = SettingsSidebarWidth;
-            MainSidebar.Opacity = 0;
-            SettingsSidebar.Opacity = 1;
-        }
-
-        _ = Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
-        {
-            if (cts == _settingsCts) PlayReveal(_settingsView);
-        }));
-
-        try { await Task.Delay(animate ? 260 : 1, cts.Token); } catch { return; }
-        if (!_inSettings || cts != _settingsCts) return;
-        MainSidebar.Visibility = Visibility.Collapsed;
-        SettingsSidebar.Opacity = 1;
-        SidebarHost.Width = SettingsSidebarWidth;
+        _currentView = _settingsView;
+        UpdateNavSelection(DemoView.Settings, false);
+        PlayReveal(_settingsView);
     }
 
-    private void SettingsSidebar_CategoryChanged(object? sender, SettingsCategory category)
-    {
-        if (!_inSettings) return;
-        _settingsView?.ShowCategory(category, true);
-    }
-
-    private void SettingsSidebar_BackRequested(object? sender, EventArgs e)
-        => _ = CloseSettingsAsync();
-
-    private async Task CloseSettingsAsync()
+    /// <summary>Wird vom Zurück-Pfeil in den Einstellungen aufgerufen.</summary>
+    public void LeaveSettings()
     {
         if (!_inSettings) return;
         _inSettings = false;
-        _settingsCts?.Cancel();
-        var cts = new CancellationTokenSource();
-        _settingsCts = cts;
-        var targetWidth = _sidebarCollapsed ? CollapsedSidebarWidth : ExpandedSidebarWidth;
-        var animate = AppState.AnimationsEnabled;
-
-        MainSidebar.Visibility = Visibility.Visible;
-        MainSidebar.Opacity = 0;
-        if (_sidebarCollapsed)
-        {
-            ApplySidebarAppearance(true, beforeReveal: false);
-        }
-        else
-        {
-            // Breite Darstellung wiederherstellen, aber noch transparent.
-            ApplySidebarAppearance(false, beforeReveal: false);
-            foreach (var el in GetSidebarFadeElements()) el.Opacity = 1;
-        }
-
-        // Inhalt und Navigation sofort zurückwechseln; die Sidebar blendet weich nach.
-        Navigate(_returnView, _returnView == DemoView.Files ? AppState.CurrentFolder : null, true, true);
-
-        if (animate)
-        {
-            AnimateSidebarWidth(targetWidth, 380);
-            AnimateOpacityNow(SettingsSidebar, 0, 190);
-            AnimateOpacityNow(MainSidebar, 1, 290);
-            try { await Task.Delay(390, cts.Token); } catch { return; }
-            if (_inSettings || cts != _settingsCts) return;
-        }
-        else
-        {
-            SidebarHost.Width = targetWidth;
-            SettingsSidebar.Opacity = 0;
-            MainSidebar.Opacity = 1;
-        }
-
-        SettingsSidebar.Visibility = Visibility.Collapsed;
-        SettingsSidebar.Opacity = 0;
-        MainSidebar.Visibility = Visibility.Visible;
-        MainSidebar.Opacity = 1;
-        SidebarHost.Width = targetWidth;
+        var target = _returnView == DemoView.Settings ? DemoView.Today : _returnView;
+        Navigate(target, target == DemoView.Files ? AppState.CurrentFolder : null);
     }
 
     // ==================================================================
-    //  Suche
+    //  Suche in der oberen Leiste
     // ==================================================================
 
-    private void SidebarSearchButton_Click(object sender, RoutedEventArgs e)
+    private void FocusTopSearch()
     {
-        if (_inSettings) return;
-        if (_searchOpen) CloseSearch(true);
-        else OpenSearch();
+        if (_dialogOpen || _onboardingActive) return;
+        HideFilesMenu();
+        TopSearchBox.Focus();
+        Keyboard.Focus(TopSearchBox);
+        TopSearchBox.SelectAll();
     }
 
-    private void OpenSearch()
+    private void TopSearchBox_KeyDown(object sender, KeyEventArgs e)
     {
-        if (_inSettings || _dialogOpen) return;
-        _searchCts?.Cancel();
-        _searchCts = new CancellationTokenSource();
-        _searchOpen = true;
-        _searchIsFlyout = _sidebarCollapsed;
-
-        if (_searchIsFlyout)
+        if (e.Key != Key.Enter) return;
+        var query = TopSearchBox.Text;
+        var first = LocalData.Search(query).FirstOrDefault();
+        if (first is not null)
         {
-            CloseInlineSearchImmediately();
-            _suppressSearchChange = true;
-            FlyoutSearchBox.Text = string.Empty;
-            _suppressSearchChange = false;
-            FlyoutSearchPlaceholder.Visibility = Visibility.Visible;
-            FlyoutEmptyHint.Text = "Tippe, um Termine, Notizen, Tasks, Projekte und Dateien zu finden.";
-            FlyoutEmptyHint.Visibility = Visibility.Visible;
-            FlyoutResultsList.Children.Clear();
-            SearchFlyout.Margin = new Thickness(SidebarHost.ActualWidth + 18 + 14, 16, 0, 0);
-            SearchFlyout.Visibility = Visibility.Visible;
-            SearchFlyout.Opacity = 0;
-            AnimateOpacityNow(SearchFlyout, 1, 190);
-            SearchFlyoutTranslate.Y = 0;
-            if (AppState.AnimationsEnabled)
-            {
-                SearchFlyoutTranslate.BeginAnimation(TranslateTransform.YProperty,
-                    new DoubleAnimation(8, 0, TimeSpan.FromMilliseconds(220))
-                    {
-                        EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                        FillBehavior = FillBehavior.Stop
-                    });
-            }
-            FlyoutSearchBox.Focus();
-            Keyboard.Focus(FlyoutSearchBox);
+            e.Handled = true;
+            ActivateSearchItem(first);
         }
-        else
+        else if (query.Trim().Length > 0)
         {
-            if (SearchFlyout.Visibility == Visibility.Visible)
-            {
-                SearchFlyout.Visibility = Visibility.Collapsed;
-                SearchFlyout.Opacity = 0;
-            }
-            _suppressSearchChange = true;
-            InlineSearchBox.Text = string.Empty;
-            _suppressSearchChange = false;
-            InlineSearchPlaceholder.Visibility = Visibility.Visible;
-            SearchResultsCard.Visibility = Visibility.Collapsed;
-            SearchResultsCard.Opacity = 1;
-            InlineSearchPanel.Visibility = Visibility.Visible;
-            InlineSearchPanel.Opacity = 0;
-            InlineSearchPanel.Height = 0;
-            AnimateHeightNow(InlineSearchPanel, InlineSearchOpenHeight, 250);
-            AnimateOpacityNow(InlineSearchPanel, 1, 190);
-            InlineSearchBox.Focus();
-            Keyboard.Focus(InlineSearchBox);
+            e.Handled = true;
         }
     }
 
-    private void CloseInlineSearchImmediately()
+    private void TopSearchBox_TextChanged(object sender, TextChangedEventArgs e)
     {
-        InlineSearchPanel.BeginAnimation(HeightProperty, null);
-        InlineSearchPanel.BeginAnimation(OpacityProperty, null);
-        InlineSearchPanel.Height = 0;
-        InlineSearchPanel.Opacity = 0;
-        if (!_searchOpen || !_searchIsFlyout)
-            InlineSearchPanel.Visibility = Visibility.Collapsed;
-    }
-
-    private void CloseSearch(bool clear)
-    {
-        var hadSearchSurface = _searchOpen ||
-                               SearchFlyout.Visibility == Visibility.Visible ||
-                               InlineSearchPanel.Visibility == Visibility.Visible ||
-                               SearchResultsCard.Visibility == Visibility.Visible;
-        if (!hadSearchSurface)
-        {
-            if (clear) ClearSearchText();
-            return;
-        }
-        _searchOpen = false;
-        _searchCts?.Cancel();
-        var cts = new CancellationTokenSource();
-        _searchCts = cts;
-
-        SearchResultsCard.Visibility = Visibility.Collapsed;
-        SearchResultsCard.Opacity = 1;
-
-        if (clear) ClearSearchText();
-        _ = CloseSearchVisualsAsync(cts);
-    }
-
-    private async Task CloseSearchVisualsAsync(CancellationTokenSource cts)
-    {
-        var animate = AppState.AnimationsEnabled;
-        if (SearchFlyout.Visibility == Visibility.Visible)
-        {
-            if (animate)
-            {
-                AnimateOpacityNow(SearchFlyout, 0, 130);
-                SearchFlyoutTranslate.Y = 0;
-                SearchFlyoutTranslate.BeginAnimation(TranslateTransform.YProperty,
-                    new DoubleAnimation(0, -4, TimeSpan.FromMilliseconds(140))
-                    {
-                        FillBehavior = FillBehavior.Stop
-                    });
-                try { await Task.Delay(145, cts.Token); } catch { return; }
-            }
-            if (cts.IsCancellationRequested) return;
-            SearchFlyout.Visibility = Visibility.Collapsed;
-            SearchFlyout.Opacity = 0;
-        }
-
-        if (InlineSearchPanel.Visibility == Visibility.Visible)
-        {
-            if (animate)
-            {
-                AnimateHeightNow(InlineSearchPanel, 0, 190);
-                AnimateOpacityNow(InlineSearchPanel, 0, 140);
-                try { await Task.Delay(200, cts.Token); } catch { return; }
-            }
-            if (cts.IsCancellationRequested) return;
-            CloseInlineSearchImmediately();
-            InlineSearchPanel.Visibility = Visibility.Collapsed;
-            InlineSearchPanel.Opacity = 0;
-        }
-    }
-
-    private void ClearSearchText()
-    {
-        _suppressSearchChange = true;
-        InlineSearchBox.Text = string.Empty;
-        FlyoutSearchBox.Text = string.Empty;
-        InlineSearchPlaceholder.Visibility = Visibility.Visible;
-        FlyoutSearchPlaceholder.Visibility = Visibility.Visible;
-        FlyoutResultsList.Children.Clear();
-        FlyoutEmptyHint.Visibility = Visibility.Visible;
-        SearchResultsList.Children.Clear();
-        SearchResultsCard.Visibility = Visibility.Collapsed;
-        _suppressSearchChange = false;
-    }
-
-    private void InlineSearchBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        if (_suppressSearchChange || !_searchOpen || _searchIsFlyout) return;
-        var query = InlineSearchBox.Text;
-        InlineSearchPlaceholder.Visibility = query.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (_suppressSearchChange) return;
+        var query = TopSearchBox.Text;
+        TopSearchPlaceholder.Visibility = query.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         if (string.IsNullOrWhiteSpace(query))
         {
             SearchResultsCard.Visibility = Visibility.Collapsed;
             SearchResultsList.Children.Clear();
             return;
         }
-        PopulateSearchResults(query, flyout: false);
+        PopulateSearchResults(query);
     }
 
-    private void FlyoutSearchBox_TextChanged(object sender, TextChangedEventArgs e)
+    private void CloseSearch(bool clear)
     {
-        if (_suppressSearchChange || !_searchOpen || !_searchIsFlyout) return;
-        var query = FlyoutSearchBox.Text;
-        FlyoutSearchPlaceholder.Visibility = query.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        PopulateSearchResults(query, flyout: true);
+        SearchResultsCard.Visibility = Visibility.Collapsed;
+        if (clear) ClearSearchText();
     }
 
-    private void PopulateSearchResults(string query, bool flyout)
+    private void ClearSearchText()
+    {
+        _suppressSearchChange = true;
+        TopSearchBox.Text = string.Empty;
+        _suppressSearchChange = false;
+        TopSearchPlaceholder.Visibility = Visibility.Visible;
+        SearchResultsList.Children.Clear();
+        SearchResultsCard.Visibility = Visibility.Collapsed;
+    }
+
+    private void PopulateSearchResults(string query)
     {
         var results = LocalData.Search(query).Take(6).ToList();
-        var host = flyout ? FlyoutResultsList : SearchResultsList;
-        host.Children.Clear();
-
-        if (flyout)
-        {
-            FlyoutEmptyHint.Visibility = results.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
-            if (results.Count == 0)
-                FlyoutEmptyHint.Text = $"Keine Treffer für „{query.Trim()}“. Versuch es mit einem anderen Begriff.";
-            foreach (var result in results)
-                host.Children.Add(BuildSearchResultButton(result));
-            return;
-        }
+        SearchResultsList.Children.Clear();
 
         SearchResultsTitle.Text = $"SUCHERGEBNISSE · „{query.Trim().ToUpperInvariant()}“";
         SearchResultsCount.Text = results.Count == 1 ? "1 Treffer" : $"{results.Count} Treffer";
         if (results.Count == 0)
         {
-            var empty = new TextBlock
+            SearchResultsList.Children.Add(new TextBlock
             {
                 Text = $"Keine Treffer für „{query.Trim()}“. Versuch es mit einem anderen Begriff.",
                 Style = (Style)FindResource("BodyTextStyle"),
                 Margin = new Thickness(10, 12, 10, 12)
-            };
-            host.Children.Add(empty);
+            });
         }
         foreach (var result in results)
-            host.Children.Add(BuildSearchResultButton(result));
+            SearchResultsList.Children.Add(BuildSearchResultButton(result));
 
-        SearchResultsCard.Margin = new Thickness(SidebarHost.ActualWidth + 18 + 12, 52, 0, 0);
         var wasHidden = SearchResultsCard.Visibility != Visibility.Visible;
         SearchResultsCard.Visibility = Visibility.Visible;
         if (wasHidden)
@@ -1493,31 +1136,20 @@ public partial class MainWindow : Window
         Navigate(item.TargetView, item.TargetView == DemoView.Files ? item.Folder : null);
     }
 
-    private void SearchBox_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.Key != Key.Enter) return;
-        var query = sender is TextBox box ? box.Text : string.Empty;
-        var first = LocalData.Search(query).FirstOrDefault();
-        if (first is not null)
-        {
-            e.Handled = true;
-            ActivateSearchItem(first);
-        }
-        else if (query.Trim().Length > 0)
-        {
-            e.Handled = true;
-        }
-    }
-
     private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
     {
         if (_onboardingActive) return;
-        if (!_searchOpen) return;
         var source = e.OriginalSource as DependencyObject;
-        if (IsWithin(source, InlineSearchPanel) || IsWithin(source, SearchResultsCard) ||
-            IsWithin(source, SearchFlyout) || IsWithin(source, SidebarSearchButton))
-            return;
-        CloseSearch(true);
+        if (SearchResultsCard.Visibility == Visibility.Visible &&
+            !IsWithin(source, TopSearchPanel) && !IsWithin(source, SearchResultsCard))
+        {
+            CloseSearch(true);
+        }
+        if (FilesMenuCard.Visibility == Visibility.Visible &&
+            !IsWithin(source, FilesButton) && !IsWithin(source, FilesMenuCard))
+        {
+            HideFilesMenu();
+        }
     }
 
     // ==================================================================
@@ -2003,11 +1635,12 @@ public partial class MainWindow : Window
         LocalStore.ResetAll();
         ThemeManager.Apply(KlarPrototype.ThemeMode.Dark);
         _settingsView = null;
-        ExitSettingsImmediately();
-        BuildFolderEntries();
-        UpdateSidebarCounts();
+        _inSettings = false;
         _currentView = null;
         ViewHost.Content = null;
+        HideFilesMenu();
+        BuildFolderEntries();
+        UpdateSidebarCounts();
         ShowOnboarding();
     }
 
@@ -2157,6 +1790,7 @@ public partial class MainWindow : Window
         bool dismissable = true)
     {
         CloseSearch(true);
+        HideFilesMenu();
         _dialogVersion++;
         _dialogOpen = true;
         _dialogDismissable = dismissable;
@@ -2652,26 +2286,33 @@ public partial class MainWindow : Window
                 e.Handled = true;
                 return;
             }
-            if (_searchOpen)
+            if (FilesMenuCard.Visibility == Visibility.Visible)
+            {
+                HideFilesMenu();
+                e.Handled = true;
+                return;
+            }
+            if (SearchResultsCard.Visibility == Visibility.Visible || TopSearchBox.Text.Length > 0)
             {
                 CloseSearch(true);
+                Keyboard.ClearFocus();
+                e.Handled = true;
+                return;
+            }
+            if (_inSettings)
+            {
+                LeaveSettings();
                 e.Handled = true;
                 return;
             }
         }
 
-        if (_dialogOpen || _inSettings) return;
+        if (_dialogOpen) return;
         var modifiers = Keyboard.Modifiers;
 
         if (modifiers == ModifierKeys.Control && e.Key == Key.F)
         {
-            OpenSearch();
-            e.Handled = true;
-            return;
-        }
-        if (modifiers == ModifierKeys.Control && e.Key == Key.B)
-        {
-            _ = SetSidebarCollapsedAsync(!_sidebarCollapsed);
+            FocusTopSearch();
             e.Handled = true;
             return;
         }

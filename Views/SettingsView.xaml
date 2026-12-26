@@ -5,15 +5,76 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <controls:PageHeader x:Name="Header" Grid.Row="0"
+        <!-- Kategorien als flache Tableiste unter der oberen Leiste -->
+        <Border Grid.Row="0" Background="{DynamicResource CardBgBrush}" CornerRadius="18"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                Padding="7" Margin="0,0,0,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="SettingsBackButton" Grid.Column="0" Style="{StaticResource IconButtonStyle}"
+                        Width="38" Height="38" HorizontalAlignment="Left" Click="SettingsBack_Click"
+                        ToolTip="Zurück" AutomationProperties.Name="Zurück">
+                    <controls:IconView Data="{StaticResource IcoArrowLeft}" Width="18" Height="18"/>
+                </Button>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Button x:Name="AppearanceTabButton" Style="{StaticResource NavButtonStyle}" Height="38"
+                            Padding="13,0" Margin="0,0,4,0" Tag="Appearance" Click="SettingsTab_Click"
+                            AutomationProperties.Name="Darstellung">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:IconView x:Name="AppearanceTabIcon" Data="{StaticResource IcoSun}"
+                                      Width="17" Height="17" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="AppearanceTabLabel" Text="Darstellung" Margin="7,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="GeneralTabButton" Style="{StaticResource NavButtonStyle}" Height="38"
+                            Padding="13,0" Margin="0,0,4,0" Tag="General" Click="SettingsTab_Click"
+                            AutomationProperties.Name="Allgemein">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:IconView x:Name="GeneralTabIcon" Data="{StaticResource IcoSliders}"
+                                      Width="17" Height="17" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="GeneralTabLabel" Text="Allgemein" Margin="7,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="CalendarTabButton" Style="{StaticResource NavButtonStyle}" Height="38"
+                            Padding="13,0" Margin="0,0,4,0" Tag="Calendar" Click="SettingsTab_Click"
+                            AutomationProperties.Name="Kalender">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:IconView x:Name="CalendarTabIcon" Data="{StaticResource IcoCalendar}"
+                                      Width="17" Height="17" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="CalendarTabLabel" Text="Kalender" Margin="7,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="DataTabButton" Style="{StaticResource NavButtonStyle}" Height="38"
+                            Padding="13,0" Tag="Data" Click="SettingsTab_Click"
+                            AutomationProperties.Name="Daten">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:IconView x:Name="DataTabIcon" Data="{StaticResource IcoDatabase}"
+                                      Width="17" Height="17" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="DataTabLabel" Text="Daten" Margin="7,0,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <controls:PageHeader x:Name="Header" Grid.Row="1"
                              Eyebrow="EINSTELLUNGEN"
                              Title="Darstellung"
                              Subtitle="So fühlt sich Klar für dich an."/>
 
-        <Grid x:Name="ContentHost" Grid.Row="1">
+        <Grid x:Name="ContentHost" Grid.Row="2">
             <!-- ========================================================= -->
             <!-- Darstellung                                               -->
             <!-- ========================================================= -->

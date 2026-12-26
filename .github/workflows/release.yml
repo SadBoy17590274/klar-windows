@@ -209,6 +209,8 @@ jobs:
           body: |
             **Klar v${{ steps.version.outputs.version }} – Windows-App**
 
+            **Neue Navigation:** Die bisherige Sidebar ist durch eine schmale Leiste oben ersetzt. Die Suchleiste liegt mittig darin und durchsucht Termine, Notizen, Aufgaben, Projekte und Dateien; Dateien und Einstellungen findest du rechts in der Leiste.
+
             **Automatische Updates:** Klar prüft beim Start und in den Einstellungen auf GitHub nach einer neuen Version. Nach deiner Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu.
 
             **Willkommensführung & lokale Daten:** Beim ersten Start (und nach einem Reset) führt Klar in vier klickbaren Schritten durch die App. Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen werden automatisch lokal unter `%LOCALAPPDATA%\Klar\Daten` gespeichert und bleiben nach dem Neustart erhalten.

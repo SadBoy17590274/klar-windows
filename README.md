@@ -1,15 +1,15 @@
-# Klar 1.2.1 – Windows-App
+# Klar 1.3.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
-Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
+Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt als schmale Leiste oben, mit einer zentralen Suchleiste in der Mitte. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/Klar-Setup-1.2.1-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/Klar-Portable-1.2.1-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.3.0/Klar-Setup-1.3.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.3.0/Klar-Portable-1.3.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.3.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.2.1](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.2.1) den Installer **`Klar-Setup-1.2.1-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.3.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.3.0) den Installer **`Klar-Setup-1.3.0-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -17,15 +17,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/Klar-Portable-1.2.1-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.3.0/Klar-Portable-1.3.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.3.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.2.1-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.2.1-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.3.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.3.0-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -74,14 +74,15 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | Bereich | Vorhandener Funktionsumfang |
 |---|---|
 | **Willkommensführung** | Vier klickbare Schritte beim ersten Start und nach jedem Reset; der Abschluss wird gespeichert. |
-| **Heute** | Karten für nächsten Termin, Tagesablauf, fällige Aufgaben und angepinnte Notizen. Aufgaben lassen sich abhaken; Fortschritt und Sidebar-Zähler reagieren. Für leere Bereiche gibt es Hinweise zum Einstieg. |
+| **Obere Leiste** | Schmale Navigationsleiste statt Seitenleiste: Marke, die fünf Bereiche mit weißen Zählern, eine mittig zentrierte Suchleiste, Dateien-Menü und Einstellungen. |
+| **Heute** | Karten für nächsten Termin, Tagesablauf, fällige Aufgaben und angepinnte Notizen. Aufgaben lassen sich abhaken; Fortschritt und Zähler in der oberen Leiste reagieren. Für leere Bereiche gibt es Hinweise zum Einstieg. |
 | **Kalender** | Monatsansicht mit den gespeicherten Terminen, Tagesauswahl, Vor-/Zurückblättern, „Heute“ und Wochenbeginn Montag/Sonntag. Termine lassen sich anlegen, bearbeiten und löschen. |
 | **Notizen** | Notizen anlegen, bearbeiten und löschen; angepinnte Notizen erscheinen auch unter „Heute“. |
-| **Tasks** | Aufgaben anlegen, abhaken und löschen; Fortschrittsanzeige und Sidebar-Zähler reagieren und der Status bleibt gespeichert. |
+| **Tasks** | Aufgaben anlegen, abhaken und löschen; Fortschrittsanzeige und Zähler in der oberen Leiste reagieren und der Status bleibt gespeichert. |
 | **Projekte** | Projekte mit Status, Beschreibung, Fortschritt, Horizont und nächstem Schritt anlegen, bearbeiten und löschen. |
 | **Dateien** | Eigene Ordner anlegen, Dateien per Dateiauswahl hinzufügen und mit dem Standardprogramm öffnen. Klar kopiert importierte Dateien in den lokalen Datenordner; die Sammlung bleibt erhalten. |
-| **Suche** | Lupe oben in der Sidebar öffnet die Suche animiert. Sie durchsucht die lokal gespeicherten Termine, Notizen, Aufgaben, Projekte und Dateien; ein Klick außerhalb oder `Esc` schließt sie. |
-| **Einstellungen** | Die normale Sidebar blendet aus und eine schmalere Kategorieleiste mit Darstellung, Allgemein, Kalender, Daten und Zurück-Pfeil kommt. |
+| **Suche** | Die Suchleiste sitzt mittig in der oberen Leiste und durchsucht die lokal gespeicherten Termine, Notizen, Aufgaben, Projekte und Dateien. Ergebnisse erscheinen direkt darunter; `Strg + F` fokussiert die Suche, ein Klick außerhalb oder `Esc` schließt sie. |
+| **Einstellungen** | Die Kategorien Darstellung, Allgemein, Kalender und Daten liegen als Tableiste oben in den Einstellungen; der Zurück-Pfeil führt zurück in den Arbeitsraum. |
 | **Darstellung** | Hell/Dunkel, Animationen, Hinweise und Wochenbeginn werden auf die ganze App angewandt und gespeichert. |
 | **Daten** | Live-Übersicht über die gespeicherten Einträge und „Daten zurücksetzen“ mit Bestätigung; löscht Arbeitsraum, importierte Dateien und Einstellungen und startet die Willkommensführung neu. |
 | **Updates** | Prüft beim Start und auf Wunsch auf GitHub nach einer neuen Version. Nach Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu. |
@@ -92,12 +93,13 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | Kürzel | Wirkung |
 |---|---|
 | `Strg + 1` … `Strg + 5` | Heute, Kalender, Notizen, Tasks, Projekte |
-| `Strg + F` | Suche öffnen |
-| `Strg + B` | Sidebar ein-/ausklappen |
+| `Strg + F` | Suche in der oberen Leiste fokussieren |
 | `Strg + Umschalt + L` | Hell/Dunkel umschalten |
-| `Esc` | Suche oder Dialog schließen |
+| `Esc` | Suche, Dateien-Menü oder Dialog schließen; in den Einstellungen zurückgehen |
 
 ## Galerie
+
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit 1.3.0 liegt die Navigation als schmale Leiste oben mit zentraler Suche; die frühere Sidebar gibt es nicht mehr.
 
 ### Dunkelmodus
 
@@ -125,23 +127,23 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 |---|---|
 | ![Kalender hell](docs/screenshots/11-kalender-hell.webp) | ![Suche](docs/screenshots/12-suche.webp) |
 
-| Notiz-Dialog | Komprimierte Sidebar |
+| Notiz-Dialog | Komprimierte Sidebar (frühere Version) |
 |---|---|
 | ![Notizdialog](docs/screenshots/13-notizdialog.webp) | ![Sidebar komprimiert](docs/screenshots/14-sidebar-komprimiert.webp) |
 
 ## Designsystem
 
-- **Dunkelmodus:** tiefes Schwarz `#060606`, Sidebar `#0D0D0D`, Karten `#121212` – kein Blauschwarz.
+- **Dunkelmodus:** tiefes Schwarz `#060606`, obere Leiste `#0D0D0D`, Karten `#121212` – kein Blauschwarz.
 - **Hellmodus:** warmes Papier `#F3F0EA` mit weißen Karten.
 - **Karten:** überall gleicher Radius (24 px), gleicher Rahmen, gleicher Schatten, gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
-- **Ein Akzentton, keine Verläufe:** Terrakotta-Orange `#D65A1E`. Alle Akzente – aktive Icons, gleitende Sidebar-Markierung, Zähler, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe einfarbige Ressource `AccentBrush`. Dazu kommen ausschließlich neutrale Flächen: Schwarz, Anthrazit und warmes Papier.
-- **Bewegung:** weich und kurz. Gestaffelte Karten, gleitende Indikatoren, gerichtetes Kalenderblättern, aufklappende Suche, sanfte Dialoge, Federn beim Abhaken, leichte Drehung von Plus und Zahnrad, Hover-Skalierung. Die Einstellung „Animationen“ schaltet die großen Übergänge ab; einzelne Hover-Mikroanimationen sind fest im App-Styling.
+- **Ein Akzentton, keine Verläufe:** Terrakotta-Orange `#D65A1E`. Alle Akzente – aktive Icons, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe einfarbige Ressource `AccentBrush`. Die Zähler in der oberen Leiste sind bewusst weiß mit dunkler Zahl. Dazu kommen neutrale Flächen: Schwarz, Anthrazit und warmes Papier.
+- **Bewegung:** weich und kurz. Gestaffelte Karten, gerichtetes Kalenderblättern, auftauchende Suchergebnisse, sanfte Dialoge, Federn beim Abhaken, leichte Drehung von Plus und Zahnrad, Hover-Skalierung. Die Einstellung „Animationen“ schaltet die großen Übergänge ab; einzelne Hover-Mikroanimationen sind fest im App-Styling.
 
 ## Projektstruktur
 
 | Pfad | Inhalt |
 |---|---|
-| `MainWindow.xaml` / `.cs` | Fensterrahmen, Sidebar, Suche, Dialoge, Animationen, Navigation |
+| `MainWindow.xaml` / `.cs` | Fensterrahmen, obere Leiste, zentrale Suche, Dateien-Menü, Dialoge, Animationen, Navigation |
 | `Views/` | Heute, Kalender, Notizen, Tasks, Projekte, Dateien, Einstellungen |
 | `Controls/` | Wiederverwendbare Karten, PageHeader, IconView, ToggleSwitch, Motion-Helfer |
 | `Styles/` | Theme-Farben, Icon-Pfade, Button-/Karten-/Eingabestile |
