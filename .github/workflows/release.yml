@@ -1,0 +1,223 @@
+name: Build Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version ohne v (leer = Version aus KlarPrototype.csproj)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          $version = $env:INPUT_VERSION
+
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            if ("${{ github.ref_type }}" -eq "tag") {
+              $version = "${{ github.ref_name }}".TrimStart("v")
+            }
+            else {
+              [xml]$project = Get-Content -LiteralPath "KlarPrototype.csproj" -Raw
+              $version = [string]($project.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
+            }
+          }
+
+          $version = "$version".Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
+            throw "Ungültige Version: $version"
+          }
+
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Version: $version · Tag: v$version"
+
+      - name: Restore dependencies
+        shell: pwsh
+        run: |
+          & dotnet restore .\KlarPrototype.csproj -r win-x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Künftige Testprojekte werden automatisch mit wiederhergestellt.
+          $testProjects = Get-ChildItem -Recurse -Filter *.csproj |
+            Where-Object {
+              $_.FullName -notmatch '\\(bin|obj|artifacts|publish|dist)\\' -and
+              $_.FullName -ne (Join-Path (Get-Location) 'KlarPrototype.csproj') -and
+              (Get-Content -LiteralPath $_.FullName -Raw) -match 'Microsoft\.NET\.Test\.Sdk|IsTestProject|Microsoft\.Testing\.Platform'
+            }
+          foreach ($project in $testProjects) {
+            & dotnet restore $project.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Run existing tests
+        shell: pwsh
+        run: |
+          $testProjects = Get-ChildItem -Recurse -Filter *.csproj |
+            Where-Object {
+              $_.FullName -notmatch '\\(bin|obj|artifacts|publish|dist)\\' -and
+              (Get-Content -LiteralPath $_.FullName -Raw) -match 'Microsoft\.NET\.Test\.Sdk|IsTestProject|Microsoft\.Testing\.Platform'
+            }
+
+          if (-not $testProjects) {
+            Write-Host 'Keine Testprojekte im Repository vorhanden - Schritt wird ohne Tests fortgesetzt.'
+            exit 0
+          }
+
+          foreach ($project in $testProjects) {
+            & dotnet test $project.FullName -c Release --no-restore
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Build app for Windows x64
+        shell: pwsh
+        run: |
+          & dotnet build .\KlarPrototype.csproj -c Release -r win-x64 --no-restore `
+            -p:Version=${{ steps.version.outputs.version }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Publish self-contained package
+        shell: pwsh
+        run: |
+          if (Test-Path artifacts) { Remove-Item artifacts -Recurse -Force }
+          & dotnet publish .\KlarPrototype.csproj -c Release -r win-x64 --self-contained true --no-restore `
+            -p:PublishSingleFile=false `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -p:Version=${{ steps.version.outputs.version }} `
+            -o artifacts/publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $exe = "artifacts/publish/KlarPrototype.exe"
+          if (-not (Test-Path $exe)) { throw "Veröffentlichte EXE fehlt: $exe" }
+          if (-not (Test-Path "artifacts/publish/KlarPrototype.dll")) { throw "Veröffentlichte App-Assembly fehlt" }
+          Copy-Item -LiteralPath README.md -Destination artifacts/publish/README.md -Force
+
+          Write-Host "Published EXE: $(Get-Item $exe | Select-Object -ExpandProperty Length) Bytes"
+
+      - name: Create portable ZIP
+        shell: pwsh
+        run: |
+          $zip = "artifacts/Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip"
+          Compress-Archive -Path "artifacts/publish/*" -DestinationPath $zip -CompressionLevel Optimal
+          if (-not (Test-Path $zip)) { throw "Portables ZIP fehlt: $zip" }
+          Write-Host "Portables ZIP: $((Get-Item $zip).Length) Bytes"
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Build per-user installer
+        shell: pwsh
+        run: |
+          $candidates = @()
+          $command = Get-Command iscc.exe -ErrorAction SilentlyContinue
+          if ($command) { $candidates += $command.Source }
+          $candidates += @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles}\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles}\Inno Setup 7\ISCC.exe"
+          )
+          $candidates += Get-ChildItem "C:\Program Files (x86)\Inno Setup*\ISCC.exe", "C:\Program Files\Inno Setup*\ISCC.exe" -ErrorAction SilentlyContinue |
+            Select-Object -ExpandProperty FullName
+
+          $iscc = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe nicht gefunden" }
+
+          & $iscc "/DMyAppVersion=${{ steps.version.outputs.version }}" "installer\Klar.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $installer = "artifacts/Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe"
+          if (-not (Test-Path $installer)) { throw "Installer fehlt: $installer" }
+          Write-Host "Installer: $((Get-Item $installer).Length) Bytes"
+
+      - name: Create and verify SHA-256 checksums
+        shell: pwsh
+        run: |
+          $names = @(
+            "Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe",
+            "Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip"
+          )
+
+          $lines = foreach ($name in $names) {
+            $path = "artifacts/$name"
+            if (-not (Test-Path $path)) { throw "Artefakt fehlt: $path" }
+            $hash = (Get-FileHash $path -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $name"
+          }
+          $lines | Set-Content artifacts/SHA256SUMS.txt -Encoding ascii
+          Get-Content artifacts/SHA256SUMS.txt
+
+          foreach ($line in $lines) {
+            if ($line -notmatch '^([0-9a-f]{64})  (.+)$') { throw "Ungültige Prüfsummenzeile: $line" }
+            $actual = (Get-FileHash "artifacts/$($Matches[2])" -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $Matches[1]) { throw "SHA-256 stimmt nicht: $($Matches[2])" }
+          }
+          Write-Host 'SHA-256-Prüfsummen verifiziert.'
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Klar-${{ steps.version.outputs.version }}-win-x64
+          path: |
+            artifacts/Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe
+            artifacts/Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip
+            artifacts/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: Klar v${{ steps.version.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          prerelease: false
+          make_latest: true
+          fail_on_unmatched_files: true
+          body: |
+            **Klar v${{ steps.version.outputs.version }} – Windows-App**
+
+            - `Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe` – Installer für die Einzelplatz-Installation ohne Administratorrechte, mit Startmenü-Verknüpfung und optionaler Desktop-Verknüpfung
+            - `Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip` – selbstständiges portables Paket
+            - `SHA256SUMS.txt` – SHA-256-Prüfsummen für Installer und ZIP
+
+            **Installation ohne Adminrechte:** Installer herunterladen, ausführen und den Anweisungen folgen. Der Installer ist nicht code-signiert; Windows SmartScreen kann deshalb einen Hinweis anzeigen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
+
+            **Portable Nutzung:** ZIP herunterladen, entpacken und `KlarPrototype.exe` doppelklicken.
+
+            **Prüfsumme (PowerShell):**
+            ```powershell
+            Get-FileHash .\Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe -Algorithm SHA256
+            Get-FileHash .\Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip -Algorithm SHA256
+            ```
+          files: |
+            artifacts/Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe
+            artifacts/Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip
+            artifacts/SHA256SUMS.txt

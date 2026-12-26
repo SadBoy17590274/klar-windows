@@ -1,19 +1,36 @@
-# Klar – UI-Prototyp 0.2
+# Klar 1.0.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
-Dieser Stand ist **bewusst nur die Oberfläche**: ein klickbarer, animierter WPF-Prototyp mit Beispieldaten. Die echte Logik, lokale Speicherung und der Updater folgen erst nach deiner Freigabe dieses Entwurfs.
+Dieses Release bündelt den vorhandenen App-Code als installierbare Windows-App. Die App-Funktionen wurden für die Veröffentlichung nicht verändert; ein Auto-Updater ist nicht enthalten.
 
-[App herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v0.2.0/KlarPrototyp-0.2-win-x64.zip) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/Klar-Setup-1.0.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/Klar-Portable-1.0.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
-## Sofort starten
+## Installation
 
-**Über GitHub:** Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder direkt über das [Release v0.2.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v0.2.0) das ZIP `KlarPrototyp-0.2-win-x64.zip` herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Der Ordner-Build ist selbstständig und braucht keine separate .NET-Installation.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.0.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.0.0) den Installer **`Klar-Setup-1.0.0-win-x64.exe`** herunterladen.
+2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
+3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
-**Lokale Download-Seite:** `docs\index.html` im Browser öffnen – dort gibt es Vorschau, Galerie und einen direkten Download-Button für das ZIP. Im lokalen Arbeitsordner liegt der Build zusätzlich unter `dist\KlarPrototyp-0.2-win-x64.zip` und ungepackt unter `publish\KlarPrototype.exe` (nicht Teil des Git-Repositorys).
+**Systemvoraussetzungen:** Windows 10 (Version 1809 oder neuer) bzw. Windows 11, 64 Bit. Die .NET-Laufzeit ist im Paket enthalten und muss nicht separat installiert werden.
 
-**Aus dem Quellcode:**
+**SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
+
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/Klar-Portable-1.0.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+
+**Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
+
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+
+```powershell
+Get-FileHash .\Klar-Setup-1.0.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.0.0-win-x64.zip -Algorithm SHA256
+```
+
+Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
+
+**Aus dem Quellcode starten:**
 
 ```powershell
 dotnet run -c Release
@@ -21,9 +38,9 @@ dotnet run -c Release
 
 Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete von Drittanbietern benötigt.
 
-## Was du im Prototyp ausprobieren kannst
+## Was die App kann
 
-| Bereich | Im Prototyp bereits anklickbar |
+| Bereich | Vorhandener Funktionsumfang |
 |---|---|
 | **Heute** | Sechs gleich große Karten: nächster Termin, Tagesablauf, fällige Aufgaben, drei angepinnte Notizen. Aufgaben lassen sich abhaken; Fortschritt und Sidebar-Zähler reagieren. |
 | **Kalender** | Monatsansicht mit Beispielterminen, Tagesauswahl, Vor-/Zurückblättern mit gerichteter Animation, „Heute“, Wochenbeginn Montag/Sonntag. Klick auf einen Termin öffnet den Bearbeiten-Dialog. |
@@ -34,7 +51,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | **Suche** | Lupe oben in der Sidebar öffnet die Suche animiert. In der breiten Sidebar klappt sie inline auf, in der schmalen Sidebar als schwebendes Feld. Sie findet Beispieldaten aus allen Bereichen; ein Klick außerhalb oder `Esc` schließt sie. |
 | **Einstellungen** | Die normale Sidebar blendet aus und eine schmalere Kategorieleiste mit Darstellung, Allgemein, Kalender, Daten und Zurück-Pfeil kommt. |
 | **Darstellung** | Hell/Dunkel wird sofort auf die ganze App angewandt. Animationen, Hinweise und Wochenbeginn sind interaktiv (nur für die laufende Sitzung). |
-| **Daten** | Übersicht und „Daten zurücksetzen“ als Dialogvorschau – im Prototyp wird nichts gelöscht. |
+| **Daten** | Übersicht und „Daten zurücksetzen“ als Dialogvorschau – in diesem Stand wird nichts gelöscht. |
 | **Fenster** | Eigene Minimieren-, Maximieren- und Schließen-Schaltflächen; Maximieren bleibt innerhalb der Taskleiste. Ziehen an der oberen freien Fläche verschiebt das Fenster. |
 
 ### Tastenkürzel
@@ -85,7 +102,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 - **Hellmodus:** warmes Papier `#F3F0EA` mit weißen Karten.
 - **Karten:** überall gleicher Radius (24 px), gleicher Rahmen, gleicher Schatten, gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
 - **Ein Akzentton, keine Verläufe:** Terrakotta-Orange `#D65A1E`. Alle Akzente – aktive Icons, gleitende Sidebar-Markierung, Zähler, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe einfarbige Ressource `AccentBrush`. Dazu kommen ausschließlich neutrale Flächen: Schwarz, Anthrazit und warmes Papier.
-- **Bewegung:** weich und kurz. Gestaffelte Karten, gleitende Indikatoren, gerichtetes Kalenderblättern, aufklappende Suche, sanfte Dialoge, Federn beim Abhaken, leichte Drehung von Plus und Zahnrad, Hover-Skalierung. Die Einstellung „Animationen“ schaltet die großen Übergänge ab; einzelne Hover-Mikroanimationen sind noch fest im Prototyp-Styling.
+- **Bewegung:** weich und kurz. Gestaffelte Karten, gleitende Indikatoren, gerichtetes Kalenderblättern, aufklappende Suche, sanfte Dialoge, Federn beim Abhaken, leichte Drehung von Plus und Zahnrad, Hover-Skalierung. Die Einstellung „Animationen“ schaltet die großen Übergänge ab; einzelne Hover-Mikroanimationen sind fest im App-Styling.
 
 ## Projektstruktur
 
@@ -95,20 +112,27 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | `Views/` | Heute, Kalender, Notizen, Tasks, Projekte, Dateien, Einstellungen |
 | `Controls/` | Wiederverwendbare Karten, PageHeader, IconView, ToggleSwitch, Motion-Helfer |
 | `Styles/` | Theme-Farben, Icon-Pfade, Button-/Karten-/Eingabestile |
-| `Models/DemoData.cs` | Alle Beispieldaten des Prototyps (dynamisch relativ zum heutigen Datum) |
+| `Models/DemoData.cs` | Alle Beispieldaten der App (dynamisch relativ zum heutigen Datum) |
 | `Models/AppState.cs` | Flüchtiger Sitzungszustand – wird absichtlich noch nicht gespeichert |
 | `docs/screenshots/` | Die Aufnahmen in diesem Dokument |
+| `installer/Klar.iss` | Inno-Setup-Skript für den Per-User-Installer |
+| `.github/workflows/release.yml` | Automatisierter Build, Installer, ZIP, Prüfsummen und GitHub Release |
 
-## Was ausdrücklich noch nicht gebaut ist
+## Hinweis zum Funktionsumfang
 
 - **Keine Speicherung:** Alle Daten und Einstellungen leben nur im Arbeitsspeicher und sind nach dem Schließen zurückgesetzt. Es wird nichts in `%LOCALAPPDATA%` oder sonst wo geschrieben.
-- **Kein echtes Anlegen, Bearbeiten oder Löschen:** Formulare und Bestätigungsdialoge sind vollständig gestaltet, zeigen beim Absenden aber einen ehrlichen Prototyp-Hinweis. Lediglich das Abhaken von Beispielaufgaben und die Themen-/Ansichtsumschaltung wirken in der laufenden Sitzung.
+- **Kein echtes Anlegen, Bearbeiten oder Löschen:** Formulare und Bestätigungsdialoge sind vollständig gestaltet, zeigen beim Absenden aber einen Hinweis. Lediglich das Abhaken von Beispielaufgaben und die Themen-/Ansichtsumschaltung wirken in der laufenden Sitzung.
 - **Suche, Dateien, Hinweise:** Die Suche filtert ausschließlich die Beispieldaten. Dateien werden nur als Karten dargestellt, nicht geöffnet. Erinnerungen und Feiertage sind noch reine Einstellungsvorschauen.
-- **Kein Updater, keine Signatur, keine GitHub-Actions-Pipeline:** Das ist Absicht. Bevor die echte App gebaut wird, steht die Freigabe dieses Oberflächenentwurfs an.
+- **Kein Auto-Updater, keine Code-Signatur:** Updates werden manuell über GitHub-Releases bezogen. Da der Installer nicht signiert ist, kann Windows SmartScreen warnen.
 
-## Nächster Schritt nach deiner Freigabe
+## Release-Build & Automatisierung
 
-1. **Echte App mit lokalem Speicher:** lokale Datenbank (z. B. SQLite) bzw. versionierte JSON-Dateien unter `%LOCALAPPDATA%\Klar`, automatische Sicherung, vollständiges CRUD, echte Suche, Import/Export und Wiederherstellung.
-2. **Updater mit gleicher Signatur:** GitHub-Releases, signierte MSIX- oder Velopack-Pakete, Update-Prüfung beim Start, Download im Hintergrund, Installation ausschließlich nach Bestätigung. Daten liegen unabhängig vom Programmordner, damit ein Update sie nie ersetzt. Der Installer wird mit demselben Code-Signing-Zertifikat signiert und prüft die Signatur der neuen Version, bevor er sie installiert.
-3. **GitHub Actions:** Build, Tests, Signierung und Release automatisch in der Cloud – dein Laptop baut nichts. Die Pipeline erzeugt ein selbstständiges Paket, veröffentlicht ein GitHub-Release mit `latest.yml`/Update-Metadaten und hängt die Signaturprüfung an.
-4. **Härtung:** Autostart optional, Absturzprotokollierung ohne Cloud-Upload, Barrierefreiheit, Tastaturnavigation und Tests für Datenverlust-Fälle.
+Der Workflow `.github/workflows/release.yml` läuft auf `windows-latest` und wird durch einen Tag `v*` oder manuell per `workflow_dispatch` ausgelöst:
+
+1. Abhängigkeiten wiederherstellen und vorhandene Testprojekte ausführen (aktuell sind keine Testprojekte im Repository; der Schritt wird dann mit Hinweis übersprungen).
+2. Die App für `win-x64` bauen und selbstständig veröffentlichen (`--self-contained true`; die .NET-Laufzeit ist enthalten).
+3. Mit Inno Setup `Klar-Setup-<Version>-win-x64.exe` für die Per-User-Installation bauen und `Klar-Portable-<Version>-win-x64.zip` erstellen.
+4. `SHA256SUMS.txt` erzeugen und die Prüfsummen verifizieren.
+5. Installer, ZIP und Prüfsummen als Workflow-Artefakte und öffentliches GitHub Release veröffentlichen.
+
+Die Anwendung ist bewusst **nicht single-file** verpackt: Das selbstständige Ordner-Paket ist zuverlässiger für WPF und wird vom Inno-Setup-Installer sowie vom portablen ZIP verwendet.
