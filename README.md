@@ -1,15 +1,15 @@
-# Klar 1.0.0 – Windows-App
+# Klar 1.1.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
-Dieses Release bündelt den vorhandenen App-Code als installierbare Windows-App. Die App-Funktionen wurden für die Veröffentlichung nicht verändert; ein Auto-Updater ist nicht enthalten.
+Dieses Release enthält die installierbare Windows-App mit automatischer Update-Prüfung über GitHub. Die übrigen App-Funktionen bleiben unverändert.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/Klar-Setup-1.0.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/Klar-Portable-1.0.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/Klar-Setup-1.1.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/Klar-Portable-1.1.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.0.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.0.0) den Installer **`Klar-Setup-1.0.0-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.1.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.1.0) den Installer **`Klar-Setup-1.1.0-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -17,18 +17,32 @@ Dieses Release bündelt den vorhandenen App-Code als installierbare Windows-App.
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/Klar-Portable-1.0.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/Klar-Portable-1.1.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.0.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.1.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.0.0-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.1.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.1.0-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
+
+## Automatische Updates
+
+Klar prüft beim Start automatisch das neueste stabile GitHub-Release. Unter **Einstellungen → Allgemein → Nach Updates suchen** lässt sich die Prüfung jederzeit manuell starten.
+
+Ist eine neuere Version verfügbar, erscheint ein Dialog mit Versionsnummer und Release-Hinweisen. **Erst nach Klick auf „Jetzt aktualisieren“** wird der Installer von GitHub geladen. Klar prüft dabei:
+
+- Die Download-Adressen stammen ausschließlich von `https://github.com/SadBoy17590274/klar-windows/releases/download/…`.
+- Der Installer wird gegen `SHA256SUMS.txt` und – falls von GitHub geliefert – gegen den Asset-Digest der Release-API geprüft.
+- Nur bei gültiger Prüfsumme wird der Installer gestartet. Bei einem Fehler bleibt die installierte Version unverändert.
+
+Die App schließt sich anschließend, der Per-User-Installer wird still ausgeführt und Klar startet danach mit der neuen Version neu. Der Installer ersetzt lediglich die Programmdateien; der Datenordner `%LOCALAPPDATA%\Klar` wird dabei nicht gelöscht. Bei portabler Nutzung wird beim Update der Per-User-Installer ausgeführt; danach läuft Klar aus dem Installationsordner.
+
+Die Pakete sind weiterhin nicht code-signiert. Der Updater schützt die automatische Installation über HTTPS, feste GitHub-Release-URLs und die SHA-256-Prüfung. Beim erstmaligen manuellen Download kann Windows SmartScreen warnen.
 
 **Aus dem Quellcode starten:**
 
@@ -52,6 +66,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | **Einstellungen** | Die normale Sidebar blendet aus und eine schmalere Kategorieleiste mit Darstellung, Allgemein, Kalender, Daten und Zurück-Pfeil kommt. |
 | **Darstellung** | Hell/Dunkel wird sofort auf die ganze App angewandt. Animationen, Hinweise und Wochenbeginn sind interaktiv (nur für die laufende Sitzung). |
 | **Daten** | Übersicht und „Daten zurücksetzen“ als Dialogvorschau – in diesem Stand wird nichts gelöscht. |
+| **Updates** | Prüft beim Start und auf Wunsch auf GitHub nach einer neuen Version. Nach Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu. |
 | **Fenster** | Eigene Minimieren-, Maximieren- und Schließen-Schaltflächen; Maximieren bleibt innerhalb der Taskleiste. Ziehen an der oberen freien Fläche verschiebt das Fenster. |
 
 ### Tastenkürzel
@@ -123,16 +138,18 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 - **Keine Speicherung:** Alle Daten und Einstellungen leben nur im Arbeitsspeicher und sind nach dem Schließen zurückgesetzt. Es wird nichts in `%LOCALAPPDATA%` oder sonst wo geschrieben.
 - **Kein echtes Anlegen, Bearbeiten oder Löschen:** Formulare und Bestätigungsdialoge sind vollständig gestaltet, zeigen beim Absenden aber einen Hinweis. Lediglich das Abhaken von Beispielaufgaben und die Themen-/Ansichtsumschaltung wirken in der laufenden Sitzung.
 - **Suche, Dateien, Hinweise:** Die Suche filtert ausschließlich die Beispieldaten. Dateien werden nur als Karten dargestellt, nicht geöffnet. Erinnerungen und Feiertage sind noch reine Einstellungsvorschauen.
-- **Kein Auto-Updater, keine Code-Signatur:** Updates werden manuell über GitHub-Releases bezogen. Da der Installer nicht signiert ist, kann Windows SmartScreen warnen.
+- **Keine Code-Signatur:** Die Pakete sind nicht signiert; beim manuellen Erst-Download kann Windows SmartScreen warnen. Automatische Updates werden per SHA-256 geprüft.
 
 ## Release-Build & Automatisierung
 
 Der Workflow `.github/workflows/release.yml` läuft auf `windows-latest` und wird durch einen Tag `v*` oder manuell per `workflow_dispatch` ausgelöst:
 
-1. Abhängigkeiten wiederherstellen und vorhandene Testprojekte ausführen (aktuell sind keine Testprojekte im Repository; der Schritt wird dann mit Hinweis übersprungen).
+1. Abhängigkeiten wiederherstellen und die vorhandenen Updater-Tests unter `tests/KlarUpdater.Tests` ausführen.
 2. Die App für `win-x64` bauen und selbstständig veröffentlichen (`--self-contained true`; die .NET-Laufzeit ist enthalten).
 3. Mit Inno Setup `Klar-Setup-<Version>-win-x64.exe` für die Per-User-Installation bauen und `Klar-Portable-<Version>-win-x64.zip` erstellen.
 4. `SHA256SUMS.txt` erzeugen und die Prüfsummen verifizieren.
 5. Installer, ZIP und Prüfsummen als Workflow-Artefakte und öffentliches GitHub Release veröffentlichen.
 
 Die Anwendung ist bewusst **nicht single-file** verpackt: Das selbstständige Ordner-Paket ist zuverlässiger für WPF und wird vom Inno-Setup-Installer sowie vom portablen ZIP verwendet.
+
+Der CI-Workflow `.github/workflows/ci.yml` prüft Pushes und Pull Requests auf `main` mit denselben Updater-Tests und einem Release-Build.

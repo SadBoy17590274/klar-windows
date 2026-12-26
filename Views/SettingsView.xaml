@@ -379,14 +379,18 @@
                             </Border>
                             <TextBlock Grid.Row="1" Text="Immer aktuell" Style="{StaticResource SectionTitleTextStyle}"
                                        Margin="0,16,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,8,0,16"
-                                       Text="Klar prüft beim Start auf GitHub nach einer neuen Version. Du bestätigst die Installation – deine Daten bleiben durch dieselbe Signatur erhalten."/>
+                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,8,0,10"
+                                       Text="Klar prüft beim Start und auf Wunsch auf GitHub nach einer neuen Version. Die Prüfsumme wird kontrolliert; installiert wird erst nach deiner Bestätigung."/>
                             <StackPanel Grid.Row="3">
-                                <Border Style="{StaticResource TagPillStyle}">
-                                    <TextBlock Text="FÜR DIE ECHTE APP VORGESEHEN" Style="{StaticResource TagTextStyle}"/>
-                                </Border>
-                                <TextBlock Text="Updater, Signatur und GitHub-Actions folgen im nächsten Schritt."
-                                           Style="{StaticResource SmallTextStyle}" Margin="0,9,0,0"/>
+                                <TextBlock x:Name="UpdateVersionText" Style="{StaticResource SmallTextStyle}"
+                                           Text="Installierte Version 1.1.0"/>
+                                <TextBlock x:Name="UpdateStatusText" Style="{StaticResource SmallTextStyle}"
+                                           Margin="0,4,0,10" TextWrapping="Wrap"
+                                           Text="Automatische Update-Prüfung beim Start aktiv."/>
+                                <Button x:Name="CheckUpdatesButton" Style="{StaticResource SecondaryButtonStyle}"
+                                        Height="38" Padding="14,0" HorizontalAlignment="Left"
+                                        Click="CheckUpdates_Click" Content="Nach Updates suchen"
+                                        AutomationProperties.Name="Nach Updates suchen"/>
                             </StackPanel>
                         </Grid>
                     </Border>

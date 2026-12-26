@@ -58,19 +58,18 @@ jobs:
           "tag=v$version" >> $env:GITHUB_OUTPUT
           Write-Host "Version: $version · Tag: v$version"
 
-      - name: Restore dependencies
+      - name: Restore test dependencies
         shell: pwsh
         run: |
-          & dotnet restore .\KlarPrototype.csproj -r win-x64
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-          # Künftige Testprojekte werden automatisch mit wiederhergestellt.
           $testProjects = Get-ChildItem -Recurse -Filter *.csproj |
             Where-Object {
               $_.FullName -notmatch '\\(bin|obj|artifacts|publish|dist)\\' -and
-              $_.FullName -ne (Join-Path (Get-Location) 'KlarPrototype.csproj') -and
               (Get-Content -LiteralPath $_.FullName -Raw) -match 'Microsoft\.NET\.Test\.Sdk|IsTestProject|Microsoft\.Testing\.Platform'
             }
+          if (-not $testProjects) {
+            Write-Host 'Keine Testprojekte im Repository vorhanden - Überspringe Test-Restore.'
+            exit 0
+          }
           foreach ($project in $testProjects) {
             & dotnet restore $project.FullName
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -94,6 +93,12 @@ jobs:
             & dotnet test $project.FullName -c Release --no-restore
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+
+      - name: Restore app dependencies
+        shell: pwsh
+        run: |
+          & dotnet restore .\KlarPrototype.csproj -r win-x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build app for Windows x64
         shell: pwsh
@@ -203,6 +208,8 @@ jobs:
           fail_on_unmatched_files: true
           body: |
             **Klar v${{ steps.version.outputs.version }} – Windows-App**
+
+            **Automatische Updates:** Klar prüft beim Start und in den Einstellungen auf GitHub nach einer neuen Version. Nach deiner Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu.
 
             - `Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe` – Installer für die Einzelplatz-Installation ohne Administratorrechte, mit Startmenü-Verknüpfung und optionaler Desktop-Verknüpfung
             - `Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip` – selbstständiges portables Paket

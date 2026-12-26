@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -10,6 +11,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using KlarPrototype.Controls;
 using KlarPrototype.Models;
+using KlarPrototype.Services;
 using KlarPrototype.Views;
 
 namespace KlarPrototype;
@@ -49,6 +51,7 @@ public partial class MainWindow : Window
     private bool _searchIsFlyout;
     private bool _suppressSearchChange;
     private bool _dialogOpen;
+    private bool _dialogDismissable = true;
     private int _dialogVersion;
     private DemoView _returnView = DemoView.Today;
     private UserControl? _currentView;
@@ -57,6 +60,10 @@ public partial class MainWindow : Window
     private CancellationTokenSource? _searchCts;
     private CancellationTokenSource? _settingsCts;
     private CancellationTokenSource? _toastCts;
+    private readonly CancellationTokenSource _lifetimeCts = new();
+    private bool _updateCheckInProgress;
+    private bool _updateDownloadInProgress;
+    private string _updateStatus = "Automatische Update-Prüfung beim Start aktiv.";
     private HwndSource? _hwndSource;
 
     public MainWindow()
@@ -95,6 +102,8 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        _lifetimeCts.Cancel();
+        _lifetimeCts.Dispose();
         _hwndSource?.RemoveHook(WndProc);
         base.OnClosed(e);
     }
@@ -186,6 +195,7 @@ public partial class MainWindow : Window
         _windowLoaded = true;
         UpdateSidebarCounts();
         Navigate(DemoView.Today, animate: true, animateIndicator: false);
+        _ = RunStartupUpdateCheckAsync();
     }
 
     private void Task_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -639,6 +649,8 @@ public partial class MainWindow : Window
         _settingsCts = cts;
 
         _settingsView ??= new SettingsView();
+        _settingsView.SetUpdateStatus(_updateStatus);
+        _settingsView.SetUpdateBusy(_updateCheckInProgress);
         _settingsView.ShowCategory(AppState.SettingsCategory, false);
         ViewHost.Content = _settingsView;
         SettingsSidebar.SetCategory(AppState.SettingsCategory, false);
@@ -1380,11 +1392,14 @@ public partial class MainWindow : Window
         return button;
     }
 
-    private void ShowDialog(string eyebrow, string title, FrameworkElement body, string hint, IEnumerable<Button> buttons)
+    private void ShowDialog(string eyebrow, string title, FrameworkElement body, string hint, IEnumerable<Button> buttons,
+        bool dismissable = true)
     {
         CloseSearch(true);
         _dialogVersion++;
         _dialogOpen = true;
+        _dialogDismissable = dismissable;
+        DialogCloseButton.Visibility = dismissable ? Visibility.Visible : Visibility.Collapsed;
         DialogEyebrow.Text = eyebrow;
         DialogTitle.Text = title;
         DialogHintText.Text = hint;
@@ -1442,7 +1457,17 @@ public partial class MainWindow : Window
 
     private async void CloseDialog()
     {
-        if (!_dialogOpen) return;
+        await CloseDialogInternal(force: false);
+    }
+
+    private async void ForceCloseDialog()
+    {
+        await CloseDialogInternal(force: true);
+    }
+
+    private async Task CloseDialogInternal(bool force)
+    {
+        if (!_dialogOpen || (!_dialogDismissable && !force)) return;
         _dialogOpen = false;
         var version = _dialogVersion;
         if (AppState.AnimationsEnabled)
@@ -1472,10 +1497,272 @@ public partial class MainWindow : Window
         DialogLayer.Visibility = Visibility.Collapsed;
         DialogBody.Children.Clear();
         DialogButtons.Children.Clear();
+        _dialogDismissable = true;
+        DialogCloseButton.Visibility = Visibility.Visible;
     }
 
     private void DialogScrim_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => CloseDialog();
     private void DialogClose_Click(object sender, RoutedEventArgs e) => CloseDialog();
+
+    // ==================================================================
+    //  Auto-Updater: GitHub-Release prüfen, Installer laden und starten
+    // ==================================================================
+
+    private async Task RunStartupUpdateCheckAsync()
+    {
+        try
+        {
+            await Task.Delay(1800, _lifetimeCts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        if (_dialogOpen || _updateCheckInProgress || _updateDownloadInProgress) return;
+        await CheckForUpdatesAsync(manual: false);
+    }
+
+    /// <summary>Wird vom Button in den Einstellungen aufgerufen.</summary>
+    public async void CheckForUpdatesManually()
+    {
+        await CheckForUpdatesAsync(manual: true);
+    }
+
+    private async Task CheckForUpdatesAsync(bool manual)
+    {
+        if (_updateCheckInProgress || _updateDownloadInProgress) return;
+        _updateCheckInProgress = true;
+        if (manual) _settingsView?.SetUpdateBusy(true);
+
+        try
+        {
+            var updater = new GitHubUpdater();
+            var currentVersion = GitHubUpdater.GetCurrentVersion();
+            var result = await updater.CheckForUpdatesAsync(currentVersion, _lifetimeCts.Token);
+
+            if (result.IsUpdateAvailable && result.Update is { } info)
+            {
+                SetUpdateStatus($"Neue Version {info.Version} verfügbar (installiert: {info.CurrentVersion}).");
+                if (!_dialogOpen) ShowUpdateAvailableDialog(info);
+                return;
+            }
+
+            var currentText = GitHubUpdater.FormatVersion(result.CurrentVersion);
+            SetUpdateStatus($"Du bist auf dem neuesten Stand (Version {currentText}).");
+            if (manual)
+            {
+                ShowUpdateNoticeDialog("UPDATE-PRÜFUNG", "Klar ist aktuell",
+                    $"Du nutzt bereits Version {currentText} – derzeit ist keine neuere Version verfügbar.");
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Fenster wurde während der Prüfung geschlossen.
+        }
+        catch (Exception ex)
+        {
+            var message = ex is UpdaterException
+                ? ex.Message
+                : "Die Update-Prüfung konnte nicht abgeschlossen werden.";
+            SetUpdateStatus("Update-Prüfung derzeit nicht möglich.");
+            if (manual)
+            {
+                ShowUpdateNoticeDialog("UPDATE-PRÜFUNG", "Prüfung nicht möglich",
+                    $"{message}\n\nBitte prüfe deine Internetverbindung und versuche es später erneut.");
+            }
+        }
+        finally
+        {
+            _updateCheckInProgress = false;
+            _settingsView?.SetUpdateBusy(false);
+        }
+    }
+
+    private void SetUpdateStatus(string text)
+    {
+        _updateStatus = text;
+        _settingsView?.SetUpdateStatus(text);
+    }
+
+    private void ShowUpdateAvailableDialog(UpdateInfo info)
+    {
+        var body = new StackPanel();
+        body.Children.Add(new TextBlock
+        {
+            Text = $"Installierte Version {info.CurrentVersion}  →  verfügbare Version {info.Version}",
+            Style = (Style)FindResource("MetaTextStyle"),
+            Margin = new Thickness(0, 0, 0, 12),
+            TextWrapping = TextWrapping.Wrap
+        });
+
+        var notesBlock = CreateReleaseNotesBlock(info.ReleaseNotes);
+        if (notesBlock is not null) body.Children.Add(notesBlock);
+
+        body.Children.Add(new TextBlock
+        {
+            Text = "Mit „Jetzt aktualisieren“ wird der Installer von GitHub geladen, per SHA-256 geprüft und installiert. Klar wird dafür kurz geschlossen und danach neu gestartet. Deine lokalen Dateien bleiben erhalten.",
+            Style = (Style)FindResource("BodyTextStyle"),
+            Margin = new Thickness(0, 14, 0, 0)
+        });
+
+        var buttons = new List<Button>
+        {
+            DialogButton("Später", false, CloseDialog),
+            DialogButton("Jetzt aktualisieren", true, () => _ = DownloadAndInstallUpdateAsync(info), "IcoDownload")
+        };
+
+        ShowDialog("UPDATE VERFÜGBAR", $"Klar {info.Version} ist verfügbar", body,
+            "Unsigned Build · Prüfsumme wird verifiziert", buttons);
+    }
+
+    private void ShowUpdateNoticeDialog(string eyebrow, string title, string message)
+    {
+        var body = new StackPanel();
+        body.Children.Add(new TextBlock
+        {
+            Text = message,
+            Style = (Style)FindResource("BodyTextStyle"),
+            TextWrapping = TextWrapping.Wrap
+        });
+        var buttons = new List<Button> { DialogButton("Schließen", true, CloseDialog) };
+        ShowDialog(eyebrow, title, body, "Klar · Update", buttons);
+    }
+
+    private Border? CreateReleaseNotesBlock(string notes)
+    {
+        var readable = MakeReadableReleaseNotes(notes);
+        if (readable is null) return null;
+
+        var block = new Border
+        {
+            CornerRadius = new CornerRadius(16),
+            Padding = new Thickness(14, 12, 14, 12)
+        };
+        block.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+        block.Child = new TextBlock
+        {
+            Text = readable,
+            Style = (Style)FindResource("BodyTextStyle"),
+            TextWrapping = TextWrapping.Wrap,
+            LineHeight = 19
+        };
+        return block;
+    }
+
+    private static string? MakeReadableReleaseNotes(string notes)
+    {
+        if (string.IsNullOrWhiteSpace(notes)) return null;
+
+        var output = new List<string>();
+        foreach (var rawLine in notes.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
+        {
+            var line = rawLine.Trim();
+            if (line.StartsWith("```", StringComparison.Ordinal)) continue;
+            if (line.Length == 0)
+            {
+                if (output.Count > 0 && output[^1].Length > 0) output.Add(string.Empty);
+                continue;
+            }
+
+            line = Regex.Replace(line, @"^[-*]\s+", "• ");
+            line = line.Replace("**", string.Empty).Replace("__", string.Empty).Replace("`", string.Empty);
+            line = Regex.Replace(line, @"\[(.+?)\]\((https?://[^)]+)\)", "$1: $2");
+            output.Add(line);
+        }
+
+        var text = string.Join("\n", output).Trim();
+        if (text.Length == 0) return null;
+        if (text.Length > 1200) text = text[..1200].TrimEnd() + " …";
+        return text;
+    }
+
+    private async Task DownloadAndInstallUpdateAsync(UpdateInfo info)
+    {
+        if (_updateDownloadInProgress) return;
+        _updateDownloadInProgress = true;
+
+        try
+        {
+            var body = new StackPanel();
+            var statusText = new TextBlock
+            {
+                Text = "Verbindung zu GitHub …",
+                Style = (Style)FindResource("BodyTextStyle")
+            };
+            var progressBar = new ProgressBar
+            {
+                Style = (Style)FindResource("AccentProgressStyle"),
+                Height = 9,
+                Minimum = 0,
+                Maximum = 100,
+                Value = 0,
+                Margin = new Thickness(0, 14, 0, 10)
+            };
+            var detailText = new TextBlock
+            {
+                Text = info.InstallerFileName,
+                Style = (Style)FindResource("SmallTextStyle")
+            };
+            body.Children.Add(statusText);
+            body.Children.Add(progressBar);
+            body.Children.Add(detailText);
+
+            ShowDialog("UPDATE", $"Klar {info.Version} wird geladen", body,
+                "Bitte das Fenster geöffnet lassen.", Array.Empty<Button>(), dismissable: false);
+            SetUpdateStatus($"Update {info.Version} wird heruntergeladen …");
+
+            var progress = new Progress<UpdateDownloadProgress>(p =>
+            {
+                if (p.TotalBytes is > 0)
+                {
+                    var percent = Math.Clamp(p.BytesReceived * 100.0 / p.TotalBytes.Value, 0, 100);
+                    progressBar.IsIndeterminate = false;
+                    progressBar.Value = percent;
+                    statusText.Text = $"Update wird heruntergeladen … {percent:0} %";
+                    detailText.Text = $"{FormatMegabytes(p.BytesReceived)} von {FormatMegabytes(p.TotalBytes.Value)}";
+                }
+                else
+                {
+                    progressBar.IsIndeterminate = true;
+                    statusText.Text = $"Update wird heruntergeladen … {FormatMegabytes(p.BytesReceived)}";
+                }
+            });
+
+            var updater = new GitHubUpdater();
+            var installerPath = await updater.DownloadInstallerAsync(info, progress, _lifetimeCts.Token);
+
+            progressBar.IsIndeterminate = false;
+            progressBar.Value = 100;
+            statusText.Text = "Prüfsumme gültig. Klar wird jetzt aktualisiert …";
+            detailText.Text = "Die App wird kurz geschlossen und nach der Installation neu gestartet.";
+            SetUpdateStatus($"Update {info.Version} wird installiert …");
+            await Task.Delay(550, _lifetimeCts.Token);
+
+            GitHubUpdater.LaunchInstaller(installerPath);
+            Application.Current.Shutdown();
+        }
+        catch (OperationCanceledException)
+        {
+            // Fenster wurde während des Downloads geschlossen.
+        }
+        catch (Exception ex)
+        {
+            var message = ex is UpdaterException
+                ? ex.Message
+                : "Das Update konnte nicht heruntergeladen oder installiert werden.";
+            SetUpdateStatus("Update fehlgeschlagen – die installierte Version bleibt unverändert.");
+            ForceCloseDialog();
+            ShowUpdateNoticeDialog("UPDATE-FEHLER", "Update nicht abgeschlossen",
+                $"{message}\n\nDie installierte Version bleibt unverändert. Du kannst es später erneut versuchen.");
+        }
+        finally
+        {
+            _updateDownloadInProgress = false;
+        }
+    }
+
+    private static string FormatMegabytes(long bytes) => $"{bytes / (1024.0 * 1024.0):0.0} MB";
 
     // ==================================================================
     //  Toast
@@ -1595,7 +1882,7 @@ public partial class MainWindow : Window
         {
             if (_dialogOpen)
             {
-                CloseDialog();
+                if (_dialogDismissable) CloseDialog();
                 e.Handled = true;
                 return;
             }

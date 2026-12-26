@@ -11,11 +11,12 @@
     <RootNamespace>KlarPrototype</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\klar.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>Klar</Product>
     <AssemblyTitle>Klar</AssemblyTitle>
     <Description>Persönlicher Arbeitsraum für Notizen, Kalender, Aufgaben und Projekte.</Description>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

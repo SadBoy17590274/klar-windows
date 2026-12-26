@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using KlarPrototype.Models;
+using KlarPrototype.Services;
 
 namespace KlarPrototype.Views;
 
@@ -13,6 +14,7 @@ public partial class SettingsView : UserControl
     public SettingsView()
     {
         InitializeComponent();
+        UpdateVersionText.Text = $"Installierte Version {GitHubUpdater.FormatVersion(GitHubUpdater.GetCurrentVersion())}";
         SyncAllFromState();
         _loading = false;
         ShowCategory(AppState.SettingsCategory, false);
@@ -30,6 +32,15 @@ public partial class SettingsView : UserControl
 
     /// <summary>Übernimmt Änderungen, die über globale Tastenkürzel ausgelöst wurden.</summary>
     public void SyncFromAppState() => SyncAllFromState();
+
+    public void SetUpdateStatus(string text) => UpdateStatusText.Text = text;
+
+    public void SetUpdateBusy(bool busy)
+    {
+        CheckUpdatesButton.IsEnabled = !busy;
+        CheckUpdatesButton.Content = busy ? "Suche nach Updates …" : "Nach Updates suchen";
+        if (busy) UpdateStatusText.Text = "Suche auf GitHub nach einer neuen Version …";
+    }
 
     public void ShowCategory(SettingsCategory category, bool animate = true)
     {
@@ -179,4 +190,5 @@ public partial class SettingsView : UserControl
     }
 
     private void Reset_Click(object sender, RoutedEventArgs e) => Host?.OpenResetDialog();
+    private void CheckUpdates_Click(object sender, RoutedEventArgs e) => Host?.CheckForUpdatesManually();
 }
