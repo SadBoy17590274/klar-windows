@@ -1,15 +1,15 @@
-# Klar 1.2.0 – Windows-App
+# Klar 1.2.1 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/Klar-Setup-1.2.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/Klar-Portable-1.2.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/Klar-Setup-1.2.1-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/Klar-Portable-1.2.1-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.2.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.2.0) den Installer **`Klar-Setup-1.2.0-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.2.1](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.2.1) den Installer **`Klar-Setup-1.2.1-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -17,15 +17,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/Klar-Portable-1.2.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/Klar-Portable-1.2.1-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.2.1/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.2.0-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.2.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.2.1-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.2.1-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).

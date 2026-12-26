@@ -93,7 +93,7 @@
             <Border Grid.Row="4" Background="{DynamicResource ChipBgBrush}" CornerRadius="12" Padding="11,8">
                 <Grid>
                     <TextBlock Text="LOKAL" Style="{StaticResource EyebrowTextStyle}" FontSize="9.5"/>
-                    <TextBlock Text="1.2" Style="{StaticResource SmallTextStyle}" HorizontalAlignment="Right"/>
+                    <TextBlock Text="1.2.1" Style="{StaticResource SmallTextStyle}" HorizontalAlignment="Right"/>
                 </Grid>
             </Border>
         </Grid>

@@ -118,10 +118,11 @@
                                 <controls:IconView x:Name="NavTodayIcon" Data="{StaticResource IcoToday}" Width="20" Height="20"
                                           HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavTodayLabel" Grid.Column="1" Text="Heute" VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="{StaticResource AccentBrush}" CornerRadius="8"
-                                        Padding="7,2" VerticalAlignment="Center">
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavTodayCount" Text="5" FontSize="10.5" FontWeight="SemiBold"
-                                               Foreground="{StaticResource OnAccentBrush}"/>
+                                               Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -152,10 +153,11 @@
                                 <controls:IconView x:Name="NavNotesIcon" Data="{StaticResource IcoNote}" Width="20" Height="20"
                                           HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavNotesLabel" Grid.Column="1" Text="Notizen" VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="{StaticResource AccentBrush}" CornerRadius="8"
-                                        Padding="7,2" VerticalAlignment="Center">
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavNotesCount" Text="6" FontSize="10.5" FontWeight="SemiBold"
-                                               Foreground="{StaticResource OnAccentBrush}"/>
+                                               Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -172,10 +174,11 @@
                                 <controls:IconView x:Name="NavTasksIcon" Data="{StaticResource IcoTasks}" Width="20" Height="20"
                                           HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavTasksLabel" Grid.Column="1" Text="Tasks" VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="{StaticResource AccentBrush}" CornerRadius="8"
-                                        Padding="7,2" VerticalAlignment="Center">
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavTasksCount" Text="4" FontSize="10.5" FontWeight="SemiBold"
-                                               Foreground="{StaticResource OnAccentBrush}"/>
+                                               Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -192,10 +195,11 @@
                                 <controls:IconView x:Name="NavProjectsIcon" Data="{StaticResource IcoProjects}" Width="20" Height="20"
                                           HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavProjectsLabel" Grid.Column="1" Text="Projekte" VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="{StaticResource AccentBrush}" CornerRadius="8"
-                                        Padding="7,2" VerticalAlignment="Center">
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavProjectsCount" Text="6" FontSize="10.5" FontWeight="SemiBold"
-                                               Foreground="{StaticResource OnAccentBrush}"/>
+                                               Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
