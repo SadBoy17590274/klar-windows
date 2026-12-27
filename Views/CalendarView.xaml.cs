@@ -149,8 +149,7 @@ public partial class CalendarView : UserControl
             };
             if (isToday)
             {
-                number.Foreground = (Brush)new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0B0B0B"));
-                number.Foreground.Freeze();
+                number.SetResourceReference(TextBlock.ForegroundProperty, "OnAccentBrush");
             }
             else
             {

@@ -16,7 +16,7 @@
             <Grid Grid.Row="0">
                 <Border Style="{StaticResource TagPillStyle}">
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                        <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                         <TextBlock Text="{Binding Status}" Style="{StaticResource TagTextStyle}" Margin="6,0,0,0"/>
                     </StackPanel>
                 </Border>

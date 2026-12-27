@@ -110,6 +110,7 @@ public partial class MainWindow : Window
         LocalData.Tasks.CollectionChanged += Tasks_CollectionChanged;
         AttachTaskHandlers();
         LocalStore.SaveFailed += LocalStore_SaveFailed;
+        ThemeManager.ThemeChanged += ThemeManager_ThemeChanged;
     }
 
     // ==================================================================
@@ -128,10 +129,24 @@ public partial class MainWindow : Window
     {
         LocalStore.Save();
         LocalStore.SaveFailed -= LocalStore_SaveFailed;
+        ThemeManager.ThemeChanged -= ThemeManager_ThemeChanged;
         _lifetimeCts.Cancel();
         _lifetimeCts.Dispose();
         _hwndSource?.RemoveHook(WndProc);
         base.OnClosed(e);
+    }
+
+    private void ThemeManager_ThemeChanged()
+    {
+        if (!_windowLoaded) return;
+
+        // Die aktiven Zustände halten ihre Pinsel als lokale Werte. Nach einem
+        // Theme-Wechsel werden sie mit den neuen Akzentfarben neu angewendet.
+        UpdateNavSelection(AppState.CurrentView, animateIndicator: false);
+        if (AppState.CurrentView == DemoView.Calendar && _currentView is CalendarView calendar)
+            calendar.RefreshData();
+        if (SearchResultsCard.Visibility == Visibility.Visible && TopSearchBox.Text.Length > 0)
+            PopulateSearchResults(TopSearchBox.Text);
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -652,12 +667,15 @@ public partial class MainWindow : Window
         SettingsLabel.Visibility = visible;
         SettingsButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
         SettingsButton.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
-        SettingsSubnav.Margin = compact ? new Thickness(0, 4, 0, 0) : new Thickness(14, 4, 0, 0);
+        SettingsNavHeading.Visibility = visible;
+        SettingsBackLabel.Visibility = visible;
+        SettingsBackButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+        SettingsBackButton.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
         foreach (var entry in _settingsEntries)
         {
             entry.Label.Visibility = visible;
             entry.Button.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
-            entry.Button.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(10, 0, 12, 0);
+            entry.Button.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
         }
     }
 
@@ -795,11 +813,12 @@ public partial class MainWindow : Window
         }
         SetFolderEntriesState(isFiles);
         SetTopActionActive(SettingsButton, SettingsGearIcon, SettingsLabel, isSettings);
-        SettingsSubnav.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
-        if (isSettings) UpdateSettingsSubnavSelection(AppState.SettingsCategory);
+        MainSidebarContent.Visibility = isSettings ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSidebarContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
+        if (isSettings) UpdateSettingsCategorySelection(AppState.SettingsCategory);
     }
 
-    private void UpdateSettingsSubnavSelection(SettingsCategory selectedCategory)
+    private void UpdateSettingsCategorySelection(SettingsCategory selectedCategory)
     {
         foreach (var entry in _settingsEntries)
         {
@@ -990,7 +1009,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Die farbige Hauptaktion oben rechts bleibt für jeden Bereich dieselbe
+    /// Die kontrastreiche Hauptaktion oben rechts bleibt für jeden Bereich dieselbe
     /// Schaltfläche, legt aber den passenden Eintrag für die aktuelle Ansicht an.
     /// </summary>
     private void TopPrimaryButton_Click(object sender, RoutedEventArgs e)
@@ -1095,6 +1114,8 @@ public partial class MainWindow : Window
         if (!_inSettings) OpenSettings();
     }
 
+    private void SettingsBack_Click(object sender, RoutedEventArgs e) => LeaveSettings();
+
     private void SettingsCategory_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement { Tag: string tag } ||
@@ -1104,12 +1125,12 @@ public partial class MainWindow : Window
         if (!_inSettings) OpenSettings();
         if (_settingsView is null || AppState.SettingsCategory == category)
         {
-            UpdateSettingsSubnavSelection(category);
+            UpdateSettingsCategorySelection(category);
             return;
         }
 
         _settingsView.ShowCategory(category, animate: true);
-        UpdateSettingsSubnavSelection(category);
+        UpdateSettingsCategorySelection(category);
     }
 
     private void OpenSettings()

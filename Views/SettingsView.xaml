@@ -11,19 +11,7 @@
         <controls:PageHeader x:Name="Header" Grid.Row="0"
                              Eyebrow="EINSTELLUNGEN"
                              Title="Darstellung"
-                             Subtitle="So fühlt sich Klar für dich an.">
-            <controls:PageHeader.Actions>
-                <Button Style="{StaticResource SecondaryButtonStyle}"
-                        Height="40" Padding="13,0,15,0" Click="SettingsBack_Click"
-                        AutomationProperties.Name="Zurück zum Arbeitsraum" ToolTip="Zurück zum Arbeitsraum">
-                    <StackPanel Orientation="Horizontal">
-                        <controls:IconView Data="{StaticResource IcoArrowLeft}" Width="17" Height="17"
-                                           VerticalAlignment="Center"/>
-                        <TextBlock Text="Zurück" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-            </controls:PageHeader.Actions>
-        </controls:PageHeader>
+                             Subtitle="So fühlt sich Klar für dich an."/>
 
         <Grid x:Name="ContentHost" Grid.Row="1">
             <!-- ========================================================= -->
@@ -45,7 +33,7 @@
 
                         <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="6,0,26,0">
                             <StackPanel Orientation="Horizontal">
-                                <Border Width="16" Height="3" CornerRadius="1.5" Background="{StaticResource AccentBrush}"
+                                <Border Width="16" Height="3" CornerRadius="1.5" Background="{DynamicResource AccentBrush}"
                                         VerticalAlignment="Center"/>
                                 <TextBlock Text="MODUS" Style="{StaticResource EyebrowTextStyle}" Margin="7,0,0,0"/>
                             </StackPanel>
@@ -78,7 +66,7 @@
                                             <Border Grid.Column="0" Background="#141414" CornerRadius="9" Margin="0,2,8,2">
                                                 <StackPanel Margin="7,11,7,0">
                                                     <Border Width="13" Height="13" CornerRadius="4"
-                                                            Background="{StaticResource AccentBrush}" HorizontalAlignment="Left"/>
+                                                            Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left"/>
                                                     <Border Height="4" Width="14" Background="#3C3C3C" CornerRadius="2"
                                                             HorizontalAlignment="Left" Margin="0,12,0,0"/>
                                                     <Border Height="14" Width="16" Background="#242424" CornerRadius="4"
@@ -97,7 +85,7 @@
                                                 </Grid.RowDefinitions>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Border Width="16" Height="3" CornerRadius="1.5"
-                                                            Background="{StaticResource AccentBrush}"/>
+                                                            Background="{DynamicResource AccentBrush}"/>
                                                     <Border Height="5" Width="44" Background="#424242" CornerRadius="2.5"
                                                             Margin="7,0,0,0"/>
                                                 </StackPanel>
@@ -126,9 +114,9 @@
                                         </StackPanel>
                                         <Grid Width="22" Height="22" HorizontalAlignment="Right" VerticalAlignment="Center">
                                             <Ellipse Stroke="{DynamicResource BorderStrongBrush}" StrokeThickness="1.5"/>
-                                            <Border Background="{StaticResource AccentBrush}" CornerRadius="11"
+                                            <Border Background="{DynamicResource AccentBrush}" CornerRadius="11"
                                                     Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource BoolToVis}}">
-                                                <controls:IconView Data="{StaticResource IcoCheck}" Foreground="{StaticResource OnAccentBrush}"
+                                                <controls:IconView Data="{StaticResource IcoCheck}" Foreground="{DynamicResource OnAccentBrush}"
                                                           Width="13" Height="13" StrokeThickness="2.5"
                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
@@ -148,25 +136,25 @@
                                     </Grid.RowDefinitions>
 
                                     <!-- Miniaturvorschau: warmes Papier -->
-                                    <Border Grid.Row="0" Background="#F4F0E8" CornerRadius="14"
-                                            BorderBrush="#E7E0D5" BorderThickness="1" ClipToBounds="True">
+                                    <Border Grid.Row="0" Background="#F5F5F5" CornerRadius="14"
+                                            BorderBrush="#E2E2E2" BorderThickness="1" ClipToBounds="True">
                                         <Grid Margin="10">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="36"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
                                             <Border Grid.Column="0" Background="#FFFFFF" CornerRadius="9" Margin="0,2,8,2"
-                                                    BorderBrush="#EEE8DE" BorderThickness="1">
+                                                    BorderBrush="#E6E6E6" BorderThickness="1">
                                                 <StackPanel Margin="7,11,7,0">
                                                     <Border Width="13" Height="13" CornerRadius="4"
-                                                            Background="{StaticResource AccentBrush}" HorizontalAlignment="Left"/>
-                                                    <Border Height="4" Width="14" Background="#C9C1B4" CornerRadius="2"
+                                                            Background="{DynamicResource AccentBrush}" HorizontalAlignment="Left"/>
+                                                    <Border Height="4" Width="14" Background="#BDBDBD" CornerRadius="2"
                                                             HorizontalAlignment="Left" Margin="0,12,0,0"/>
-                                                    <Border Height="14" Width="16" Background="#F3EEE5" CornerRadius="4"
+                                                    <Border Height="14" Width="16" Background="#F0F0F0" CornerRadius="4"
                                                             Margin="0,9,0,0" HorizontalAlignment="Left"/>
-                                                    <Border Height="4" Width="15" Background="#D9D1C5" CornerRadius="2"
+                                                    <Border Height="4" Width="15" Background="#D4D4D4" CornerRadius="2"
                                                             HorizontalAlignment="Left" Margin="0,7,0,0"/>
-                                                    <Border Height="4" Width="11" Background="#E4DDD2" CornerRadius="2"
+                                                    <Border Height="4" Width="11" Background="#DEDEDE" CornerRadius="2"
                                                             HorizontalAlignment="Left" Margin="0,6,0,0"/>
                                                 </StackPanel>
                                             </Border>
@@ -178,21 +166,21 @@
                                                 </Grid.RowDefinitions>
                                                 <StackPanel Orientation="Horizontal">
                                                     <Border Width="16" Height="3" CornerRadius="1.5"
-                                                            Background="{StaticResource AccentBrush}"/>
-                                                    <Border Height="5" Width="44" Background="#B8AFA2" CornerRadius="2.5"
+                                                            Background="{DynamicResource AccentBrush}"/>
+                                                    <Border Height="5" Width="44" Background="#A3A3A3" CornerRadius="2.5"
                                                             Margin="7,0,0,0"/>
                                                 </StackPanel>
                                                 <UniformGrid Grid.Row="1" Columns="2" Rows="2" Margin="0,9,0,8">
                                                     <Border Background="#FFFFFF" CornerRadius="8" Margin="0,0,4,4"
-                                                            BorderBrush="#EAE3D9" BorderThickness="1"/>
+                                                            BorderBrush="#E2E2E2" BorderThickness="1"/>
                                                     <Border Background="#FFFFFF" CornerRadius="8" Margin="4,0,0,4"
-                                                            BorderBrush="#EAE3D9" BorderThickness="1"/>
+                                                            BorderBrush="#E2E2E2" BorderThickness="1"/>
                                                     <Border Background="#FFFFFF" CornerRadius="8" Margin="0,4,4,0"
-                                                            BorderBrush="#EAE3D9" BorderThickness="1"/>
+                                                            BorderBrush="#E2E2E2" BorderThickness="1"/>
                                                     <Border Background="#FFFFFF" CornerRadius="8" Margin="4,4,0,0"
-                                                            BorderBrush="#EAE3D9" BorderThickness="1"/>
+                                                            BorderBrush="#E2E2E2" BorderThickness="1"/>
                                                 </UniformGrid>
-                                                <Border Grid.Row="2" Height="5" Width="46" Background="#D8D0C4"
+                                                <Border Grid.Row="2" Height="5" Width="46" Background="#D2D2D2"
                                                         CornerRadius="2.5" HorizontalAlignment="Left"/>
                                             </Grid>
                                         </Grid>
@@ -207,9 +195,9 @@
                                         </StackPanel>
                                         <Grid Width="22" Height="22" HorizontalAlignment="Right" VerticalAlignment="Center">
                                             <Ellipse Stroke="{DynamicResource BorderStrongBrush}" StrokeThickness="1.5"/>
-                                            <Border Background="{StaticResource AccentBrush}" CornerRadius="11"
+                                            <Border Background="{DynamicResource AccentBrush}" CornerRadius="11"
                                                     Visibility="{Binding IsChecked, RelativeSource={RelativeSource AncestorType=RadioButton}, Converter={StaticResource BoolToVis}}">
-                                                <controls:IconView Data="{StaticResource IcoCheck}" Foreground="{StaticResource OnAccentBrush}"
+                                                <controls:IconView Data="{StaticResource IcoCheck}" Foreground="{DynamicResource OnAccentBrush}"
                                                           Width="13" Height="13" StrokeThickness="2.5"
                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
@@ -383,10 +371,10 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="42" Height="42" CornerRadius="14" Background="{StaticResource AccentBrush}"
+                            <Border Width="42" Height="42" CornerRadius="14" Background="{DynamicResource AccentBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoDownload}" Width="20" Height="20"
-                                          Foreground="{StaticResource OnAccentBrush}" StrokeThickness="2"
+                                          Foreground="{DynamicResource OnAccentBrush}" StrokeThickness="2"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <TextBlock Grid.Row="1" Text="Immer aktuell" Style="{StaticResource SectionTitleTextStyle}"
@@ -589,10 +577,10 @@
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <Border Width="46" Height="46" CornerRadius="15" Background="{StaticResource AccentBrush}"
+                        <Border Width="46" Height="46" CornerRadius="15" Background="{DynamicResource AccentBrush}"
                                 HorizontalAlignment="Left">
                             <controls:IconView Data="{StaticResource IcoDatabase}" Width="23" Height="23"
-                                      Foreground="{StaticResource OnAccentBrush}" StrokeThickness="2"
+                                      Foreground="{DynamicResource OnAccentBrush}" StrokeThickness="2"
                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <TextBlock Grid.Row="1" Text="Alles bleibt bei dir." Style="{StaticResource SectionTitleTextStyle}"

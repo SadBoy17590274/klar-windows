@@ -216,5 +216,4 @@ public partial class SettingsView : UserControl
     private void Reset_Click(object sender, RoutedEventArgs e) => Host?.OpenResetDialog();
     private void CheckUpdates_Click(object sender, RoutedEventArgs e) => Host?.CheckForUpdatesManually();
 
-    private void SettingsBack_Click(object sender, RoutedEventArgs e) => Host?.LeaveSettings();
 }

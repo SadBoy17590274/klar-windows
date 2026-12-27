@@ -34,10 +34,7 @@
                 <Grid x:Name="SidebarFrame" Margin="16,14,14,14">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
                     <!-- Einklapp-Schalter; die Sidebar startet direkt mit der Navigation. -->
@@ -52,8 +49,17 @@
                         </Button>
                     </Grid>
 
+                    <!-- Normale App-Navigation; wird im Einstellungsmodus vollständig ersetzt. -->
+                    <Grid x:Name="MainSidebarContent" Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
                     <!-- Vertikale Hauptnavigation -->
-                    <StackPanel x:Name="SidebarNav" Grid.Row="1" Margin="0,6,0,0">
+                    <StackPanel x:Name="SidebarNav" Grid.Row="0" Margin="0,6,0,0">
                         <Button x:Name="NavToday" Style="{StaticResource SidebarNavButtonStyle}" Tag="Today"
                                 Click="Nav_Click" AutomationProperties.Name="Heute" ToolTip="Heute">
                             <Grid>
@@ -175,7 +181,7 @@
                     </StackPanel>
 
                     <!-- Ordner des Dateibereichs -->
-                    <Grid x:Name="FilesSection" Grid.Row="2" Margin="0,18,0,0">
+                    <Grid x:Name="FilesSection" Grid.Row="1" Margin="0,18,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
@@ -188,7 +194,7 @@
                                     controls:Motion.HoverRotate="24" ToolTip="Ordner hinzufügen"
                                     AutomationProperties.Name="Ordner hinzufügen">
                                 <controls:IconView Data="{StaticResource IcoPlus}" Width="15" Height="15"
-                                                   Foreground="{StaticResource AccentBrush}" Tag="rotate-icon"/>
+                                                   Foreground="{DynamicResource AccentBrush}" Tag="rotate-icon"/>
                             </Button>
                         </Grid>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -197,15 +203,14 @@
                         </ScrollViewer>
                     </Grid>
 
-                    <Border x:Name="StorageBadge" Grid.Row="3" Background="{DynamicResource ChipBgBrush}"
+                    <Border x:Name="StorageBadge" Grid.Row="2" Background="{DynamicResource ChipBgBrush}"
                             CornerRadius="12" Padding="10,7" Margin="0,10,0,8">
                         <TextBlock Text="LOKAL GESPEICHERT" FontFamily="{StaticResource TextFont}"
                                    FontSize="9.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
 
-                    <StackPanel x:Name="SettingsSection" Grid.Row="4">
-                        <Button x:Name="SettingsButton"
+                        <Button x:Name="SettingsButton" Grid.Row="3"
                                 Style="{StaticResource SidebarNavButtonStyle}" Click="Settings_Click"
                                 AutomationProperties.Name="Einstellungen öffnen" ToolTip="Einstellungen">
                             <Grid>
@@ -219,10 +224,21 @@
                                            VerticalAlignment="Center"/>
                             </Grid>
                         </Button>
+                    </Grid>
 
-                        <!-- Unterpunkte der Einstellungen, nur im Einstellungsbereich sichtbar. -->
-                        <StackPanel x:Name="SettingsSubnav" Margin="14,4,0,0" Visibility="Collapsed">
-                            <Button x:Name="SettingsAppearanceButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                    <!-- Einstellungen: eigene Hauptnavigation, normale App-Navigation ist ausgeblendet. -->
+                    <Grid x:Name="SettingsSidebarContent" Grid.Row="1" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,6,0,0">
+                            <TextBlock x:Name="SettingsNavHeading" Text="EINSTELLUNGEN"
+                                       Style="{StaticResource EyebrowTextStyle}" FontSize="9.5"
+                                       Margin="10,6,0,10"/>
+
+                            <Button x:Name="SettingsAppearanceButton" Style="{StaticResource SidebarNavButtonStyle}"
                                     Tag="Appearance" Click="SettingsCategory_Click"
                                     AutomationProperties.Name="Darstellung" ToolTip="Darstellung">
                                 <Grid>
@@ -231,12 +247,12 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsAppearanceIcon" Data="{StaticResource IcoSun}"
-                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsAppearanceLabel" Grid.Column="1" Text="Darstellung"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
-                            <Button x:Name="SettingsGeneralButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                            <Button x:Name="SettingsGeneralButton" Style="{StaticResource SidebarNavButtonStyle}"
                                     Tag="General" Click="SettingsCategory_Click"
                                     AutomationProperties.Name="Allgemein" ToolTip="Allgemein">
                                 <Grid>
@@ -245,12 +261,12 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsGeneralIcon" Data="{StaticResource IcoSliders}"
-                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsGeneralLabel" Grid.Column="1" Text="Allgemein"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
-                            <Button x:Name="SettingsCalendarButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                            <Button x:Name="SettingsCalendarButton" Style="{StaticResource SidebarNavButtonStyle}"
                                     Tag="Calendar" Click="SettingsCategory_Click"
                                     AutomationProperties.Name="Kalender" ToolTip="Kalender">
                                 <Grid>
@@ -259,12 +275,12 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsCalendarIcon" Data="{StaticResource IcoCalendar}"
-                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsCalendarLabel" Grid.Column="1" Text="Kalender"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
-                            <Button x:Name="SettingsDataButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                            <Button x:Name="SettingsDataButton" Style="{StaticResource SidebarNavButtonStyle}"
                                     Tag="Data" Click="SettingsCategory_Click"
                                     AutomationProperties.Name="Daten" ToolTip="Daten">
                                 <Grid>
@@ -273,13 +289,30 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsDataIcon" Data="{StaticResource IcoDatabase}"
-                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsDataLabel" Grid.Column="1" Text="Daten"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
                         </StackPanel>
-                    </StackPanel>
+
+                        <Button x:Name="SettingsBackButton" Grid.Row="1"
+                                Style="{StaticResource SidebarNavButtonStyle}" Click="SettingsBack_Click"
+                                Margin="0,8,0,0"
+                                AutomationProperties.Name="Zurück zum Arbeitsraum"
+                                ToolTip="Zurück zum Arbeitsraum">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView Data="{StaticResource IcoArrowLeft}" Width="19" Height="19"
+                                                   HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="SettingsBackLabel" Grid.Column="1" Text="Zurück zum Arbeitsraum"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+                    </Grid>
                 </Grid>
             </Border>
 
@@ -338,7 +371,7 @@
                                     AutomationProperties.Name="Neuen Eintrag anlegen" ToolTip="Neuen Eintrag anlegen">
                                 <StackPanel Orientation="Horizontal">
                                     <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
-                                                       Foreground="{StaticResource OnAccentBrush}"
+                                                       Foreground="{DynamicResource OnAccentBrush}"
                                                        Tag="rotate-icon"/>
                                     <TextBlock x:Name="TopPrimaryLabel" Text="Eintrag" Margin="7,0,0,0"
                                                VerticalAlignment="Center"/>
@@ -373,7 +406,7 @@
                     </Grid.RowDefinitions>
                     <Grid Margin="9,4,9,7">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="14" Height="3" CornerRadius="1.5" Background="{StaticResource AccentBrush}"
+                            <Border Width="14" Height="3" CornerRadius="1.5" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
                             <TextBlock x:Name="SearchResultsTitle" Text="Suchergebnisse" Style="{StaticResource EyebrowTextStyle}"
                                        Margin="7,0,0,0"/>
@@ -454,9 +487,9 @@
                 </Border.RenderTransform>
                 <StackPanel Orientation="Horizontal">
                     <controls:IconView Data="{StaticResource IcoInfo}" Width="17" Height="17"
-                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                       Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                     <TextBlock x:Name="ToastText" Text="" FontFamily="{StaticResource TextFont}" FontSize="12.5"
-                               FontWeight="Medium" Foreground="#F7F5F0" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                               FontWeight="Medium" Foreground="#F7F7F7" Margin="9,0,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
             </Border>
 
@@ -492,7 +525,7 @@
         <Grid x:Name="OnboardingLayer" Visibility="Collapsed"
               Background="{DynamicResource WindowBgBrush}"
               WindowChrome.IsHitTestVisibleInChrome="True">
-            <Ellipse Width="820" Height="820" Fill="{StaticResource AccentBrush}" Opacity="0.045"
+            <Ellipse Width="820" Height="820" Fill="{DynamicResource AccentBrush}" Opacity="0.045"
                      HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
             <Button Style="{StaticResource WindowButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Top"
                     Margin="0,8,10,0" Click="Close_Click"

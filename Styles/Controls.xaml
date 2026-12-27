@@ -108,8 +108,8 @@
     <Style x:Key="PrimaryButtonStyle" TargetType="Button">
         <Setter Property="Height" Value="42"/>
         <Setter Property="Padding" Value="17,0,18,0"/>
-        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="Foreground" Value="{StaticResource OnAccentBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
@@ -442,14 +442,6 @@
         <Setter Property="Margin" Value="0,1"/>
     </Style>
 
-    <!-- Unterpunkte der Einstellungen in der Seitenleiste. -->
-    <Style x:Key="SettingsSubnavButtonStyle" TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
-        <Setter Property="Height" Value="36"/>
-        <Setter Property="Padding" Value="10,0,12,0"/>
-        <Setter Property="FontSize" Value="12.5"/>
-        <Setter Property="Margin" Value="0,1"/>
-    </Style>
-
     <!-- ============================================================= -->
     <!-- Eingabefelder                                                 -->
     <!-- ============================================================= -->
@@ -485,7 +477,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.5"/>
@@ -514,8 +506,8 @@
                                 BorderBrush="{DynamicResource BorderStrongBrush}"
                                 BorderThickness="1.5"/>
                         <Border x:Name="CheckedFill" CornerRadius="8"
-                                Background="{StaticResource AccentBrush}" Opacity="0"/>
-                        <Path x:Name="Tick" Data="{StaticResource IcoCheck}" Stroke="#0B0B0B"
+                                Background="{DynamicResource AccentBrush}" Opacity="0"/>
+                        <Path x:Name="Tick" Data="{StaticResource IcoCheck}" Stroke="{DynamicResource OnAccentBrush}"
                               StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                               StrokeLineJoin="Round" Opacity="0" RenderTransformOrigin="0.5,0.5"
                               Stretch="Uniform" Margin="4" Width="16" Height="16">
@@ -584,8 +576,9 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Track" Property="Background" Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="Track" Property="Background" Value="{DynamicResource AccentBrush}"/>
                             <Setter TargetName="Track" Property="BorderBrush" Value="Transparent"/>
+                            <Setter TargetName="Thumb" Property="Background" Value="{DynamicResource OnAccentBrush}"/>
                             <Setter TargetName="Thumb" Property="Margin" Value="25,0,0,0"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
@@ -648,8 +641,8 @@
                             <Setter TargetName="Seg" Property="Background" Value="{DynamicResource HoverBgBrush}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Seg" Property="Background" Value="{StaticResource AccentBrush}"/>
-                            <Setter Property="Foreground" Value="{StaticResource OnAccentBrush}"/>
+                            <Setter TargetName="Seg" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
                             <Setter Property="FontWeight" Value="SemiBold"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -676,7 +669,7 @@
                                 Background="{DynamicResource SurfaceBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1.5"/>
                         <Border x:Name="SelectedOutline" CornerRadius="20"
-                                BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" Opacity="0"/>
+                                BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" Opacity="0"/>
                         <ContentPresenter Margin="11"
                                           HorizontalAlignment="Stretch"
                                           VerticalAlignment="Stretch"
@@ -721,7 +714,7 @@
     <Style x:Key="AccentProgressStyle" TargetType="ProgressBar">
         <Setter Property="Height" Value="7"/>
         <Setter Property="Background" Value="{DynamicResource InputBgBrush}"/>
-        <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -873,7 +866,7 @@
 
     <Style TargetType="ToolTip">
         <Setter Property="Background" Value="{DynamicResource ToastBgBrush}"/>
-        <Setter Property="Foreground" Value="#F7F5F0"/>
+        <Setter Property="Foreground" Value="#F7F7F7"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Padding" Value="10,6"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>

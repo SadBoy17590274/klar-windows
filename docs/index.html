@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Klar 1.6.0 herunterladen · Windows-App</title>
+  <title>Klar 1.7.0 herunterladen · Windows-App</title>
   <link rel="icon" type="image/png" href="assets/klar-icon.png">
-  <meta name="description" content="Klar 1.6.0 – der persönliche Windows-Arbeitsraum für Notizen, Kalender, Aufgaben und Projekte. Installer und portables ZIP für Windows herunterladen.">
+  <meta name="description" content="Klar 1.7.0 – der persönliche Windows-Arbeitsraum für Notizen, Kalender, Aufgaben und Projekte. Installer und portables ZIP für Windows herunterladen.">
   <style>
     :root {
       --bg: #060606;
@@ -14,12 +14,12 @@
       --card: #131313;
       --line: rgba(255,255,255,.085);
       --line-strong: rgba(255,255,255,.15);
-      --text: #f6f4ef;
-      --muted: #a7a39b;
-      --faint: #77736c;
-      --ink: #0b0b0b;
-      --accent: #1f9d8c;
-      --accent-soft: rgba(31,157,140,.16);
+      --text: #f5f5f5;
+      --muted: #adadad;
+      --faint: #858585;
+      --ink: #0a0a0a;
+      --accent: #f5f5f5;
+      --accent-soft: rgba(245,245,245,.14);
       --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
       --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
       --mono: "Cascadia Mono", Consolas, monospace;
@@ -236,7 +236,7 @@
     }
     .download-card h2 { margin: 15px 0 0; font: 600 clamp(32px, 4vw, 48px)/1.04 var(--display); letter-spacing: -.045em; }
     .download-card .big-copy { margin: 15px 0 0; max-width: 590px; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .checklist { display: grid; gap: 10px; margin: 23px 0 28px; padding: 0; list-style: none; color: #d6d2ca; font-size: 13px; }
+    .checklist { display: grid; gap: 10px; margin: 23px 0 28px; padding: 0; list-style: none; color: #d4d4d4; font-size: 13px; }
     .checklist li { display: flex; gap: 10px; align-items: center; }
     .checklist li::before {
       content: ""; width: 17px; height: 17px; flex: none; border-radius: 50%;
@@ -272,7 +272,7 @@
       color: var(--muted); font-size: 11.5px; line-height: 1.6;
     }
     .prototype-note strong { display: block; margin-bottom: 4px; color: var(--text); font-weight: 600; }
-    .prototype-note code { font-family: var(--mono); color: #d6d2ca; font-size: 10.5px; }
+    .prototype-note code { font-family: var(--mono); color: #d4d4d4; font-size: 10.5px; }
 
     /* ---------------------------------------------------------------- */
     /* Fuß                                                               */
@@ -353,7 +353,7 @@
       <nav class="topnav" aria-label="Seitennavigation">
         <a href="#ansichten">Einblicke</a>
         <a href="#download">Download</a>
-        <a class="top-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.6.0/Klar-Setup-1.6.0-win-x64.exe" download="Klar-Setup-1.6.0-win-x64.exe">
+        <a class="top-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.0/Klar-Setup-1.7.0-win-x64.exe" download="Klar-Setup-1.7.0-win-x64.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
           Herunterladen
         </a>
@@ -364,11 +364,11 @@
   <main id="top">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow">Klar 1.6.0 · Windows</span>
+        <span class="eyebrow">Klar 1.7.0 · Windows</span>
         <h1 id="hero-title">Alles im Blick.<br><span class="accent-text">Nichts im Weg.</span></h1>
         <p class="lead">Klar ist dein ruhiger Arbeitsraum für Notizen, Termine, Aufgaben und Projekte. Alle Einträge werden automatisch lokal auf deinem PC gespeichert. Beim ersten Start führt eine kurze Willkommensführung durch die App.</p>
         <div class="cta-row">
-          <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.6.0/Klar-Setup-1.6.0-win-x64.exe" download="Klar-Setup-1.6.0-win-x64.exe">
+          <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.0/Klar-Setup-1.7.0-win-x64.exe" download="Klar-Setup-1.7.0-win-x64.exe">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
             <span class="js-download-label">App herunterladen</span>
           </a>
@@ -390,7 +390,7 @@
           <img src="assets/01-heute-dunkel.webp" alt="Klar im Dunkelmodus – Aufnahme einer früheren Version" width="1610" height="1001">
         </div>
         <div class="float-tag one"><span class="swatch"></span><strong>Tiefes Schwarz</strong> · kein Blauschwarz</div>
-        <div class="float-tag two"><span class="dot"></span><strong>Ein Akzentton</strong> für alle Akzente</div>
+        <div class="float-tag two"><span class="dot"></span><strong>Ein Kontrastton</strong> für alle Akzente</div>
       </div>
     </section>
 
@@ -423,7 +423,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Einblicke</span>
         <h2 id="gallery-title">Die Oberfläche<br>auf einen Blick.</h2>
-        <p>Jede Ansicht folgt demselben Rhythmus: große, weiche Karten, klare Typografie und ein ruhiger Teal-Akzent, der sich durch die ganze App zieht. Die Aufnahmen zeigen frühere Versionen – seit v1.6.0 nutzt Klar eine feste linke Seitenleiste mit einklappbarer Navigation, eine auf Suche und Hauptaktion reduzierte Kopfzeile sowie das neue App-Icon mit weißem Hintergrund und schwarzem K.</p>
+        <p>Jede Ansicht folgt demselben Rhythmus: große, weiche Karten, klare Typografie und ein konsequentes Schwarz-Weiß-Design mit abgestuften Grautönen. Die Aufnahmen zeigen frühere Versionen – seit v1.7.0 nutzt Klar eine feste linke Seitenleiste mit einklappbarer Navigation, einen eigenständigen Einstellungsmodus, eine auf Suche und Hauptaktion reduzierte Kopfzeile sowie das App-Icon mit weißem Hintergrund und schwarzem K.</p>
       </div>
       <div class="gallery">
         <figure class="wide reveal">
@@ -444,7 +444,7 @@
         </figure>
         <figure class="reveal">
           <div class="image-wrap"><img src="assets/10-heute-hell.webp" alt="Heute-Ansicht im hellen Modus" loading="lazy" width="1610" height="1001"></div>
-          <figcaption><strong>Heute · Hellmodus</strong><span>Warmes Papier statt kaltem Weiß</span></figcaption>
+          <figcaption><strong>Heute · Hellmodus</strong><span>Heller Modus mit klarem Kontrast</span></figcaption>
         </figure>
         <figure class="span-two reveal">
           <div class="image-wrap"><img src="assets/12-suche.webp" alt="Suche mit Treffern aus allen Bereichen" loading="lazy" width="1610" height="1001"></div>
@@ -458,12 +458,12 @@
         <div>
           <span class="eyebrow">Download</span>
           <h2 id="download-title">Klar für Windows herunterladen.</h2>
-          <p class="big-copy">Lade Klar 1.6.0 als Installer für die Einzelplatz-Installation herunter oder nutze das portable ZIP ohne Installation.</p>
+          <p class="big-copy">Lade Klar 1.7.0 als Installer für die Einzelplatz-Installation herunter oder nutze das portable ZIP ohne Installation.</p>
           <ul class="checklist">
             <li>Selbstständige Windows-App für Windows 10 (1809+) und Windows 11 (64 Bit)</li>
             <li>Installer mit Startmenü-Verknüpfung, Desktop-Verknüpfung optional</li>
-            <li>Feste linke Seitenleiste mit einklappbarer Navigation und Einstellungs-Unterpunkten, zentraler Suche und reduzierter Kopfzeile</li>
-            <li>Windows-Fensterknöpfe oben rechts, ruhiger Teal-Akzent und neues weißes K-App-Icon</li>
+            <li>Feste linke Seitenleiste mit einklappbarer Navigation und eigenständigem Einstellungsmodus, zentraler Suche und reduzierter Kopfzeile</li>
+            <li>Windows-Fensterknöpfe oben rechts, konsequentes Schwarz-Weiß-Design und neues weißes K-App-Icon</li>
             <li>Willkommensführung in vier Klicks beim ersten Start</li>
             <li>Alle Einträge, Einstellungen und importierten Dateien bleiben lokal gespeichert – auch nach dem Neustart</li>
             <li>Automatische Updates über GitHub – nach Bestätigung, mit Prüfsummenkontrolle</li>
@@ -471,13 +471,13 @@
           </ul>
           <p><strong>Bereits installiert?</strong> Klar aktualisiert sich direkt in der App: unter <strong>Einstellungen → Allgemein → Nach Updates suchen</strong> und anschließend auf <strong>„Jetzt aktualisieren“</strong> klicken. Eine Neuinstallation ist nicht nötig.</p>
           <div class="download-actions">
-            <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.6.0/Klar-Setup-1.6.0-win-x64.exe" download="Klar-Setup-1.6.0-win-x64.exe">
+            <a class="btn btn-primary js-download" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.0/Klar-Setup-1.7.0-win-x64.exe" download="Klar-Setup-1.7.0-win-x64.exe">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
               <span class="js-download-label">Installer herunterladen</span>
             </a>
-            <a class="btn btn-secondary" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.6.0/Klar-Portable-1.6.0-win-x64.zip">Portables ZIP</a>
+            <a class="btn btn-secondary" href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.0/Klar-Portable-1.7.0-win-x64.zip">Portables ZIP</a>
           </div>
-          <p class="download-footnote">Installer: Klar-Setup-1.6.0-win-x64.exe (ca. 45 MB) · Portables ZIP: Klar-Portable-1.6.0-win-x64.zip (ca. 60 MB). <a href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.6.0/SHA256SUMS.txt">SHA-256-Prüfsummen</a> · <a href="https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.6.0">Release auf GitHub</a></p>
+          <p class="download-footnote">Installer: Klar-Setup-1.7.0-win-x64.exe (ca. 45 MB) · Portables ZIP: Klar-Portable-1.7.0-win-x64.zip (ca. 60 MB). <a href="https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.0/SHA256SUMS.txt">SHA-256-Prüfsummen</a> · <a href="https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.7.0">Release auf GitHub</a></p>
         </div>
 
         <aside class="steps" aria-label="So startest du Klar">
@@ -508,7 +508,7 @@
 
   <footer>
     <div class="shell footer-inner">
-      <span class="footer-brand"><img src="assets/klar-icon.png" alt="">Klar · Version 1.6.0</span>
+      <span class="footer-brand"><img src="assets/klar-icon.png" alt="">Klar · Version 1.7.0</span>
       <span class="footer-links">
         <a href="#ansichten">Einblicke</a>
         <a href="#download">Download</a>

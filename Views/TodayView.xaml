@@ -26,7 +26,7 @@
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" Margin="8,2,16,2">
                         <controls:IconView Data="{StaticResource IcoCalendar}" Width="16" Height="16"
-                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryEventsCount" Text="0" FontFamily="{StaticResource TextFont}"
                                    FontSize="12.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
@@ -36,7 +36,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="8,2,16,2">
                         <controls:IconView Data="{StaticResource IcoTasks}" Width="16" Height="16"
-                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryTasksCount" Text="0" FontFamily="{StaticResource TextFont}"
                                    FontSize="12.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
@@ -46,7 +46,7 @@
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="8,2,8,2">
                         <controls:IconView Data="{StaticResource IcoPinSolid}" IsFilled="True" Width="15" Height="15"
-                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryNotesCount" Text="0" FontFamily="{StaticResource TextFont}"
                                    FontSize="12.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
@@ -71,7 +71,7 @@
 
                     <Grid Margin="0,22,0,12">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="16" Height="3" CornerRadius="1.5" Background="{StaticResource AccentBrush}"
+                            <Border Width="16" Height="3" CornerRadius="1.5" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
                             <TextBlock Text="ANGEPINNT" Style="{StaticResource EyebrowTextStyle}"
                                        Margin="7,0,0,0" VerticalAlignment="Center"/>

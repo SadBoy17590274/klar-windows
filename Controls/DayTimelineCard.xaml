@@ -31,7 +31,7 @@
                             <Grid Grid.Column="1">
                                 <Border Width="1.5" Background="{DynamicResource BorderBrush}"
                                         HorizontalAlignment="Center" Margin="0,10,0,0"/>
-                                <Ellipse Width="8" Height="8" Fill="{StaticResource AccentBrush}"
+                                <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentBrush}"
                                          HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0"/>
                             </Grid>
                             <StackPanel Grid.Column="2" Margin="9,2,0,0">

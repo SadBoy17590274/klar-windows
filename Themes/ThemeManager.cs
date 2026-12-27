@@ -16,42 +16,46 @@ public static class ThemeManager
 
     private static readonly Dictionary<string, string> DarkPalette = new()
     {
-        ["WindowBgBrush"] = "#060606",
-        ["SidebarBgBrush"] = "#0D0D0D",
-        ["CardBgBrush"] = "#121212",
+        ["AccentBrush"] = "#F5F5F5",
+        ["OnAccentBrush"] = "#0A0A0A",
+        ["WindowBgBrush"] = "#050505",
+        ["SidebarBgBrush"] = "#0B0B0B",
+        ["CardBgBrush"] = "#111111",
         ["CardHoverBgBrush"] = "#171717",
-        ["SelectedBgBrush"] = "#1A1A1A",
-        ["HoverBgBrush"] = "#1D1D1D",
+        ["SelectedBgBrush"] = "#232323",
+        ["HoverBgBrush"] = "#1C1C1C",
         ["SurfaceBrush"] = "#171717",
-        ["InputBgBrush"] = "#1A1A1A",
-        ["BorderBrush"] = "#242424",
-        ["BorderStrongBrush"] = "#363636",
-        ["TextPrimaryBrush"] = "#F6F4EF",
-        ["TextSecondaryBrush"] = "#A5A29B",
-        ["TextTertiaryBrush"] = "#716E67",
-        ["ChipBgBrush"] = "#1B1B1B",
-        ["OutsideDayBgBrush"] = "#0B0B0B",
-        ["ToastBgBrush"] = "#202020"
+        ["InputBgBrush"] = "#181818",
+        ["BorderBrush"] = "#2A2A2A",
+        ["BorderStrongBrush"] = "#444444",
+        ["TextPrimaryBrush"] = "#F5F5F5",
+        ["TextSecondaryBrush"] = "#A9A9A9",
+        ["TextTertiaryBrush"] = "#777777",
+        ["ChipBgBrush"] = "#1C1C1C",
+        ["OutsideDayBgBrush"] = "#090909",
+        ["ToastBgBrush"] = "#242424"
     };
 
     private static readonly Dictionary<string, string> LightPalette = new()
     {
-        ["WindowBgBrush"] = "#F3F0EA",
+        ["AccentBrush"] = "#171717",
+        ["OnAccentBrush"] = "#FAFAFA",
+        ["WindowBgBrush"] = "#F4F4F4",
         ["SidebarBgBrush"] = "#FFFFFF",
         ["CardBgBrush"] = "#FFFFFF",
-        ["CardHoverBgBrush"] = "#FCFAF7",
-        ["SelectedBgBrush"] = "#F6F2EC",
-        ["HoverBgBrush"] = "#F2EEE7",
-        ["SurfaceBrush"] = "#F7F4EF",
-        ["InputBgBrush"] = "#F4F1EB",
-        ["BorderBrush"] = "#EAE4DB",
-        ["BorderStrongBrush"] = "#D7D0C5",
-        ["TextPrimaryBrush"] = "#1A1917",
-        ["TextSecondaryBrush"] = "#706A61",
-        ["TextTertiaryBrush"] = "#9B958A",
-        ["ChipBgBrush"] = "#F5F1EB",
-        ["OutsideDayBgBrush"] = "#FAF8F4",
-        ["ToastBgBrush"] = "#24211D"
+        ["CardHoverBgBrush"] = "#FAFAFA",
+        ["SelectedBgBrush"] = "#E9E9E9",
+        ["HoverBgBrush"] = "#F1F1F1",
+        ["SurfaceBrush"] = "#F5F5F5",
+        ["InputBgBrush"] = "#F3F3F3",
+        ["BorderBrush"] = "#E2E2E2",
+        ["BorderStrongBrush"] = "#C9C9C9",
+        ["TextPrimaryBrush"] = "#171717",
+        ["TextSecondaryBrush"] = "#5F5F5F",
+        ["TextTertiaryBrush"] = "#777777",
+        ["ChipBgBrush"] = "#F0F0F0",
+        ["OutsideDayBgBrush"] = "#F8F8F8",
+        ["ToastBgBrush"] = "#202020"
     };
 
     public static void Apply(ThemeMode mode)

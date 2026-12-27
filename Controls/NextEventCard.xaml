@@ -22,10 +22,10 @@
                 </Grid>
 
                 <StackPanel Grid.Row="1" Margin="0,16,0,10" VerticalAlignment="Center">
-                    <Border Background="{StaticResource AccentBrush}" CornerRadius="12" Padding="12,6"
+                    <Border Background="{DynamicResource AccentBrush}" CornerRadius="12" Padding="12,6"
                             HorizontalAlignment="Left">
                         <TextBlock Text="{Binding TimeRange}" FontFamily="{StaticResource DisplayFont}"
-                                   FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource OnAccentBrush}"
+                                   FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource OnAccentBrush}"
                                    LineHeight="26"/>
                     </Border>
                     <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitleTextStyle}"
