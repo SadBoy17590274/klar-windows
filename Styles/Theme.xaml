@@ -5,9 +5,9 @@
     <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
 
-    <!-- Der eine Akzentton: Terrakotta-Orange.
+    <!-- Der eine Akzentton: ruhiges Nordsee-Teal.
          Alle Akzente der App beziehen sich auf genau diese Ressource. -->
-    <SolidColorBrush x:Key="AccentBrush" Color="#D65A1E"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#1F9D8C"/>
 
     <!-- Fester Text auf dem Akzentton -->
     <SolidColorBrush x:Key="OnAccentBrush" Color="#0B0B0B"/>

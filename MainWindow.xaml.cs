@@ -25,8 +25,10 @@ namespace KlarPrototype;
 public partial class MainWindow : Window
 {
     private const double ExpandedSidebarWidth = 268;
-    private const double CollapsedSidebarWidth = 108;
+    private const double CollapsedSidebarWidth = 76;
     private const double SidebarAutoCollapseWidth = 1280;
+    private const double RegularSearchWidth = 460;
+    private const double NarrowExpandedSearchWidth = 320;
 
     private sealed class NavEntry
     {
@@ -239,7 +241,7 @@ public partial class MainWindow : Window
             "Du brauchst keine Einrichtung. Alles funktioniert direkt mit der Maus.",
             new[]
             {
-                new OnboardingFeature("IcoPlus", "Neu anlegen", "Mit dem orangefarbenen Plus oben rechts erstellst du Termine, Notizen, Aufgaben und Projekte."),
+                new OnboardingFeature("IcoPlus", "Neu anlegen", "Mit dem Plus oben rechts erstellst du Termine, Notizen, Aufgaben und Projekte."),
                 new OnboardingFeature("IcoEdit", "Öffnen & bearbeiten", "Klicke auf eine Karte, um sie zu bearbeiten. Aufgaben hakst du direkt in der Liste ab."),
                 new OnboardingFeature("IcoSearch", "Alles durchsuchen", "Über die Suchleiste oben in der Mitte findest du Termine, Notizen, Aufgaben, Projekte und Dateien."),
                 new OnboardingFeature("IcoGear", "Einstellungen", "Unten in der Seitenleiste stellst du Darstellung, Kalender, Daten und Updates ein.")
@@ -257,7 +259,7 @@ public partial class MainWindow : Window
             "Du bist startklar. Lege deinen ersten Termin, deine erste Notiz oder deine erste Aufgabe an. Klar prüft beim Start außerdem automatisch auf Updates.",
             new[]
             {
-                new OnboardingFeature("IcoSparkles", "Tipp", "Mit der orangefarbenen Aktion oben rechts beginnst du mit einem neuen Eintrag. Alle Bereiche findest du in der linken Seitenleiste.")
+                new OnboardingFeature("IcoSparkles", "Tipp", "Mit der Hauptaktion oben rechts beginnst du mit einem neuen Eintrag. Alle Bereiche findest du in der linken Seitenleiste.")
             })
     };
 
@@ -551,9 +553,6 @@ public partial class MainWindow : Window
         var name = string.IsNullOrWhiteSpace(AppState.WorkspaceName)
             ? "Dein persönlicher Raum"
             : AppState.WorkspaceName;
-        BrandPanel.ToolTip = name;
-        BrandSubtitle.Text = name;
-        TopWorkspaceName.Text = name;
         Title = name == "Mein Klar" ? "Klar" : $"Klar – {name}";
     }
 
@@ -612,13 +611,16 @@ public partial class MainWindow : Window
     /// <summary>
     /// Wechselt zwischen der breiten und der kompakten Seitenleiste. Die
     /// kompakte Variante zeigt nur Icons; Ordner und Zähler bleiben erhalten,
-    /// werden aber ausgeblendet. Die Windows-Aktionen bleiben oben links sichtbar.
+    /// werden aber ausgeblendet.
     /// </summary>
     private void ApplySidebarAppearance(bool compact)
     {
         var visible = compact ? Visibility.Collapsed : Visibility.Visible;
-        SidebarFrame.Margin = compact ? new Thickness(8, 12, 8, 12) : new Thickness(16, 14, 14, 14);
-        BrandTextPanel.Visibility = visible;
+        SidebarFrame.Margin = compact ? new Thickness(10, 10, 10, 12) : new Thickness(16, 12, 14, 14);
+        SidebarCollapseButton.HorizontalAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Right;
+        TopSearchPanel.Width = !compact && ActualWidth < SidebarAutoCollapseWidth
+            ? NarrowExpandedSearchWidth
+            : RegularSearchWidth;
 
         foreach (var entry in _navEntries)
         {
@@ -635,11 +637,7 @@ public partial class MainWindow : Window
         SettingsButton.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
     }
 
-    // ==================================================================
-    //  Obere Leiste: aktive Zustände
-    // ==================================================================
-
-    private void TopBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    private void TopBarHost_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.LeftButton != MouseButtonState.Pressed) return;
         var source = e.OriginalSource as DependencyObject;
@@ -957,7 +955,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Die orangefarbene Aktion in der Topbar bleibt für jeden Bereich dieselbe
+    /// Die farbige Hauptaktion oben rechts bleibt für jeden Bereich dieselbe
     /// Schaltfläche, legt aber den passenden Eintrag für die aktuelle Ansicht an.
     /// </summary>
     private void TopPrimaryButton_Click(object sender, RoutedEventArgs e)

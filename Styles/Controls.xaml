@@ -442,12 +442,6 @@
         <Setter Property="Margin" Value="0,1"/>
     </Style>
 
-    <!-- Windows-Aktionen im Kopf der Seitenleiste. -->
-    <Style x:Key="SidebarWindowButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowButtonStyle}">
-        <Setter Property="Width" Value="30"/>
-        <Setter Property="Height" Value="30"/>
-    </Style>
-
     <!-- ============================================================= -->
     <!-- Eingabefelder                                                 -->
     <!-- ============================================================= -->

@@ -1,17 +1,17 @@
-# Klar 1.4.1 – Windows-App
+# Klar 1.5.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
-Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; die Suche sitzt zentral in der oberen Leiste des Hauptfensters. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
+Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; oben im Hauptfenster stehen nur die zentrale Suche und die Hauptaktion. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
 > **Bestehende Installation aktualisieren:** Wer Klar bereits installiert hat, muss nichts neu herunterladen oder neu installieren. Klar findet das neue Release automatisch beim Start oder über **Einstellungen → Allgemein → Nach Updates suchen** und installiert es nach Klick auf **„Jetzt aktualisieren“**.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.4.1/Klar-Setup-1.4.1-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.4.1/Klar-Portable-1.4.1-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.4.1/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/Klar-Setup-1.5.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/Klar-Portable-1.5.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.4.1](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.4.1) den Installer **`Klar-Setup-1.4.1-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.5.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.5.0) den Installer **`Klar-Setup-1.5.0-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -19,15 +19,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.4.1/Klar-Portable-1.4.1-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/Klar-Portable-1.5.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.4.1/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.4.1-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.4.1-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.5.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.5.0-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -78,33 +78,33 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | Bereich | Vorhandener Funktionsumfang |
 |---|---|
 | **Willkommensführung** | Vier klickbare Schritte beim ersten Start und nach jedem Reset; der Abschluss wird gespeichert. |
-| **Linke Seitenleiste** | Feste Navigation mit Marke, sechs Bereichen (Heute, Kalender, Notizen, Aufgaben, Projekte, Dateien) und weißen Zählern. Ordner und Einstellungen liegen ebenfalls in der Seitenleiste. Über den Pfeil oder automatisch bei schmalen Fenstern klappt sie auf eine kompakte Icon-Leiste ein; die Windows-Aktionen bleiben oben rechts in der Seitenleiste erreichbar. |
-| **Obere Leiste** | Die Suchleiste sitzt mittig in der oberen Leiste des Hauptfensters. Rechts steht eine orangefarbene Hauptaktion, die ihren Eintragstyp an den aktiven Bereich anpasst (Eintrag, Termin, Notiz, Aufgabe, Projekt oder Datei). |
+| **Linke Seitenleiste** | Feste Navigation mit sechs Bereichen (Heute, Kalender, Notizen, Aufgaben, Projekte, Dateien) und weißen Zählern. Ordner und Einstellungen liegen ebenfalls in der Seitenleiste. Über den Pfeil oder automatisch bei schmalen Fenstern klappt sie auf eine kompakte Icon-Leiste ein. Der frühere Marken-Header ist entfernt; die Navigation beginnt direkt oben. |
+| **Obere Aktionen** | Die breite obere Leiste ist entfernt. Im Hauptfenster bleiben oben nur die mittig zentrierte Suche und rechts die farbige Hauptaktion, die ihren Eintragstyp an den aktiven Bereich anpasst (Eintrag, Termin, Notiz, Aufgabe, Projekt oder Datei). Für die Fensterknöpfe bleibt oben rechts ausreichend Platz. |
 | **Heute** | Titel mit aktuellem Datum, kompakte Tagesübersicht (Termine, offene Aufgaben, angepinnte Notizen) und darunter die Karten für nächsten Termin, Tagesablauf, fällige Aufgaben und angepinnte Notizen. Aufgaben lassen sich abhaken; Fortschritt und Zähler reagieren. Auf kleineren Fenstern bleibt der Bereich scrollbar, und leere Bereiche zeigen Hinweise zum Einstieg. |
 | **Kalender** | Monatsansicht mit den gespeicherten Terminen, Tagesauswahl, Vor-/Zurückblättern, „Heute“ und Wochenbeginn Montag/Sonntag. Termine lassen sich anlegen, bearbeiten und löschen. |
 | **Notizen** | Notizen anlegen, bearbeiten und löschen; angepinnte Notizen erscheinen auch unter „Heute“. |
 | **Aufgaben** | Aufgaben anlegen, abhaken und löschen; Fortschrittsanzeige und Zähler in der Seitenleiste reagieren und der Status bleibt gespeichert. |
 | **Projekte** | Projekte mit Status, Beschreibung, Fortschritt, Horizont und nächstem Schritt anlegen, bearbeiten und löschen. |
 | **Dateien** | Eigene Ordner anlegen, Dateien per Dateiauswahl hinzufügen und mit dem Standardprogramm öffnen. Klar kopiert importierte Dateien in den lokalen Datenordner; die Sammlung bleibt erhalten. |
-| **Suche** | Die Suchleiste sitzt mittig in der oberen Leiste des Hauptfensters und durchsucht die lokal gespeicherten Termine, Notizen, Aufgaben, Projekte und Dateien. Ergebnisse erscheinen direkt darunter; `Strg + F` fokussiert die Suche, ein Klick außerhalb oder `Esc` schließt sie. |
+| **Suche** | Die Suchleiste sitzt mittig oben im Hauptfenster und durchsucht die lokal gespeicherten Termine, Notizen, Aufgaben, Projekte und Dateien. Ergebnisse erscheinen direkt darunter; `Strg + F` fokussiert die Suche, ein Klick außerhalb oder `Esc` schließt sie. |
 | **Einstellungen** | Die Kategorien Darstellung, Allgemein, Kalender und Daten liegen als Tableiste oben in den Einstellungen; der Zurück-Pfeil führt zurück in den Arbeitsraum. |
 | **Darstellung** | Hell/Dunkel, Animationen, Hinweise und Wochenbeginn werden auf die ganze App angewandt und gespeichert. |
 | **Daten** | Live-Übersicht über die gespeicherten Einträge und „Daten zurücksetzen“ mit Bestätigung; löscht Arbeitsraum, importierte Dateien und Einstellungen und startet die Willkommensführung neu. |
 | **Updates** | Prüft beim Start und auf Wunsch auf GitHub nach einer neuen Version. Nach Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu. |
-| **Fenster** | Minimieren, Maximieren/Wiederherstellen und Schließen mit den Windows-Symbolen oben rechts in der linken Seitenleiste; die Schaltflächen bleiben auch im kompakten Modus dort. Maximieren bleibt innerhalb der Taskleiste. Ziehen an der oberen freien Fläche verschiebt das Fenster. |
+| **Fenster** | Minimieren, Maximieren/Wiederherstellen und Schließen mit den Windows-Symbolen ganz oben rechts am Fenster. Maximieren bleibt innerhalb der Taskleiste. Ziehen an der oberen freien Fläche verschiebt das Fenster. |
 
 ### Tastenkürzel
 
 | Kürzel | Wirkung |
 |---|---|
 | `Strg + 1` … `Strg + 5` | Heute, Kalender, Notizen, Aufgaben, Projekte |
-| `Strg + F` | Suche in der oberen Leiste fokussieren |
+| `Strg + F` | Suche oben im Hauptfenster fokussieren |
 | `Strg + Umschalt + L` | Hell/Dunkel umschalten |
 | `Esc` | Suche oder Dialog schließen; in den Einstellungen zurückgehen |
 
 ## Galerie
 
-> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.4.1 kombiniert Klar die Struktur der linken Seitenleiste mit der zentralen Suchleiste und der orangefarbenen Hauptaktion im oberen Bereich.
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.5.0 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem ruhigen Teal-Akzent und dem neuen O-App-Icon.
 
 ### Dunkelmodus
 
@@ -138,17 +138,18 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 ## Designsystem
 
-- **Dunkelmodus:** tiefes Schwarz `#060606`, Seitenleiste und obere Leiste `#0D0D0D`, Karten `#121212` – kein Blauschwarz.
+- **Dunkelmodus:** tiefes Schwarz `#060606`, Seitenleiste `#0D0D0D`, Karten `#121212` – kein Blauschwarz.
 - **Hellmodus:** warmes Papier `#F3F0EA` mit weißen Karten.
 - **Karten:** überall gleicher Radius (24 px), gleicher Rahmen, gleicher Schatten, gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
-- **Ein Akzentton, keine Verläufe:** Terrakotta-Orange `#D65A1E`. Alle Akzente – aktive Icons, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe einfarbige Ressource `AccentBrush`. Die Zähler in der Seitenleiste sind bewusst weiß mit dunkler Zahl. Dazu kommen neutrale Flächen: Schwarz, Anthrazit und warmes Papier.
+- **Ein Akzentton, keine Verläufe:** Ruhiges Nordsee-Teal `#1F9D8C`. Alle Akzente – aktive Icons, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe einfarbige Ressource `AccentBrush`. Die Zähler in der Seitenleiste sind bewusst weiß mit dunkler Zahl. Dazu kommen neutrale Flächen: Schwarz, Anthrazit und warmes Papier.
+- **App-Icon:** Das frühere orangefarbene K-Badge ist durch ein tealfarbenes Icon mit dunklem O ersetzt. Dieselben Bilddaten werden für Fenster, Taskleiste, Installer und Download-Seite verwendet.
 - **Bewegung:** weich und kurz. Gestaffelte Karten, gerichtetes Kalenderblättern, auftauchende Suchergebnisse, sanfte Dialoge, Federn beim Abhaken, leichte Drehung von Plus und Zahnrad, Hover-Skalierung. Die Einstellung „Animationen“ schaltet die großen Übergänge ab; einzelne Hover-Mikroanimationen sind fest im App-Styling.
 
 ## Projektstruktur
 
 | Pfad | Inhalt |
 |---|---|
-| `MainWindow.xaml` / `.cs` | Fensterrahmen, einklappbare Seitenleiste, obere Leiste mit zentraler Suche und kontextabhängiger Hauptaktion, Ordnerliste, Dialoge, Animationen, Navigation |
+| `MainWindow.xaml` / `.cs` | Fensterrahmen mit Windows-Schaltflächen oben rechts, einklappbare Seitenleiste ohne Marken-Header, zentrale Suche und kontextabhängige Hauptaktion, Ordnerliste, Dialoge, Animationen, Navigation |
 | `Views/` | Heute, Kalender, Notizen, Aufgaben, Projekte, Dateien, Einstellungen |
 | `Controls/` | Wiederverwendbare Karten, PageHeader, IconView, ToggleSwitch, Motion-Helfer |
 | `Styles/` | Theme-Farben, Icon-Pfade, Button-/Karten-/Eingabestile |
