@@ -209,7 +209,7 @@ jobs:
           body: |
             **Klar v${{ steps.version.outputs.version }} – Windows-App**
 
-            **Neue Navigation:** Klar nutzt wieder eine feste linke Seitenleiste, die sich auf eine kompakte Icon-Leiste einklappen lässt. Ordner und Einstellungen sind integriert, die Windows-Aktionen sitzen oben in der Seitenleiste. Die Suche liegt zentriert in der oberen Leiste des Hauptfensters; rechts daneben steht die orangefarbene Hauptaktion für den aktiven Bereich.
+            **Neue Navigation:** Klar nutzt wieder eine feste linke Seitenleiste, die sich auf eine kompakte Icon-Leiste einklappen lässt. Ordner und Einstellungen sind integriert, die Windows-Aktionen sitzen oben rechts in der linken Seitenleiste. Die Suche liegt zentriert in der oberen Leiste des Hauptfensters; rechts daneben steht die orangefarbene Hauptaktion für den aktiven Bereich.
 
             **Automatische Updates:** Klar prüft beim Start und unter „Einstellungen“ → „Nach Updates suchen“ auf GitHub nach einer neuen Version. Nach „Jetzt aktualisieren“ wird der Installer automatisch geladen, per SHA-256 geprüft und ohne manuelles Neuinstallieren ausgeführt; danach startet Klar neu. Deine lokalen Daten bleiben erhalten.
 

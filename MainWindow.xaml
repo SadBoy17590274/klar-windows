@@ -44,7 +44,7 @@
                     <!-- Windows-Aktionen oben in der Seitenleiste -->
                     <Grid x:Name="SidebarTopRow" Grid.Row="0" Height="30">
                         <StackPanel x:Name="SidebarWindowControls" Orientation="Horizontal"
-                                    HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-6,0,0,0">
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
                             <Button Style="{StaticResource SidebarWindowButtonStyle}" Click="Minimize_Click"
                                     AutomationProperties.Name="Minimieren" ToolTip="Minimieren">
                                 <controls:IconView Data="{StaticResource IcoMinus}" Width="15" Height="15"/>
