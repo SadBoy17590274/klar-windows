@@ -204,20 +204,82 @@
                                    Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
 
-                    <Button x:Name="SettingsButton" Grid.Row="4"
-                            Style="{StaticResource SidebarNavButtonStyle}" Click="Settings_Click"
-                            AutomationProperties.Name="Einstellungen öffnen" ToolTip="Einstellungen">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="34"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <controls:IconView x:Name="SettingsGearIcon" Data="{StaticResource IcoGear}"
-                                               Width="19" Height="19" HorizontalAlignment="Left"/>
-                            <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Einstellungen"
-                                       VerticalAlignment="Center"/>
-                        </Grid>
-                    </Button>
+                    <StackPanel x:Name="SettingsSection" Grid.Row="4">
+                        <Button x:Name="SettingsButton"
+                                Style="{StaticResource SidebarNavButtonStyle}" Click="Settings_Click"
+                                AutomationProperties.Name="Einstellungen öffnen" ToolTip="Einstellungen">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="SettingsGearIcon" Data="{StaticResource IcoGear}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Einstellungen"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- Unterpunkte der Einstellungen, nur im Einstellungsbereich sichtbar. -->
+                        <StackPanel x:Name="SettingsSubnav" Margin="14,4,0,0" Visibility="Collapsed">
+                            <Button x:Name="SettingsAppearanceButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                                    Tag="Appearance" Click="SettingsCategory_Click"
+                                    AutomationProperties.Name="Darstellung" ToolTip="Darstellung">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:IconView x:Name="SettingsAppearanceIcon" Data="{StaticResource IcoSun}"
+                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                    <TextBlock x:Name="SettingsAppearanceLabel" Grid.Column="1" Text="Darstellung"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                            <Button x:Name="SettingsGeneralButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                                    Tag="General" Click="SettingsCategory_Click"
+                                    AutomationProperties.Name="Allgemein" ToolTip="Allgemein">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:IconView x:Name="SettingsGeneralIcon" Data="{StaticResource IcoSliders}"
+                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                    <TextBlock x:Name="SettingsGeneralLabel" Grid.Column="1" Text="Allgemein"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                            <Button x:Name="SettingsCalendarButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                                    Tag="Calendar" Click="SettingsCategory_Click"
+                                    AutomationProperties.Name="Kalender" ToolTip="Kalender">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:IconView x:Name="SettingsCalendarIcon" Data="{StaticResource IcoCalendar}"
+                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                    <TextBlock x:Name="SettingsCalendarLabel" Grid.Column="1" Text="Kalender"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                            <Button x:Name="SettingsDataButton" Style="{StaticResource SettingsSubnavButtonStyle}"
+                                    Tag="Data" Click="SettingsCategory_Click"
+                                    AutomationProperties.Name="Daten" ToolTip="Daten">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:IconView x:Name="SettingsDataIcon" Data="{StaticResource IcoDatabase}"
+                                                       Width="17" Height="17" HorizontalAlignment="Left"/>
+                                    <TextBlock x:Name="SettingsDataLabel" Grid.Column="1" Text="Daten"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
                 </Grid>
             </Border>
 

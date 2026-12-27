@@ -47,8 +47,17 @@ public partial class MainWindow : Window
         public required TextBlock Label { get; init; }
     }
 
+    private sealed class SettingsEntry
+    {
+        public required SettingsCategory Category { get; init; }
+        public required Button Button { get; init; }
+        public required IconView Icon { get; init; }
+        public required TextBlock Label { get; init; }
+    }
+
     private readonly List<NavEntry> _navEntries = new();
     private readonly List<FolderEntry> _folderEntries = new();
+    private readonly List<SettingsEntry> _settingsEntries = new();
     private bool _windowLoaded;
     private bool _inSettings;
     private bool _suppressSearchChange;
@@ -85,6 +94,14 @@ public partial class MainWindow : Window
             new NavEntry { View = DemoView.Tasks, Button = NavTasks, Icon = NavTasksIcon, Label = NavTasksLabel, CounterHost = NavTasksCount.Parent as FrameworkElement },
             new NavEntry { View = DemoView.Projects, Button = NavProjects, Icon = NavProjectsIcon, Label = NavProjectsLabel, CounterHost = NavProjectsCount.Parent as FrameworkElement },
             new NavEntry { View = DemoView.Files, Button = NavFiles, Icon = NavFilesIcon, Label = NavFilesLabel, CounterHost = NavFilesCount.Parent as FrameworkElement }
+        });
+
+        _settingsEntries.AddRange(new[]
+        {
+            new SettingsEntry { Category = SettingsCategory.Appearance, Button = SettingsAppearanceButton, Icon = SettingsAppearanceIcon, Label = SettingsAppearanceLabel },
+            new SettingsEntry { Category = SettingsCategory.General, Button = SettingsGeneralButton, Icon = SettingsGeneralIcon, Label = SettingsGeneralLabel },
+            new SettingsEntry { Category = SettingsCategory.Calendar, Button = SettingsCalendarButton, Icon = SettingsCalendarIcon, Label = SettingsCalendarLabel },
+            new SettingsEntry { Category = SettingsCategory.Data, Button = SettingsDataButton, Icon = SettingsDataIcon, Label = SettingsDataLabel }
         });
 
         BuildFolderEntries();
@@ -635,6 +652,13 @@ public partial class MainWindow : Window
         SettingsLabel.Visibility = visible;
         SettingsButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
         SettingsButton.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
+        SettingsSubnav.Margin = compact ? new Thickness(0, 4, 0, 0) : new Thickness(14, 4, 0, 0);
+        foreach (var entry in _settingsEntries)
+        {
+            entry.Label.Visibility = visible;
+            entry.Button.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+            entry.Button.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(10, 0, 12, 0);
+        }
     }
 
     private void TopBarHost_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -764,12 +788,23 @@ public partial class MainWindow : Window
     private void UpdateNavSelection(DemoView view, bool animateIndicator)
     {
         var isFiles = view == DemoView.Files;
+        var isSettings = view == DemoView.Settings;
         foreach (var entry in _navEntries)
         {
-            SetNavEntryActive(entry, view != DemoView.Settings && entry.View == view);
+            SetNavEntryActive(entry, !isSettings && entry.View == view);
         }
         SetFolderEntriesState(isFiles);
-        SetTopActionActive(SettingsButton, SettingsGearIcon, SettingsLabel, view == DemoView.Settings);
+        SetTopActionActive(SettingsButton, SettingsGearIcon, SettingsLabel, isSettings);
+        SettingsSubnav.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
+        if (isSettings) UpdateSettingsSubnavSelection(AppState.SettingsCategory);
+    }
+
+    private void UpdateSettingsSubnavSelection(SettingsCategory selectedCategory)
+    {
+        foreach (var entry in _settingsEntries)
+        {
+            SetTopActionActive(entry.Button, entry.Icon, entry.Label, entry.Category == selectedCategory);
+        }
     }
 
     private void SetTopActionActive(Button button, IconView icon, TextBlock label, bool active)
@@ -1058,6 +1093,23 @@ public partial class MainWindow : Window
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
         if (!_inSettings) OpenSettings();
+    }
+
+    private void SettingsCategory_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: string tag } ||
+            !Enum.TryParse<SettingsCategory>(tag, out var category))
+            return;
+
+        if (!_inSettings) OpenSettings();
+        if (_settingsView is null || AppState.SettingsCategory == category)
+        {
+            UpdateSettingsSubnavSelection(category);
+            return;
+        }
+
+        _settingsView.ShowCategory(category, animate: true);
+        UpdateSettingsSubnavSelection(category);
     }
 
     private void OpenSettings()

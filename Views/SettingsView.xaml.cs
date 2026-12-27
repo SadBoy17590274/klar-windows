@@ -1,8 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Threading;
-using KlarPrototype.Controls;
 using KlarPrototype.Models;
 using KlarPrototype.Services;
 
@@ -86,42 +84,10 @@ public partial class SettingsView : UserControl
         }
 
         RefreshDataSummary();
-        UpdateSettingsTabStyles();
 
         if (animate)
         {
             Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => Host?.PlayReveal(ActivePanel)));
-        }
-    }
-
-    private void UpdateSettingsTabStyles()
-    {
-        var accent = (Brush)FindResource("AccentBrush");
-        ApplyTabStyle(AppearanceTabButton, AppearanceTabIcon, AppearanceTabLabel,
-            _currentCategory == SettingsCategory.Appearance, accent);
-        ApplyTabStyle(GeneralTabButton, GeneralTabIcon, GeneralTabLabel,
-            _currentCategory == SettingsCategory.General, accent);
-        ApplyTabStyle(CalendarTabButton, CalendarTabIcon, CalendarTabLabel,
-            _currentCategory == SettingsCategory.Calendar, accent);
-        ApplyTabStyle(DataTabButton, DataTabIcon, DataTabLabel,
-            _currentCategory == SettingsCategory.Data, accent);
-    }
-
-    private static void ApplyTabStyle(Button button, IconView icon, TextBlock label, bool active, Brush accent)
-    {
-        if (active)
-        {
-            icon.Foreground = accent;
-            label.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
-            label.FontWeight = FontWeights.SemiBold;
-            button.SetResourceReference(Control.BackgroundProperty, "SelectedBgBrush");
-        }
-        else
-        {
-            icon.SetResourceReference(Control.ForegroundProperty, "TextSecondaryBrush");
-            label.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
-            label.FontWeight = FontWeights.Medium;
-            button.Background = Brushes.Transparent;
         }
     }
 
@@ -249,15 +215,6 @@ public partial class SettingsView : UserControl
 
     private void Reset_Click(object sender, RoutedEventArgs e) => Host?.OpenResetDialog();
     private void CheckUpdates_Click(object sender, RoutedEventArgs e) => Host?.CheckForUpdatesManually();
-
-    private void SettingsTab_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is not FrameworkElement { Tag: string tag } ||
-            !Enum.TryParse<SettingsCategory>(tag, out var category) ||
-            category == _currentCategory)
-            return;
-        ShowCategory(category, true);
-    }
 
     private void SettingsBack_Click(object sender, RoutedEventArgs e) => Host?.LeaveSettings();
 }

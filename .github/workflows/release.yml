@@ -211,6 +211,10 @@ jobs:
 
             **Neues Branding und aufgeräumtes Layout:** Klar nutzt eine feste linke Seitenleiste, die sich auf eine kompakte Icon-Leiste einklappen lässt. Der Marken-Header ist entfernt, die Navigation startet direkt oben. Im Hauptfenster bleiben oben nur die mittig zentrierte Suche und die farbige Hauptaktion; die bisherige obere Leiste entfällt. Minimieren, Maximieren/Wiederherstellen und Schließen sitzen ganz oben rechts am Fenster. Der Akzent ist jetzt ein ruhiges Teal (`#1F9D8C`), und das App-Icon zeigt ein schwarzes K auf weißem Hintergrund.
 
+            **Einstellungen in der Seitenleiste:** Die horizontale Reiterleiste im Einstellungsbereich ist entfernt. Darstellung, Allgemein, Kalender und Daten erscheinen als Unterpunkte am Einstellungen-Bereich der linken Seitenleiste; der Zurück-Button bleibt im Seitenkopf.
+
+            **Synchrones Taskleisten-Icon:** Klar verwendet die feste AppUserModelID `SadBoy17590274.Klar.Desktop`, und die vom Installer erzeugten Startmenü- und Desktop-Verknüpfungen nutzen dieselbe ID sowie das weiße K-Icon der EXE. Windows kann ältere Taskleisten-Icons zwischenspeichern: In diesem Fall Klar schließen, das alte Symbol lösen und neu anheften oder den Explorer neu starten; alternativ hilft `ie4uinit.exe -show`.
+
             **Automatische Updates:** Klar prüft beim Start und unter „Einstellungen“ → „Nach Updates suchen“ auf GitHub nach einer neuen Version. Nach „Jetzt aktualisieren“ wird der Installer automatisch geladen, per SHA-256 geprüft und ohne manuelles Neuinstallieren ausgeführt; danach startet Klar neu. Deine lokalen Daten bleiben erhalten.
 
             **Willkommensführung & lokale Daten:** Beim ersten Start (und nach einem Reset) führt Klar in vier klickbaren Schritten durch die App. Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen werden automatisch lokal unter `%LOCALAPPDATA%\Klar\Daten` gespeichert und bleiben nach dem Neustart erhalten.
