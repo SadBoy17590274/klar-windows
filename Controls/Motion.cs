@@ -69,15 +69,23 @@ public static class Motion
 
         if (!AppState.AnimationsEnabled)
         {
+            rotate.BeginAnimation(RotateTransform.AngleProperty, null);
             rotate.Angle = targetAngle;
             return;
         }
 
+        // Von der aktuell sichtbaren Drehung starten. So bleiben schnelle
+        // Wechsel zwischen Hover und Verlassen des Buttons unterbrechungsfrei.
+        var from = rotate.Angle;
+        rotate.BeginAnimation(RotateTransform.AngleProperty, null);
+        rotate.Angle = targetAngle;
         var animation = new DoubleAnimation
         {
+            From = from,
             To = targetAngle,
             Duration = TimeSpan.FromMilliseconds(milliseconds),
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            FillBehavior = FillBehavior.Stop
         };
         rotate.BeginAnimation(RotateTransform.AngleProperty, animation);
     }

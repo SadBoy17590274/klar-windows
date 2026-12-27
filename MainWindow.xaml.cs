@@ -30,6 +30,10 @@ public partial class MainWindow : Window
     private const double RegularSearchWidth = 460;
     private const double NarrowExpandedSearchWidth = 320;
 
+    private static readonly DependencyProperty RevealGenerationProperty =
+        DependencyProperty.RegisterAttached("RevealGeneration", typeof(int), typeof(MainWindow),
+            new PropertyMetadata(0));
+
     private sealed class NavEntry
     {
         public required DemoView View { get; init; }
@@ -613,22 +617,13 @@ public partial class MainWindow : Window
         var target = collapse ? CollapsedSidebarWidth : ExpandedSidebarWidth;
         var from = SidebarHost.ActualWidth > 0.5 ? SidebarHost.ActualWidth : SidebarHost.Width;
         SidebarHost.BeginAnimation(WidthProperty, null);
+        SidebarHost.BeginAnimation(OpacityProperty, null);
+        SidebarHost.Opacity = 1;
         SidebarHost.Width = target;
         if (animate && AppState.AnimationsEnabled && Math.Abs(from - target) >= 0.5)
         {
             SidebarHost.BeginAnimation(WidthProperty,
-                MakeAnimation(from, target, 340, new CubicEase { EasingMode = EasingMode.EaseOut }));
-            SidebarHost.BeginAnimation(OpacityProperty,
-                new DoubleAnimation(0.55, 1, TimeSpan.FromMilliseconds(230))
-                {
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                    FillBehavior = FillBehavior.Stop
-                });
-        }
-        else
-        {
-            SidebarHost.BeginAnimation(OpacityProperty, null);
-            SidebarHost.Opacity = 1;
+                MakeAnimation(from, target, 300, new CubicEase { EasingMode = EasingMode.EaseOut }));
         }
     }
 
@@ -1001,11 +996,7 @@ public partial class MainWindow : Window
         ViewHost.Content = _currentView;
         UpdateTopPrimaryAction(view);
         UpdateNavSelection(view, animateIndicator);
-        if (animate)
-        {
-            Dispatcher.BeginInvoke(DispatcherPriority.Loaded,
-                new Action(() => PlayReveal(_currentView)));
-        }
+        if (animate) PlayReveal(_currentView);
     }
 
     /// <summary>
@@ -1059,12 +1050,21 @@ public partial class MainWindow : Window
     public void PlayReveal(DependencyObject root)
     {
         if (!AppState.AnimationsEnabled) return;
-        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => PlayRevealCore(root)));
+        // Nach dem Layout, aber noch vor dem nächsten Frame starten. Ein
+        // zusätzlicher Loaded-Umlauf würde den Inhalt kurz fertig anzeigen.
+        Dispatcher.BeginInvoke(DispatcherPriority.Render, new Action(() => PlayRevealCore(root)));
     }
 
     private void PlayRevealCore(DependencyObject root)
     {
         if (!AppState.AnimationsEnabled || !_windowLoaded) return;
+        if (root is FrameworkElement rootElement)
+        {
+            if (!rootElement.IsVisible) return;
+            // Vor dem ersten Frame messen, damit die Vorlagen und Karten bereits
+            // im VisualTree liegen und die Startwerte rechtzeitig gesetzt werden.
+            rootElement.UpdateLayout();
+        }
 
         var targets = new List<FrameworkElement>();
         if (root is FrameworkElement self && Motion.GetReveal(self) && self.IsVisible) targets.Add(self);
@@ -1080,29 +1080,58 @@ public partial class MainWindow : Window
             if (element.RenderTransform is TransformGroup group && !group.IsFrozen)
                 element.RenderTransformOrigin = new Point(0.5, 0.5);
 
-            // Laufende Zahlen aus einer früheren Animation verwerfen, damit der
-            // neue Durchgang immer von einem sauberen Ausgangswert startet.
+            // Eine laufende Animation darf keine alten Werte hinterlassen.
+            // Die Zielwerte kommen aus dem Style (inkl. DataTrigger), nicht aus
+            // einem möglicherweise gerade animierten Zwischenwert.
             element.BeginAnimation(OpacityProperty, null);
             translate.BeginAnimation(TranslateTransform.YProperty, null);
-            var baseOpacity = element.Opacity;
-            var baseY = translate.Y;
-            element.Opacity = baseOpacity;
-            translate.Y = baseY;
+            element.ClearValue(OpacityProperty);
+            translate.ClearValue(TranslateTransform.YProperty);
+            var targetOpacity = element.Opacity;
+            var targetY = translate.Y;
 
-            var delay = TimeSpan.FromMilliseconds(Math.Min(index * 52, 580));
+            // Schon während der Verzögerung unsichtbar bleiben. Ohne diese
+            // lokalen Startwerte würde WPF das Element bis zum BeginTime fertig
+            // anzeigen und danach auf 0 zurücksetzen – das sichtbare Flackern.
+            element.Opacity = 0;
+            translate.Y = targetY + 16;
+
+            var generation = (int)element.GetValue(RevealGenerationProperty) + 1;
+            element.SetValue(RevealGenerationProperty, generation);
+            var delay = TimeSpan.FromMilliseconds(Math.Min(index * 38, 420));
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-            var opacity = new DoubleAnimation(0, baseOpacity, TimeSpan.FromMilliseconds(390))
+            var opacity = new DoubleAnimation
             {
-                BeginTime = delay, EasingFunction = ease, FillBehavior = FillBehavior.Stop
+                To = targetOpacity,
+                Duration = TimeSpan.FromMilliseconds(360),
+                BeginTime = delay,
+                EasingFunction = ease,
+                FillBehavior = FillBehavior.HoldEnd
             };
-            var slide = new DoubleAnimation(baseY + 16, baseY, TimeSpan.FromMilliseconds(440))
+            var slide = new DoubleAnimation
             {
-                BeginTime = delay, EasingFunction = ease, FillBehavior = FillBehavior.Stop
+                From = targetY + 16,
+                To = targetY,
+                Duration = TimeSpan.FromMilliseconds(430),
+                BeginTime = delay,
+                EasingFunction = ease,
+                FillBehavior = FillBehavior.HoldEnd
             };
+            slide.Completed += (_, _) => CompleteReveal(element, translate, generation);
             element.BeginAnimation(OpacityProperty, opacity);
             translate.BeginAnimation(TranslateTransform.YProperty, slide);
             index++;
         }
+    }
+
+    private void CompleteReveal(FrameworkElement element, TranslateTransform translate, int generation)
+    {
+        if ((int)element.GetValue(RevealGenerationProperty) != generation) return;
+
+        element.BeginAnimation(OpacityProperty, null);
+        translate.BeginAnimation(TranslateTransform.YProperty, null);
+        element.ClearValue(OpacityProperty);
+        translate.ClearValue(TranslateTransform.YProperty);
     }
 
     // ==================================================================
@@ -1242,17 +1271,23 @@ public partial class MainWindow : Window
         SearchResultsCard.Visibility = Visibility.Visible;
         if (wasHidden)
         {
-            SearchResultsCard.Opacity = 1;
+            SearchResultsCard.BeginAnimation(OpacityProperty, null);
+            SearchResultsTranslate.BeginAnimation(TranslateTransform.YProperty, null);
             SearchResultsTranslate.Y = 0;
             if (AppState.AnimationsEnabled)
             {
-                AnimateOpacityNow(SearchResultsCard, 1, 150);
+                SearchResultsCard.Opacity = 0;
+                AnimateOpacityNow(SearchResultsCard, 1, 160);
                 SearchResultsTranslate.BeginAnimation(TranslateTransform.YProperty,
-                    new DoubleAnimation(7, 0, TimeSpan.FromMilliseconds(190))
+                    new DoubleAnimation(7, 0, TimeSpan.FromMilliseconds(200))
                     {
                         EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
                         FillBehavior = FillBehavior.Stop
                     });
+            }
+            else
+            {
+                SearchResultsCard.Opacity = 1;
             }
         }
     }
@@ -2049,21 +2084,35 @@ public partial class MainWindow : Window
         var version = _dialogVersion;
         if (AppState.AnimationsEnabled)
         {
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
             AnimateOpacityNow(DialogScrim, 0, 160);
-            var oldOpacity = DialogCard.Opacity;
-            AnimateOpacityNow(DialogCard, 0, 150);
+            var fade = AnimateOpacityToAsync(DialogCard, 0, 170);
+
+            var oldScaleX = DialogScale.ScaleX;
+            var oldScaleY = DialogScale.ScaleY;
+            DialogScale.BeginAnimation(ScaleTransform.ScaleXProperty,
+                new DoubleAnimation(oldScaleX, 0.972, TimeSpan.FromMilliseconds(160))
+                {
+                    EasingFunction = ease, FillBehavior = FillBehavior.Stop
+                });
+            DialogScale.BeginAnimation(ScaleTransform.ScaleYProperty,
+                new DoubleAnimation(oldScaleY, 0.972, TimeSpan.FromMilliseconds(160))
+                {
+                    EasingFunction = ease, FillBehavior = FillBehavior.Stop
+                });
+
             var oldY = DialogTranslate.Y;
+            DialogTranslate.BeginAnimation(TranslateTransform.YProperty, null);
             DialogTranslate.Y = 10;
             DialogTranslate.BeginAnimation(TranslateTransform.YProperty,
-                new DoubleAnimation(oldY > 0 ? oldY : 0, 10, TimeSpan.FromMilliseconds(160))
+                new DoubleAnimation(oldY, 10, TimeSpan.FromMilliseconds(160))
                 {
-                    FillBehavior = FillBehavior.Stop
+                    EasingFunction = ease, FillBehavior = FillBehavior.Stop
                 });
-            DialogScale.BeginAnimation(ScaleTransform.ScaleXProperty,
-                new DoubleAnimation(1, 0.972, TimeSpan.FromMilliseconds(160)) { FillBehavior = FillBehavior.Stop });
-            DialogScale.BeginAnimation(ScaleTransform.ScaleYProperty,
-                new DoubleAnimation(1, 0.972, TimeSpan.FromMilliseconds(160)) { FillBehavior = FillBehavior.Stop });
-            await Task.Delay(170);
+
+            // Auf das tatsächliche Ende des langsamsten Teilübergangs warten,
+            // statt das Fenster nach einer festen Zeitspanne halbfertig zu schließen.
+            await Task.WhenAny(fade, Task.Delay(300));
             if (version != _dialogVersion) return;
         }
         else
@@ -2351,27 +2400,46 @@ public partial class MainWindow : Window
         var cts = new CancellationTokenSource();
         _toastCts = cts;
         ToastText.Text = message;
+        var wasVisible = Toast.Visibility == Visibility.Visible;
+        var fromOpacity = wasVisible ? Toast.Opacity : 0;
+        var fromY = ToastTranslate.Y;
         Toast.Visibility = Visibility.Visible;
-        Toast.Opacity = 1;
+        Toast.BeginAnimation(OpacityProperty, null);
+        Toast.Opacity = fromOpacity;
+        ToastTranslate.BeginAnimation(TranslateTransform.YProperty, null);
         ToastTranslate.Y = 0;
         if (AppState.AnimationsEnabled)
         {
             AnimateOpacityNow(Toast, 1, 200);
-            ToastTranslate.BeginAnimation(TranslateTransform.YProperty,
-                new DoubleAnimation(10, 0, TimeSpan.FromMilliseconds(240))
-                {
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                    FillBehavior = FillBehavior.Stop
-                });
+            var startY = wasVisible ? fromY : 10;
+            if (Math.Abs(startY) > 0.01)
+            {
+                ToastTranslate.BeginAnimation(TranslateTransform.YProperty,
+                    new DoubleAnimation(startY, 0, TimeSpan.FromMilliseconds(240))
+                    {
+                        EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                        FillBehavior = FillBehavior.Stop
+                    });
+            }
+        }
+        else
+        {
+            Toast.Opacity = 1;
         }
         try { await Task.Delay(3100, cts.Token); } catch { return; }
         if (cts.IsCancellationRequested) return;
         if (AppState.AnimationsEnabled)
         {
             AnimateOpacityNow(Toast, 0, 180);
+            ToastTranslate.BeginAnimation(TranslateTransform.YProperty, null);
             ToastTranslate.Y = 0;
+            var hideY = 6;
             ToastTranslate.BeginAnimation(TranslateTransform.YProperty,
-                new DoubleAnimation(0, 6, TimeSpan.FromMilliseconds(190)) { FillBehavior = FillBehavior.Stop });
+                new DoubleAnimation(0, hideY, TimeSpan.FromMilliseconds(190))
+                {
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseIn },
+                    FillBehavior = FillBehavior.HoldEnd
+                });
             try { await Task.Delay(200, cts.Token); } catch { return; }
         }
         if (!cts.IsCancellationRequested)
@@ -2394,40 +2462,28 @@ public partial class MainWindow : Window
 
     private void AnimateOpacityNow(FrameworkElement element, double target, double milliseconds)
     {
-        element.BeginAnimation(OpacityProperty, null);
+        _ = AnimateOpacityToAsync(element, target, milliseconds);
+    }
+
+    private Task AnimateOpacityToAsync(FrameworkElement element, double target, double milliseconds)
+    {
+        // Vor dem Entfernen der alten Animation abtasten: So beginnt auch ein
+        // schnell unterbrochener Übergang exakt beim sichtbaren Zwischenwert.
         var from = element.Opacity;
+        element.BeginAnimation(OpacityProperty, null);
         if (!AppState.AnimationsEnabled || Math.Abs(from - target) < 0.001)
         {
             element.Opacity = target;
-            return;
+            return Task.CompletedTask;
         }
+
+        var completion = new TaskCompletionSource();
+        var animation = MakeAnimation(from, target, milliseconds,
+            new CubicEase { EasingMode = EasingMode.EaseOut });
+        animation.Completed += (_, _) => completion.TrySetResult();
         element.Opacity = target;
-        element.BeginAnimation(OpacityProperty,
-            MakeAnimation(from, target, milliseconds, new CubicEase { EasingMode = EasingMode.EaseOut }));
-    }
-
-    private void AnimateHeightNow(FrameworkElement element, double target, double milliseconds)
-    {
-        element.BeginAnimation(HeightProperty, null);
-        var from = element.ActualHeight > 0.5 ? element.ActualHeight : element.Height;
-        if (double.IsNaN(from) || from < 0) from = 0;
-        if (!AppState.AnimationsEnabled || Math.Abs(from - target) < 0.5)
-        {
-            element.Height = target;
-            return;
-        }
-        element.Height = target;
-        element.BeginAnimation(HeightProperty,
-            MakeAnimation(from, target, milliseconds, new CubicEase { EasingMode = EasingMode.EaseOut }));
-    }
-
-    private void AnimateTransformY(TranslateTransform transform, double from, double to, double milliseconds)
-    {
-        transform.BeginAnimation(TranslateTransform.YProperty, null);
-        transform.Y = to;
-        if (!AppState.AnimationsEnabled) return;
-        transform.BeginAnimation(TranslateTransform.YProperty,
-            MakeAnimation(from, to, milliseconds, new CubicEase { EasingMode = EasingMode.EaseOut }));
+        element.BeginAnimation(OpacityProperty, animation);
+        return completion.Task;
     }
 
     // ==================================================================

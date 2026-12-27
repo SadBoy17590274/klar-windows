@@ -290,19 +290,27 @@ public partial class CalendarView : UserControl
             return;
         }
 
-        await AnimateCalendarContentAsync(outgoing: true, direction);
-        _displayMonth = newMonth;
-        RefreshHeader();
-        BuildMonth();
-        await AnimateCalendarContentAsync(outgoing: false, direction);
-        _isAnimating = false;
+        try
+        {
+            await AnimateCalendarContentAsync(outgoing: true, direction);
+            _displayMonth = newMonth;
+            RefreshHeader();
+            BuildMonth();
+            await AnimateCalendarContentAsync(outgoing: false, direction);
+        }
+        finally
+        {
+            _isAnimating = false;
+        }
     }
 
     private Task AnimateCalendarContentAsync(bool outgoing, int direction)
     {
         var tcs = new TaskCompletionSource();
-        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-        var duration = TimeSpan.FromMilliseconds(outgoing ? 130 : 230);
+        // Hinaus beschleunigen, hereingleiten und ausklingen lassen. Das wirkt
+        // ruhiger als ein abrupt startender EaseOut beim Hinausblenden.
+        var ease = new CubicEase { EasingMode = outgoing ? EasingMode.EaseIn : EasingMode.EaseOut };
+        var duration = TimeSpan.FromMilliseconds(outgoing ? 120 : 240);
         var fromX = outgoing ? 0 : direction > 0 ? 30 : -30;
         var toX = outgoing ? (direction > 0 ? -30 : 30) : 0;
         var fromOpacity = outgoing ? 1 : 0;

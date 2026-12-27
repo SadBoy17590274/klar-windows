@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
 using KlarPrototype.Models;
 using KlarPrototype.Services;
 
@@ -87,7 +86,7 @@ public partial class SettingsView : UserControl
 
         if (animate)
         {
-            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => Host?.PlayReveal(ActivePanel)));
+            Host?.PlayReveal(ActivePanel);
         }
     }
 
