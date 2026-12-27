@@ -11,18 +11,7 @@
         <controls:PageHeader Grid.Row="0"
                              Eyebrow="IDEEN MIT RICHTUNG"
                              Title="Projekte"
-                             Subtitle="Was du gerade entstehen lässt – mit genug Abstand für den nächsten Schritt.">
-            <controls:PageHeader.Actions>
-                <Button Style="{StaticResource PrimaryButtonStyle}" Click="NewProject_Click"
-                        controls:Motion.HoverRotate="22" AutomationProperties.Name="Neues Projekt anlegen">
-                    <StackPanel Orientation="Horizontal">
-                        <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
-                                  Foreground="{StaticResource OnAccentBrush}" Tag="rotate-icon"/>
-                        <TextBlock Text="Projekt" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-            </controls:PageHeader.Actions>
-        </controls:PageHeader>
+                             Subtitle="Was du gerade entstehen lässt – mit genug Abstand für den nächsten Schritt."/>
 
         <ItemsControl Grid.Row="1" ItemsSource="{Binding}" Margin="-8" Focusable="False">
             <ItemsControl.ItemsPanel>

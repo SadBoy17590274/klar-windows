@@ -25,9 +25,6 @@ public partial class TasksView : UserControl
         UpdateProgress();
     }
 
-    private void NewTask_Click(object sender, RoutedEventArgs e)
-        => Host?.OpenTaskDialog(null);
-
     private void TaskCard_CompletionChanged(object? sender, EventArgs e) => UpdateProgress();
 
     private void TaskCard_DeleteRequested(object? sender, TaskItem task)

@@ -24,6 +24,10 @@ namespace KlarPrototype;
 
 public partial class MainWindow : Window
 {
+    private const double ExpandedSidebarWidth = 268;
+    private const double CollapsedSidebarWidth = 108;
+    private const double SidebarAutoCollapseWidth = 1280;
+
     private sealed class NavEntry
     {
         public required DemoView View { get; init; }
@@ -63,6 +67,8 @@ public partial class MainWindow : Window
     private bool _onboardingActive;
     private int _onboardingStep;
     private HwndSource? _hwndSource;
+    private bool _sidebarCollapsed;
+    private bool _responsiveSidebarCollapsed;
 
     public MainWindow()
     {
@@ -75,11 +81,13 @@ public partial class MainWindow : Window
             new NavEntry { View = DemoView.Calendar, Button = NavCalendar, Icon = NavCalendarIcon, Label = NavCalendarLabel },
             new NavEntry { View = DemoView.Notes, Button = NavNotes, Icon = NavNotesIcon, Label = NavNotesLabel, CounterHost = NavNotesCount.Parent as FrameworkElement },
             new NavEntry { View = DemoView.Tasks, Button = NavTasks, Icon = NavTasksIcon, Label = NavTasksLabel, CounterHost = NavTasksCount.Parent as FrameworkElement },
-            new NavEntry { View = DemoView.Projects, Button = NavProjects, Icon = NavProjectsIcon, Label = NavProjectsLabel, CounterHost = NavProjectsCount.Parent as FrameworkElement }
+            new NavEntry { View = DemoView.Projects, Button = NavProjects, Icon = NavProjectsIcon, Label = NavProjectsLabel, CounterHost = NavProjectsCount.Parent as FrameworkElement },
+            new NavEntry { View = DemoView.Files, Button = NavFiles, Icon = NavFilesIcon, Label = NavFilesLabel, CounterHost = NavFilesCount.Parent as FrameworkElement }
         });
 
         BuildFolderEntries();
         Loaded += MainWindow_Loaded;
+        SizeChanged += MainWindow_SizeChanged;
         LocalData.Tasks.CollectionChanged += Tasks_CollectionChanged;
         AttachTaskHandlers();
         LocalStore.SaveFailed += LocalStore_SaveFailed;
@@ -192,6 +200,8 @@ public partial class MainWindow : Window
     {
         if (_windowLoaded) return;
         _windowLoaded = true;
+        _responsiveSidebarCollapsed = ActualWidth < SidebarAutoCollapseWidth;
+        SetSidebarCollapsed(_responsiveSidebarCollapsed, animate: false);
         if (!AppState.OnboardingCompleted)
         {
             ShowOnboarding();
@@ -232,7 +242,7 @@ public partial class MainWindow : Window
                 new OnboardingFeature("IcoPlus", "Neu anlegen", "Mit dem orangefarbenen Plus oben rechts erstellst du Termine, Notizen, Aufgaben und Projekte."),
                 new OnboardingFeature("IcoEdit", "Öffnen & bearbeiten", "Klicke auf eine Karte, um sie zu bearbeiten. Aufgaben hakst du direkt in der Liste ab."),
                 new OnboardingFeature("IcoSearch", "Alles durchsuchen", "Über die Suchleiste oben in der Mitte findest du Termine, Notizen, Aufgaben, Projekte und Dateien."),
-                new OnboardingFeature("IcoGear", "Einstellungen", "Oben rechts in der Leiste stellst du Darstellung, Kalender, Daten und Updates ein.")
+                new OnboardingFeature("IcoGear", "Einstellungen", "Unten in der Seitenleiste stellst du Darstellung, Kalender, Daten und Updates ein.")
             }),
         new("DEINE DATEN", "Bleibt bei dir. Dauerhaft.",
             "Klar speichert jede Änderung automatisch lokal auf deinem PC. Kein Konto, keine Cloud, kein Tracking.",
@@ -247,7 +257,7 @@ public partial class MainWindow : Window
             "Du bist startklar. Lege deinen ersten Termin, deine erste Notiz oder deine erste Aufgabe an. Klar prüft beim Start außerdem automatisch auf Updates.",
             new[]
             {
-                new OnboardingFeature("IcoSparkles", "Tipp", "Mit „Eintrag“ oben rechts beginnst du mit einem Termin. Alles andere findest du in der schmalen Leiste oben.")
+                new OnboardingFeature("IcoSparkles", "Tipp", "Mit der orangefarbenen Aktion oben rechts beginnst du mit einem neuen Eintrag. Alle Bereiche findest du in der linken Seitenleiste.")
             })
     };
 
@@ -256,7 +266,6 @@ public partial class MainWindow : Window
         _onboardingActive = true;
         _onboardingStep = 0;
         CloseSearch(true);
-        HideFilesMenu();
         Root.Visibility = Visibility.Collapsed;
         OnboardingLayer.Visibility = Visibility.Visible;
         OnboardingLayer.Opacity = 1;
@@ -481,7 +490,11 @@ public partial class MainWindow : Window
         if (e.PropertyName == nameof(TaskItem.IsDone))
         {
             LocalStore.Save();
-            Dispatcher.BeginInvoke(DispatcherPriority.DataBind, new Action(UpdateSidebarCounts));
+            Dispatcher.BeginInvoke(DispatcherPriority.DataBind, new Action(() =>
+            {
+                UpdateSidebarCounts();
+                if (_currentView is TodayView todayView) todayView.RefreshDaySummary();
+            }));
         }
     }
 
@@ -530,6 +543,7 @@ public partial class MainWindow : Window
         NavNotesCount.Text = LocalData.Notes.Count.ToString();
         NavTasksCount.Text = LocalData.OpenTasks.Count.ToString();
         NavProjectsCount.Text = LocalData.Projects.Count.ToString();
+        NavFilesCount.Text = LocalData.Files.Count.ToString();
     }
 
     public void RefreshWorkspaceBrand()
@@ -538,19 +552,98 @@ public partial class MainWindow : Window
             ? "Dein persönlicher Raum"
             : AppState.WorkspaceName;
         BrandPanel.ToolTip = name;
+        BrandSubtitle.Text = name;
+        TopWorkspaceName.Text = name;
         Title = name == "Mein Klar" ? "Klar" : $"Klar – {name}";
     }
 
     // ==================================================================
-    //  Obere Leiste: Ordner, Navigation, aktive Zustände
+    //  Seitenleiste: Ein-/Ausklappen und responsive Breite
+    // ==================================================================
+
+    private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (!_windowLoaded) return;
+        var narrow = ActualWidth < SidebarAutoCollapseWidth;
+        if (narrow == _responsiveSidebarCollapsed) return;
+        _responsiveSidebarCollapsed = narrow;
+        SetSidebarCollapsed(narrow, animate: true);
+    }
+
+    private void SidebarCollapseButton_Click(object sender, RoutedEventArgs e)
+        => SetSidebarCollapsed(!_sidebarCollapsed, animate: true);
+
+    private void SetSidebarCollapsed(bool collapse, bool animate)
+    {
+        _sidebarCollapsed = collapse;
+        UpdateSidebarCollapseState();
+        ApplySidebarAppearance(collapse);
+
+        var target = collapse ? CollapsedSidebarWidth : ExpandedSidebarWidth;
+        var from = SidebarHost.ActualWidth > 0.5 ? SidebarHost.ActualWidth : SidebarHost.Width;
+        SidebarHost.BeginAnimation(WidthProperty, null);
+        SidebarHost.Width = target;
+        if (animate && AppState.AnimationsEnabled && Math.Abs(from - target) >= 0.5)
+        {
+            SidebarHost.BeginAnimation(WidthProperty,
+                MakeAnimation(from, target, 340, new CubicEase { EasingMode = EasingMode.EaseOut }));
+            SidebarHost.BeginAnimation(OpacityProperty,
+                new DoubleAnimation(0.55, 1, TimeSpan.FromMilliseconds(230))
+                {
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                    FillBehavior = FillBehavior.Stop
+                });
+        }
+        else
+        {
+            SidebarHost.BeginAnimation(OpacityProperty, null);
+            SidebarHost.Opacity = 1;
+        }
+    }
+
+    private void UpdateSidebarCollapseState()
+    {
+        CollapseIcon.Data = (Geometry)FindResource(_sidebarCollapsed ? "IcoChevronRight" : "IcoChevronLeft");
+        var action = _sidebarCollapsed ? "Seitenleiste ausklappen" : "Seitenleiste einklappen";
+        SidebarCollapseButton.ToolTip = action;
+        AutomationProperties.SetName(SidebarCollapseButton, action);
+    }
+
+    /// <summary>
+    /// Wechselt zwischen der breiten und der kompakten Seitenleiste. Die
+    /// kompakte Variante zeigt nur Icons; Ordner und Zähler bleiben erhalten,
+    /// werden aber ausgeblendet. Die Windows-Aktionen bleiben oben links sichtbar.
+    /// </summary>
+    private void ApplySidebarAppearance(bool compact)
+    {
+        var visible = compact ? Visibility.Collapsed : Visibility.Visible;
+        SidebarFrame.Margin = compact ? new Thickness(8, 12, 8, 12) : new Thickness(16, 14, 14, 14);
+        BrandTextPanel.Visibility = visible;
+
+        foreach (var entry in _navEntries)
+        {
+            entry.Label.Visibility = visible;
+            if (entry.CounterHost is not null) entry.CounterHost.Visibility = visible;
+            entry.Button.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+            entry.Button.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
+        }
+
+        FilesSection.Visibility = visible;
+        StorageBadge.Visibility = visible;
+        SettingsLabel.Visibility = visible;
+        SettingsButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+        SettingsButton.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
+    }
+
+    // ==================================================================
+    //  Obere Leiste: aktive Zustände
     // ==================================================================
 
     private void TopBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.LeftButton != MouseButtonState.Pressed) return;
         var source = e.OriginalSource as DependencyObject;
-        if (IsWithin(source, TopNav) || IsWithin(source, TopSearchPanel) ||
-            IsWithin(source, TopActions) || IsWithin(source, WindowControls))
+        if (IsWithin(source, TopSearchPanel) || IsWithin(source, TopActions))
             return;
         try
         {
@@ -560,24 +653,6 @@ public partial class MainWindow : Window
         {
             // Die Maustaste wurde zwischenzeitlich losgelassen.
         }
-    }
-
-    private void FilesButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_dialogOpen || _onboardingActive) return;
-        CloseSearch(true);
-        if (FilesMenuCard.Visibility == Visibility.Visible)
-        {
-            HideFilesMenu();
-            return;
-        }
-        BuildFolderEntries();
-        FilesMenuCard.Visibility = Visibility.Visible;
-    }
-
-    private void HideFilesMenu()
-    {
-        FilesMenuCard.Visibility = Visibility.Collapsed;
     }
 
     private void BuildFolderEntries()
@@ -593,7 +668,7 @@ public partial class MainWindow : Window
         {
             FolderList.Children.Add(new TextBlock
             {
-                Text = "Noch keine Ordner. Lege mit dem Plus oben deinen ersten Ordner an.",
+                Text = "Noch keine Ordner. Lege mit dem Plus daneben deinen ersten Ordner an.",
                 Style = (Style)FindResource("SmallTextStyle"),
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(11, 8, 11, 10)
@@ -693,10 +768,9 @@ public partial class MainWindow : Window
         var isFiles = view == DemoView.Files;
         foreach (var entry in _navEntries)
         {
-            SetNavEntryActive(entry, !isFiles && view != DemoView.Settings && entry.View == view);
+            SetNavEntryActive(entry, view != DemoView.Settings && entry.View == view);
         }
         SetFolderEntriesState(isFiles);
-        SetTopActionActive(FilesButton, FilesIcon, FilesLabel, isFiles);
         SetTopActionActive(SettingsButton, SettingsGearIcon, SettingsLabel, view == DemoView.Settings);
     }
 
@@ -726,14 +800,12 @@ public partial class MainWindow : Window
 
     private void Folder_Click(object sender, RoutedEventArgs e)
     {
-        HideFilesMenu();
         if (sender is Button { Tag: string folder })
             Navigate(DemoView.Files, folder);
     }
 
     private void AddFolder_Click(object sender, RoutedEventArgs e)
     {
-        HideFilesMenu();
         OpenAddFolderDialog();
     }
 
@@ -745,7 +817,7 @@ public partial class MainWindow : Window
         body.Children.Add(Field("NAME DES ORDNERS", nameBox, 10));
         body.Children.Add(new TextBlock
         {
-            Text = "Der Ordner erscheint oben unter „Dateien“. Seine Dateien bleiben ausschließlich auf diesem Gerät.",
+            Text = "Der Ordner erscheint in der Seitenleiste unter „Dateien“. Seine Dateien bleiben ausschließlich auf diesem Gerät.",
             Style = (Style)FindResource("SmallTextStyle"),
             TextWrapping = TextWrapping.Wrap
         });
@@ -785,7 +857,7 @@ public partial class MainWindow : Window
         if (string.IsNullOrWhiteSpace(AppState.CurrentFolder) ||
             !LocalData.Folders.Contains(AppState.CurrentFolder, StringComparer.OrdinalIgnoreCase))
         {
-            ShowToast("Lege zuerst oben unter „Dateien“ einen Ordner an.");
+            ShowToast("Lege zuerst in der Seitenleiste unter „Dateien“ einen Ordner an.");
             return;
         }
 
@@ -863,7 +935,6 @@ public partial class MainWindow : Window
         }
 
         CloseSearch(true);
-        HideFilesMenu();
         AppState.CurrentView = view;
         _currentView = view switch
         {
@@ -876,12 +947,60 @@ public partial class MainWindow : Window
             _ => new TodayView()
         };
         ViewHost.Content = _currentView;
+        UpdateTopPrimaryAction(view);
         UpdateNavSelection(view, animateIndicator);
         if (animate)
         {
             Dispatcher.BeginInvoke(DispatcherPriority.Loaded,
                 new Action(() => PlayReveal(_currentView)));
         }
+    }
+
+    /// <summary>
+    /// Die orangefarbene Aktion in der Topbar bleibt für jeden Bereich dieselbe
+    /// Schaltfläche, legt aber den passenden Eintrag für die aktuelle Ansicht an.
+    /// </summary>
+    private void TopPrimaryButton_Click(object sender, RoutedEventArgs e)
+    {
+        switch (AppState.CurrentView)
+        {
+            case DemoView.Today:
+                OpenEventDialog(null, DateTime.Today);
+                break;
+            case DemoView.Calendar when _currentView is CalendarView calendar:
+                OpenEventDialog(null, calendar.SelectedDate);
+                break;
+            case DemoView.Notes:
+                OpenNoteDialog(null);
+                break;
+            case DemoView.Tasks:
+                OpenTaskDialog(null);
+                break;
+            case DemoView.Projects:
+                OpenProjectDialog(null);
+                break;
+            case DemoView.Files:
+                AddFileFromDisk();
+                break;
+        }
+    }
+
+    private void UpdateTopPrimaryAction(DemoView view)
+    {
+        var (label, actionName) = view switch
+        {
+            DemoView.Today => ("Eintrag", "Neuen Eintrag anlegen"),
+            DemoView.Calendar => ("Termin", "Neuen Termin eintragen"),
+            DemoView.Notes => ("Neue Notiz", "Neue Notiz anlegen"),
+            DemoView.Tasks => ("Aufgabe", "Neue Aufgabe anlegen"),
+            DemoView.Projects => ("Projekt", "Neues Projekt anlegen"),
+            DemoView.Files => ("Datei", "Datei hinzufügen"),
+            _ => ("Eintrag", "Neuen Eintrag anlegen")
+        };
+        TopPrimaryLabel.Text = label;
+        TopPrimaryButton.ToolTip = actionName;
+        AutomationProperties.SetName(TopPrimaryButton, actionName);
+        TopPrimaryButton.Visibility = view == DemoView.Settings ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>Staggered entrance for every element marked with Motion.Reveal inside root.</summary>
@@ -950,7 +1069,6 @@ public partial class MainWindow : Window
         _returnView = AppState.CurrentView is DemoView.Settings ? DemoView.Today : AppState.CurrentView;
         AppState.CurrentView = DemoView.Settings;
         CloseSearch(true);
-        HideFilesMenu();
         _settingsView ??= new SettingsView();
         _settingsView.SyncFromAppState();
         _settingsView.SetUpdateStatus(_updateStatus);
@@ -958,6 +1076,7 @@ public partial class MainWindow : Window
         _settingsView.ShowCategory(AppState.SettingsCategory, false);
         ViewHost.Content = _settingsView;
         _currentView = _settingsView;
+        UpdateTopPrimaryAction(DemoView.Settings);
         UpdateNavSelection(DemoView.Settings, false);
         PlayReveal(_settingsView);
     }
@@ -978,7 +1097,6 @@ public partial class MainWindow : Window
     private void FocusTopSearch()
     {
         if (_dialogOpen || _onboardingActive) return;
-        HideFilesMenu();
         TopSearchBox.Focus();
         Keyboard.Focus(TopSearchBox);
         TopSearchBox.SelectAll();
@@ -1144,11 +1262,6 @@ public partial class MainWindow : Window
             !IsWithin(source, TopSearchPanel) && !IsWithin(source, SearchResultsCard))
         {
             CloseSearch(true);
-        }
-        if (FilesMenuCard.Visibility == Visibility.Visible &&
-            !IsWithin(source, FilesButton) && !IsWithin(source, FilesMenuCard))
-        {
-            HideFilesMenu();
         }
     }
 
@@ -1638,7 +1751,6 @@ public partial class MainWindow : Window
         _inSettings = false;
         _currentView = null;
         ViewHost.Content = null;
-        HideFilesMenu();
         BuildFolderEntries();
         UpdateSidebarCounts();
         ShowOnboarding();
@@ -1790,7 +1902,6 @@ public partial class MainWindow : Window
         bool dismissable = true)
     {
         CloseSearch(true);
-        HideFilesMenu();
         _dialogVersion++;
         _dialogOpen = true;
         _dialogDismissable = dismissable;
@@ -2263,12 +2374,13 @@ public partial class MainWindow : Window
 
     private void Window_StateChanged(object? sender, EventArgs e)
     {
-        if (MaximizeIcon is null) return;
+        if (MaximizeButton is null) return;
         var maximized = WindowState == WindowState.Maximized;
         MaximizeIcon.Visibility = maximized ? Visibility.Collapsed : Visibility.Visible;
         RestoreIcon.Visibility = maximized ? Visibility.Visible : Visibility.Collapsed;
-        MaximizeButton.ToolTip = maximized ? "Wiederherstellen" : "Maximieren";
-        AutomationProperties.SetName(MaximizeButton, maximized ? "Wiederherstellen" : "Maximieren");
+        var action = maximized ? "Wiederherstellen" : "Maximieren";
+        MaximizeButton.ToolTip = action;
+        AutomationProperties.SetName(MaximizeButton, action);
     }
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -2283,12 +2395,6 @@ public partial class MainWindow : Window
             if (_dialogOpen)
             {
                 if (_dialogDismissable) CloseDialog();
-                e.Handled = true;
-                return;
-            }
-            if (FilesMenuCard.Visibility == Visibility.Visible)
-            {
-                HideFilesMenu();
                 e.Handled = true;
                 return;
             }

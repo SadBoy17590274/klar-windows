@@ -10,7 +10,7 @@
 
         <controls:PageHeader x:Name="Header" Grid.Row="0"
                              Eyebrow="FOKUS &amp; FORTSCHRITT"
-                             Title="Tasks"
+                             Title="Aufgaben"
                              Subtitle="Kleine Schritte, klarer Kopf. Abhaken fühlt sich hier gut an.">
             <controls:PageHeader.Actions>
                 <StackPanel Orientation="Horizontal">
@@ -27,14 +27,6 @@
                                          VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
-                    <Button Style="{StaticResource PrimaryButtonStyle}" Click="NewTask_Click"
-                            controls:Motion.HoverRotate="22" AutomationProperties.Name="Neue Aufgabe anlegen">
-                        <StackPanel Orientation="Horizontal">
-                            <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
-                                      Foreground="{StaticResource OnAccentBrush}" Tag="rotate-icon"/>
-                            <TextBlock Text="Aufgabe" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
                 </StackPanel>
             </controls:PageHeader.Actions>
         </controls:PageHeader>

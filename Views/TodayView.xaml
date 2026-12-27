@@ -8,70 +8,115 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <controls:PageHeader Grid.Row="0"
+        <controls:PageHeader x:Name="Header" Grid.Row="0"
                              Eyebrow="DEIN TAG"
                              Title="Heute"
-                             Subtitle="Alles, was heute wichtig ist – und ein bisschen Luft dazwischen.">
-            <controls:PageHeader.Actions>
-                <Button Style="{StaticResource PrimaryButtonStyle}" Click="QuickAdd_Click"
-                        controls:Motion.HoverRotate="22"
-                        AutomationProperties.Name="Neuen Eintrag anlegen">
-                    <StackPanel Orientation="Horizontal">
-                        <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
-                                  Foreground="{StaticResource OnAccentBrush}" Tag="rotate-icon"/>
-                        <TextBlock Text="Eintrag" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Button>
-            </controls:PageHeader.Actions>
-        </controls:PageHeader>
+                             Subtitle="{Binding DateHeadline}"/>
 
-        <Grid Grid.Row="1" Margin="-8">
+        <Grid Grid.Row="1">
             <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <UniformGrid Grid.Row="0" Columns="3" Rows="1">
-                <controls:NextEventCard Margin="8" DataContext="{Binding NextEvent}"
-                                        OpenRequested="NextEventCard_OpenRequested"
-                                        AddRequested="NextEventCard_AddRequested"/>
-                <controls:DayTimelineCard Margin="8" DataContext="{Binding}"/>
-                <controls:TodayTasksCard Margin="8" DataContext="{Binding}"/>
-            </UniformGrid>
-
-            <ItemsControl Grid.Row="1" ItemsSource="{Binding PinnedNotes}" Focusable="False">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <UniformGrid Columns="3" Rows="1"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <controls:NoteCard Margin="8" OpenRequested="NoteCard_OpenRequested"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <Grid x:Name="PinnedEmptyState" Grid.Row="1" Margin="8" Visibility="Collapsed">
-                <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="22"
-                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
-                        <Border Width="44" Height="44" CornerRadius="14" Background="{DynamicResource ChipBgBrush}"
-                                HorizontalAlignment="Center">
-                            <controls:IconView Data="{StaticResource IcoPinSolid}" Width="19" Height="19"
-                                      HorizontalAlignment="Center" VerticalAlignment="Center"
-                                      Foreground="{DynamicResource TextTertiaryBrush}"/>
-                        </Border>
-                        <TextBlock Text="Noch keine Notiz angepinnt" FontFamily="{StaticResource TextFont}"
-                                   FontSize="14" FontWeight="SemiBold"
+            <!-- Kompakte Tagesübersicht -->
+            <Border x:Name="DaySummaryBar" Grid.Row="0" Background="{DynamicResource CardBgBrush}"
+                    CornerRadius="18" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    Padding="10,7" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="8,2,16,2">
+                        <controls:IconView Data="{StaticResource IcoCalendar}" Width="16" Height="16"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SummaryEventsCount" Text="0" FontFamily="{StaticResource TextFont}"
+                                   FontSize="12.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
-                                   HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                        <TextBlock Text="Öffne eine Notiz und aktiviere „Auf der Heute-Seite anpinnen“ – dann erscheint sie hier."
-                                   Style="{StaticResource SmallTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
-                                   MaxWidth="360" Margin="0,6,0,0"/>
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SummaryEventsLabel" Text="Termine" Style="{StaticResource MetaTextStyle}"
+                                   Margin="5,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                </Border>
-            </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="8,2,16,2">
+                        <controls:IconView Data="{StaticResource IcoTasks}" Width="16" Height="16"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SummaryTasksCount" Text="0" FontFamily="{StaticResource TextFont}"
+                                   FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SummaryTasksLabel" Text="offene Aufgaben" Style="{StaticResource MetaTextStyle}"
+                                   Margin="5,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="8,2,8,2">
+                        <controls:IconView Data="{StaticResource IcoPinSolid}" IsFilled="True" Width="15" Height="15"
+                                           Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SummaryNotesCount" Text="0" FontFamily="{StaticResource TextFont}"
+                                   FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="SummaryNotesLabel" Text="angepinnte Notizen" Style="{StaticResource MetaTextStyle}"
+                                   Margin="5,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Karten wachsen mit ihrem Inhalt und bleiben auf kleinen Fenstern scrollbar. -->
+            <ScrollViewer x:Name="TodayScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="0,0,6,0">
+                <StackPanel x:Name="TodayContent" Margin="0,0,0,8">
+                    <UniformGrid Columns="3" Rows="1" MinHeight="278" Margin="-8,0,-8,0">
+                        <controls:NextEventCard Margin="8" DataContext="{Binding NextEvent}"
+                                                OpenRequested="NextEventCard_OpenRequested"
+                                                AddRequested="NextEventCard_AddRequested"/>
+                        <controls:DayTimelineCard Margin="8" DataContext="{Binding}"/>
+                        <controls:TodayTasksCard Margin="8" DataContext="{Binding}"/>
+                    </UniformGrid>
+
+                    <Grid Margin="0,22,0,12">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="16" Height="3" CornerRadius="1.5" Background="{StaticResource AccentBrush}"
+                                    VerticalAlignment="Center"/>
+                            <TextBlock Text="ANGEPINNT" Style="{StaticResource EyebrowTextStyle}"
+                                       Margin="7,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock x:Name="PinnedCountText" Text="0 Notizen" Style="{StaticResource SmallTextStyle}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Grid x:Name="PinnedNotesHost" Margin="-8,0,-8,-8" MinHeight="216">
+                        <ItemsControl x:Name="PinnedNotesList" ItemsSource="{Binding PinnedNotes}" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <controls:NoteCard Margin="8" Height="220" OpenRequested="NoteCard_OpenRequested"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Grid x:Name="PinnedEmptyState" Margin="8" Visibility="Collapsed">
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="22"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+                                    <Border Width="44" Height="44" CornerRadius="14" Background="{DynamicResource ChipBgBrush}"
+                                            HorizontalAlignment="Center">
+                                        <controls:IconView Data="{StaticResource IcoPinSolid}" Width="19" Height="19"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource TextTertiaryBrush}"/>
+                                    </Border>
+                                    <TextBlock Text="Noch keine Notiz angepinnt" FontFamily="{StaticResource TextFont}"
+                                               FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                                    <TextBlock Text="Öffne eine Notiz und aktiviere „Auf der Heute-Seite anpinnen“ – dann erscheint sie hier."
+                                               Style="{StaticResource SmallTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                                               MaxWidth="360" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
         </Grid>
     </Grid>
 </UserControl>

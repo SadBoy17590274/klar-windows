@@ -317,11 +317,6 @@ public partial class CalendarView : UserControl
         return tcs.Task;
     }
 
-    private async void NewEvent_Click(object sender, RoutedEventArgs e)
-    {
-        Host?.OpenEventDialog(null, _selectedDate);
-    }
-
     private void MonthClip_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         if (e.NewSize.Width <= 0 || e.NewSize.Height <= 0) return;

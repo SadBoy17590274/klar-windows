@@ -31,11 +31,8 @@ public partial class FilesView : UserControl
         EmptyTitle.Text = hasFolder ? "Noch keine Dateien" : "Noch keine Ordner";
         EmptyText.Text = hasFolder
             ? "Mit „Datei“ oben rechts fügst du eine Datei hinzu. Klar kopiert sie in deinen lokalen Datenordner."
-            : "Lege oben unter „Dateien“ über das Plus deinen ersten Ordner an. Danach kannst du Dateien hinzufügen.";
+            : "Lege in der Seitenleiste unter „Dateien“ über das Plus deinen ersten Ordner an. Danach kannst du Dateien hinzufügen.";
     }
-
-    private void NewFile_Click(object sender, RoutedEventArgs e)
-        => Host?.AddFileFromDisk();
 
     private void FileCard_OpenRequested(object? sender, FileItem file)
         => Host?.OpenStoredFile(file);

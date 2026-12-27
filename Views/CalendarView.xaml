@@ -24,15 +24,6 @@
                             Click="Next_Click" AutomationProperties.Name="Nächster Monat" ToolTip="Nächster Monat">
                         <controls:IconView Data="{StaticResource IcoChevronRight}" Width="18" Height="18"/>
                     </Button>
-                    <Button Style="{StaticResource PrimaryButtonStyle}" Margin="12,0,0,0"
-                            Click="NewEvent_Click" controls:Motion.HoverRotate="22"
-                            AutomationProperties.Name="Neuen Termin eintragen">
-                        <StackPanel Orientation="Horizontal">
-                            <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
-                                      Foreground="{StaticResource OnAccentBrush}" Tag="rotate-icon"/>
-                            <TextBlock Text="Termin" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
                 </StackPanel>
             </controls:PageHeader.Actions>
         </controls:PageHeader>

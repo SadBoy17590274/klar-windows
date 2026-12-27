@@ -18,346 +18,447 @@
     </WindowChrome.WindowChrome>
 
     <Grid>
-    <Grid x:Name="Root" Background="{DynamicResource WindowBgBrush}">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        <Grid x:Name="Root" Background="{DynamicResource WindowBgBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <!-- ============================================================= -->
-        <!-- Schmale obere Leiste mit zentraler Suche                      -->
-        <!-- ============================================================= -->
-        <Grid x:Name="TopBarHost" Grid.Row="0" Margin="16,14,16,0" Height="64"
-              Panel.ZIndex="200" WindowChrome.IsHitTestVisibleInChrome="True">
-            <Border x:Name="TopBar" Background="{DynamicResource SidebarBgBrush}" CornerRadius="24"
-                    Effect="{StaticResource SidebarShadowEffect}" ClipToBounds="True"
-                    MouseLeftButtonDown="TopBar_MouseLeftButtonDown">
-                <Grid Margin="12,0,12,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+            <!-- ============================================================= -->
+            <!-- Feste linke Seitenleiste                                      -->
+            <!-- ============================================================= -->
+            <Border x:Name="SidebarHost" Grid.Column="0" Width="268"
+                    Background="{DynamicResource SidebarBgBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0"
+                    WindowChrome.IsHitTestVisibleInChrome="True">
+                <Grid x:Name="SidebarFrame" Margin="16,14,14,14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                    <!-- Marke und Hauptnavigation -->
-                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
-                                HorizontalAlignment="Left">
-                        <StackPanel x:Name="BrandPanel" Orientation="Horizontal" VerticalAlignment="Center"
-                                    Margin="0,0,10,0">
-                            <Border Width="30" Height="30" CornerRadius="10" Background="{StaticResource AccentBrush}">
-                                <TextBlock Text="K" FontFamily="{StaticResource DisplayFont}" FontSize="16"
+                    <!-- Windows-Aktionen oben in der Seitenleiste -->
+                    <Grid x:Name="SidebarTopRow" Grid.Row="0" Height="30">
+                        <StackPanel x:Name="SidebarWindowControls" Orientation="Horizontal"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-6,0,0,0">
+                            <Button Style="{StaticResource SidebarWindowButtonStyle}" Click="Minimize_Click"
+                                    AutomationProperties.Name="Minimieren" ToolTip="Minimieren">
+                                <controls:IconView Data="{StaticResource IcoMinus}" Width="15" Height="15"/>
+                            </Button>
+                            <Button x:Name="MaximizeButton" Style="{StaticResource SidebarWindowButtonStyle}"
+                                    Click="Maximize_Click" AutomationProperties.Name="Maximieren" ToolTip="Maximieren">
+                                <Grid>
+                                    <controls:IconView x:Name="MaximizeIcon" Data="{StaticResource IcoMaximize}"
+                                                       Width="14" Height="14"/>
+                                    <controls:IconView x:Name="RestoreIcon" Data="{StaticResource IcoRestore}"
+                                                       Width="14" Height="14" Visibility="Collapsed"/>
+                                </Grid>
+                            </Button>
+                            <Button Style="{StaticResource SidebarWindowButtonStyle}" Click="Close_Click"
+                                    AutomationProperties.Name="Fenster schließen" ToolTip="Schließen">
+                                <controls:IconView Data="{StaticResource IcoClose}" Width="15" Height="15"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Marke und Name des Arbeitsraums -->
+                    <Grid x:Name="BrandRow" Grid.Row="1" Height="42" Margin="0,18,0,0">
+                        <StackPanel x:Name="BrandPanel" Orientation="Horizontal"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border Width="34" Height="34" CornerRadius="11"
+                                    Background="{StaticResource AccentBrush}">
+                                <TextBlock Text="K" FontFamily="{StaticResource DisplayFont}" FontSize="18"
                                            FontWeight="Bold" Foreground="{StaticResource OnAccentBrush}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
                             </Border>
-                            <TextBlock Text="Klar" FontFamily="{StaticResource DisplayFont}" FontSize="16"
-                                       FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                                       VerticalAlignment="Center" Margin="8,0,0,0"/>
+                            <StackPanel x:Name="BrandTextPanel" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Klar" FontFamily="{StaticResource DisplayFont}" FontSize="18"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                                           LineHeight="20"/>
+                                <TextBlock x:Name="BrandSubtitle" Text="Mein Klar"
+                                           FontFamily="{StaticResource TextFont}" FontSize="10"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"
+                                           Margin="0,-1,0,0" MaxWidth="150"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
                         </StackPanel>
-
-                        <StackPanel x:Name="TopNav" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button x:Name="NavToday" Style="{StaticResource TopNavButtonStyle}" Tag="Today"
-                                    Click="Nav_Click" AutomationProperties.Name="Heute" ToolTip="Heute">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Grid Width="26" Height="20" HorizontalAlignment="Center">
-                                        <controls:IconView x:Name="NavTodayIcon" Data="{StaticResource IcoToday}" Width="18" Height="18"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        <Border Background="#FFFFFF" BorderBrush="{DynamicResource BorderStrongBrush}"
-                                                BorderThickness="1" CornerRadius="6" Padding="3,0"
-                                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-8,0">
-                                            <TextBlock x:Name="NavTodayCount" Text="0" FontSize="8.5" FontWeight="SemiBold"
-                                                       Foreground="#0B0B0B"/>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock x:Name="NavTodayLabel" Text="Heute" FontSize="10"
-                                               HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button x:Name="NavCalendar" Style="{StaticResource TopNavButtonStyle}" Tag="Calendar"
-                                    Click="Nav_Click" AutomationProperties.Name="Kalender" ToolTip="Kalender">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Grid Width="26" Height="20" HorizontalAlignment="Center">
-                                        <controls:IconView x:Name="NavCalendarIcon" Data="{StaticResource IcoCalendar}" Width="18" Height="18"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Grid>
-                                    <TextBlock x:Name="NavCalendarLabel" Text="Kalender" FontSize="10"
-                                               HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button x:Name="NavNotes" Style="{StaticResource TopNavButtonStyle}" Tag="Notes"
-                                    Click="Nav_Click" AutomationProperties.Name="Notizen" ToolTip="Notizen">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Grid Width="26" Height="20" HorizontalAlignment="Center">
-                                        <controls:IconView x:Name="NavNotesIcon" Data="{StaticResource IcoNote}" Width="18" Height="18"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        <Border Background="#FFFFFF" BorderBrush="{DynamicResource BorderStrongBrush}"
-                                                BorderThickness="1" CornerRadius="6" Padding="3,0"
-                                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-8,0">
-                                            <TextBlock x:Name="NavNotesCount" Text="0" FontSize="8.5" FontWeight="SemiBold"
-                                                       Foreground="#0B0B0B"/>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock x:Name="NavNotesLabel" Text="Notizen" FontSize="10"
-                                               HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button x:Name="NavTasks" Style="{StaticResource TopNavButtonStyle}" Tag="Tasks"
-                                    Click="Nav_Click" AutomationProperties.Name="Tasks" ToolTip="Aufgaben">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Grid Width="26" Height="20" HorizontalAlignment="Center">
-                                        <controls:IconView x:Name="NavTasksIcon" Data="{StaticResource IcoTasks}" Width="18" Height="18"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        <Border Background="#FFFFFF" BorderBrush="{DynamicResource BorderStrongBrush}"
-                                                BorderThickness="1" CornerRadius="6" Padding="3,0"
-                                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-8,0">
-                                            <TextBlock x:Name="NavTasksCount" Text="0" FontSize="8.5" FontWeight="SemiBold"
-                                                       Foreground="#0B0B0B"/>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock x:Name="NavTasksLabel" Text="Tasks" FontSize="10"
-                                               HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button x:Name="NavProjects" Style="{StaticResource TopNavButtonStyle}" Tag="Projects"
-                                    Click="Nav_Click" AutomationProperties.Name="Projekte" ToolTip="Projekte">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <Grid Width="26" Height="20" HorizontalAlignment="Center">
-                                        <controls:IconView x:Name="NavProjectsIcon" Data="{StaticResource IcoProjects}" Width="18" Height="18"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        <Border Background="#FFFFFF" BorderBrush="{DynamicResource BorderStrongBrush}"
-                                                BorderThickness="1" CornerRadius="6" Padding="3,0"
-                                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-8,0">
-                                            <TextBlock x:Name="NavProjectsCount" Text="0" FontSize="8.5" FontWeight="SemiBold"
-                                                       Foreground="#0B0B0B"/>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock x:Name="NavProjectsLabel" Text="Projekte" FontSize="10"
-                                               HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
-                    </StackPanel>
-
-                    <!-- Zentrale Suche -->
-                    <Grid x:Name="TopSearchPanel" Grid.Column="1" Width="330" Height="40"
-                          VerticalAlignment="Center">
-                        <TextBox x:Name="TopSearchBox" Style="{StaticResource InputTextBoxStyle}"
-                                 Height="40" MinHeight="40" Padding="34,6,12,6" FontSize="12.5"
-                                 TextChanged="TopSearchBox_TextChanged" KeyDown="TopSearchBox_KeyDown"
-                                 ToolTip="Termine, Notizen, Aufgaben, Projekte und Dateien durchsuchen (Strg+F)"
-                                 AutomationProperties.Name="Alles durchsuchen"/>
-                        <controls:IconView Data="{StaticResource IcoSearch}" Width="15" Height="15"
-                                           HorizontalAlignment="Left" Margin="12,0,0,0" VerticalAlignment="Center"
-                                           IsHitTestVisible="False"/>
-                        <TextBlock x:Name="TopSearchPlaceholder" Text="Suchen in Klar …"
-                                   FontFamily="{StaticResource TextFont}" FontSize="12.5"
-                                   Foreground="{DynamicResource TextTertiaryBrush}"
-                                   Margin="35,0,12,0" IsHitTestVisible="False"
-                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        <Button x:Name="SidebarCollapseButton" Style="{StaticResource IconButtonStyle}"
+                                Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Click="SidebarCollapseButton_Click"
+                                AutomationProperties.Name="Seitenleiste einklappen"
+                                ToolTip="Seitenleiste einklappen">
+                            <controls:IconView x:Name="CollapseIcon" Data="{StaticResource IcoChevronLeft}"
+                                               Width="17" Height="17"/>
+                        </Button>
                     </Grid>
 
-                    <!-- Aktionen rechts -->
-                    <StackPanel x:Name="TopActions" Grid.Column="2" Orientation="Horizontal"
-                                HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,132,0">
-                        <Button x:Name="FilesButton" Style="{StaticResource NavButtonStyle}" Height="40" FontSize="12.5"
-                                Padding="10,0" Click="FilesButton_Click"
-                                AutomationProperties.Name="Dateien und Ordner" ToolTip="Dateien und Ordner">
-                            <StackPanel Orientation="Horizontal">
-                                <controls:IconView x:Name="FilesIcon" Data="{StaticResource IcoFolder}" Width="18" Height="18"
-                                                   VerticalAlignment="Center"/>
-                                <TextBlock x:Name="FilesLabel" Text="Dateien" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                    <!-- Vertikale Hauptnavigation -->
+                    <StackPanel x:Name="SidebarNav" Grid.Row="2" Margin="0,24,0,0">
+                        <Button x:Name="NavToday" Style="{StaticResource SidebarNavButtonStyle}" Tag="Today"
+                                Click="Nav_Click" AutomationProperties.Name="Heute" ToolTip="Heute">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="NavTodayIcon" Data="{StaticResource IcoToday}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NavTodayLabel" Grid.Column="1" Text="Heute"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
+                                    <TextBlock x:Name="NavTodayCount" Text="0" FontSize="10.5"
+                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                </Border>
+                            </Grid>
                         </Button>
-                        <Button x:Name="SettingsButton" Style="{StaticResource NavButtonStyle}" Height="40" FontSize="12.5"
-                                Padding="10,0" Margin="4,0,0,0" Click="Settings_Click"
-                                AutomationProperties.Name="Einstellungen öffnen" ToolTip="Einstellungen">
-                            <StackPanel Orientation="Horizontal">
-                                <controls:IconView x:Name="SettingsGearIcon" Data="{StaticResource IcoGear}" Width="18" Height="18"
-                                                   VerticalAlignment="Center"/>
-                                <TextBlock x:Name="SettingsLabel" Text="Einstellungen" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+
+                        <Button x:Name="NavCalendar" Style="{StaticResource SidebarNavButtonStyle}" Tag="Calendar"
+                                Click="Nav_Click" AutomationProperties.Name="Kalender" ToolTip="Kalender">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="NavCalendarIcon" Data="{StaticResource IcoCalendar}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NavCalendarLabel" Grid.Column="1" Text="Kalender"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="NavNotes" Style="{StaticResource SidebarNavButtonStyle}" Tag="Notes"
+                                Click="Nav_Click" AutomationProperties.Name="Notizen" ToolTip="Notizen">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="NavNotesIcon" Data="{StaticResource IcoNote}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NavNotesLabel" Grid.Column="1" Text="Notizen"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
+                                    <TextBlock x:Name="NavNotesCount" Text="0" FontSize="10.5"
+                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="NavTasks" Style="{StaticResource SidebarNavButtonStyle}" Tag="Tasks"
+                                Click="Nav_Click" AutomationProperties.Name="Aufgaben" ToolTip="Aufgaben">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="NavTasksIcon" Data="{StaticResource IcoTasks}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NavTasksLabel" Grid.Column="1" Text="Aufgaben"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
+                                    <TextBlock x:Name="NavTasksCount" Text="0" FontSize="10.5"
+                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="NavProjects" Style="{StaticResource SidebarNavButtonStyle}" Tag="Projects"
+                                Click="Nav_Click" AutomationProperties.Name="Projekte" ToolTip="Projekte">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="NavProjectsIcon" Data="{StaticResource IcoProjects}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NavProjectsLabel" Grid.Column="1" Text="Projekte"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
+                                    <TextBlock x:Name="NavProjectsCount" Text="0" FontSize="10.5"
+                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="NavFiles" Style="{StaticResource SidebarNavButtonStyle}" Tag="Files"
+                                Click="Nav_Click" AutomationProperties.Name="Dateien" ToolTip="Dateien">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="NavFilesIcon" Data="{StaticResource IcoFolder}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NavFilesLabel" Grid.Column="1" Text="Dateien"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="2" Background="#FFFFFF"
+                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
+                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
+                                    <TextBlock x:Name="NavFilesCount" Text="0" FontSize="10.5"
+                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                </Border>
+                            </Grid>
                         </Button>
                     </StackPanel>
-                </Grid>
-            </Border>
-        </Grid>
 
-        <!-- ============================================================= -->
-        <!-- Inhaltsfläche                                                 -->
-        <!-- ============================================================= -->
-        <Grid x:Name="MainArea" Grid.Row="1" Margin="16,16,16,20">
-            <ContentControl x:Name="ViewHost" HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch" Focusable="False"/>
-        </Grid>
+                    <!-- Ordner des Dateibereichs -->
+                    <Grid x:Name="FilesSection" Grid.Row="3" Margin="0,20,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="10,0,4,7">
+                            <TextBlock Text="ORDNER" Style="{StaticResource EyebrowTextStyle}"
+                                       FontSize="9.5" VerticalAlignment="Center"/>
+                            <Button x:Name="AddFolderButton" Style="{StaticResource IconButtonStyle}"
+                                    Width="28" Height="28" HorizontalAlignment="Right" Click="AddFolder_Click"
+                                    controls:Motion.HoverRotate="24" ToolTip="Ordner hinzufügen"
+                                    AutomationProperties.Name="Ordner hinzufügen">
+                                <controls:IconView Data="{StaticResource IcoPlus}" Width="15" Height="15"
+                                                   Foreground="{StaticResource AccentBrush}" Tag="rotate-icon"/>
+                            </Button>
+                        </Grid>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                            <StackPanel x:Name="FolderList"/>
+                        </ScrollViewer>
+                    </Grid>
 
-        <!-- ============================================================= -->
-        <!-- Suchergebnisse unter der zentralen Suche                      -->
-        <!-- ============================================================= -->
-        <Border x:Name="SearchResultsCard" Grid.RowSpan="2" Width="560" MaxHeight="410"
-                HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,90,0,0"
-                Background="{DynamicResource CardBgBrush}" CornerRadius="22"
-                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                Effect="{StaticResource DialogShadowEffect}" Padding="10" Visibility="Collapsed"
-                Panel.ZIndex="180" WindowChrome.IsHitTestVisibleInChrome="True">
-            <Border.RenderTransform>
-                <TranslateTransform x:Name="SearchResultsTranslate" Y="0"/>
-            </Border.RenderTransform>
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <Grid Margin="9,4,9,7">
-                    <StackPanel Orientation="Horizontal">
-                        <Border Width="14" Height="3" CornerRadius="1.5" Background="{StaticResource AccentBrush}"
-                                VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SearchResultsTitle" Text="Suchergebnisse" Style="{StaticResource EyebrowTextStyle}"
-                                   Margin="7,0,0,0"/>
-                    </StackPanel>
-                    <TextBlock x:Name="SearchResultsCount" Style="{StaticResource SmallTextStyle}"
-                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                </Grid>
-                <StackPanel x:Name="SearchResultsList" Grid.Row="1"/>
-            </Grid>
-        </Border>
+                    <Border x:Name="StorageBadge" Grid.Row="4" Background="{DynamicResource ChipBgBrush}"
+                            CornerRadius="12" Padding="10,7" Margin="0,10,0,8">
+                        <TextBlock Text="LOKAL GESPEICHERT" FontFamily="{StaticResource TextFont}"
+                                   FontSize="9.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
+                    </Border>
 
-        <!-- ============================================================= -->
-        <!-- Dateien und Ordner als Popup unter der oberen Leiste          -->
-        <!-- ============================================================= -->
-        <Border x:Name="FilesMenuCard" Grid.RowSpan="2" Width="262" MaxHeight="390"
-                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,90,160,0"
-                Background="{DynamicResource CardBgBrush}" CornerRadius="22"
-                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                Effect="{StaticResource DialogShadowEffect}" Padding="10" Visibility="Collapsed"
-                Panel.ZIndex="185" WindowChrome.IsHitTestVisibleInChrome="True">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <Grid Margin="8,5,4,6">
-                    <TextBlock Text="DATEIEN" Style="{StaticResource EyebrowTextStyle}" VerticalAlignment="Center"/>
-                    <Button x:Name="AddFolderButton" Style="{StaticResource IconButtonStyle}" Width="30" Height="30"
-                            HorizontalAlignment="Right" Click="AddFolder_Click"
-                            controls:Motion.HoverRotate="24" ToolTip="Ordner hinzufügen"
-                            AutomationProperties.Name="Ordner hinzufügen">
-                        <controls:IconView Data="{StaticResource IcoPlus}" Width="15" Height="15"
-                                           Foreground="{StaticResource AccentBrush}" Tag="rotate-icon"/>
+                    <Button x:Name="SettingsButton" Grid.Row="5"
+                            Style="{StaticResource SidebarNavButtonStyle}" Click="Settings_Click"
+                            AutomationProperties.Name="Einstellungen öffnen" ToolTip="Einstellungen">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="34"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <controls:IconView x:Name="SettingsGearIcon" Data="{StaticResource IcoGear}"
+                                               Width="19" Height="19" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Einstellungen"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
                     </Button>
                 </Grid>
-                <ScrollViewer Grid.Row="1" MaxHeight="300" VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled" Focusable="False">
-                    <StackPanel x:Name="FolderList"/>
-                </ScrollViewer>
-            </Grid>
-        </Border>
+            </Border>
 
-        <!-- ============================================================= -->
-        <!-- Dialoge                                                       -->
-        <!-- ============================================================= -->
-        <Grid x:Name="DialogLayer" Grid.RowSpan="2" Visibility="Collapsed" Panel.ZIndex="500"
-              WindowChrome.IsHitTestVisibleInChrome="True">
-            <Border x:Name="DialogScrim" Background="#000000" Opacity="0"
-                    MouseLeftButtonDown="DialogScrim_MouseLeftButtonDown"/>
-            <Border x:Name="DialogCard" Width="600" MaxHeight="760" Padding="28"
-                    Background="{DynamicResource CardBgBrush}" CornerRadius="28"
+            <!-- ============================================================= -->
+            <!-- Hauptfenster: Topbar und Inhaltsfläche                         -->
+            <!-- ============================================================= -->
+            <Grid x:Name="Workspace" Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid x:Name="TopBarHost" Grid.Row="0" Margin="24,18,24,0" Height="64"
+                      Panel.ZIndex="200" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Border x:Name="TopBar" Background="{DynamicResource SidebarBgBrush}" CornerRadius="22"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                            Effect="{StaticResource SidebarShadowEffect}" ClipToBounds="True"
+                            MouseLeftButtonDown="TopBar_MouseLeftButtonDown">
+                        <Grid Margin="14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
+                                        Margin="6,0,0,0">
+                                <Border Width="7" Height="7" CornerRadius="3.5"
+                                        Background="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TopWorkspaceName" Text="Mein Klar"
+                                           FontFamily="{StaticResource TextFont}" FontSize="11.5"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="8,0,0,0" VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+
+                            <!-- Zentrale Suche -->
+                            <Grid x:Name="TopSearchPanel" Grid.Column="1" Width="460" Height="44"
+                                  VerticalAlignment="Center">
+                                <TextBox x:Name="TopSearchBox" Style="{StaticResource InputTextBoxStyle}"
+                                         Height="44" MinHeight="44" Padding="40,0,68,0" FontSize="13"
+                                         TextChanged="TopSearchBox_TextChanged" KeyDown="TopSearchBox_KeyDown"
+                                         ToolTip="Termine, Notizen, Aufgaben, Projekte und Dateien durchsuchen (Strg+F)"
+                                         AutomationProperties.Name="Alles durchsuchen"/>
+                                <controls:IconView Data="{StaticResource IcoSearch}" Width="16" Height="16"
+                                                   HorizontalAlignment="Left" Margin="14,0,0,0"
+                                                   VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                <TextBlock x:Name="TopSearchPlaceholder" Text="Suche in Klar …"
+                                           FontFamily="{StaticResource TextFont}" FontSize="13"
+                                           Foreground="{DynamicResource TextTertiaryBrush}"
+                                           Margin="41,0,74,0" IsHitTestVisible="False"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <Border HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"
+                                        Background="{DynamicResource ChipBgBrush}" CornerRadius="7"
+                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                        Padding="6,3" IsHitTestVisible="False">
+                                    <TextBlock Text="Strg F" FontFamily="{StaticResource TextFont}" FontSize="9.5"
+                                               Foreground="{DynamicResource TextTertiaryBrush}"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Kontextabhängige Hauptaktion -->
+                            <StackPanel x:Name="TopActions" Grid.Column="2" Orientation="Horizontal"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button x:Name="TopPrimaryButton" Style="{StaticResource PrimaryButtonStyle}"
+                                        Height="40" Padding="15,0,16,0" Click="TopPrimaryButton_Click"
+                                        controls:Motion.HoverRotate="22"
+                                        AutomationProperties.Name="Neuen Eintrag anlegen" ToolTip="Neuen Eintrag anlegen">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
+                                                           Foreground="{StaticResource OnAccentBrush}"
+                                                           Tag="rotate-icon"/>
+                                        <TextBlock x:Name="TopPrimaryLabel" Text="Eintrag" Margin="7,0,0,0"
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid x:Name="MainArea" Grid.Row="1" Margin="24,16,24,24">
+                    <ContentControl x:Name="ViewHost" HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch" Focusable="False"/>
+                </Grid>
+            </Grid>
+
+            <!-- ============================================================= -->
+            <!-- Suchergebnisse unter der zentralen Suche                      -->
+            <!-- ============================================================= -->
+            <Border x:Name="SearchResultsCard" Grid.Column="1" Width="560" MaxHeight="410"
+                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,94,0,0"
+                    Background="{DynamicResource CardBgBrush}" CornerRadius="22"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                    HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Effect="{StaticResource DialogShadowEffect}" RenderTransformOrigin="0.5,0.5">
+                    Effect="{StaticResource DialogShadowEffect}" Padding="10" Visibility="Collapsed"
+                    Panel.ZIndex="180" WindowChrome.IsHitTestVisibleInChrome="True">
                 <Border.RenderTransform>
-                    <TransformGroup>
-                        <ScaleTransform x:Name="DialogScale" ScaleX="1" ScaleY="1"/>
-                        <TranslateTransform x:Name="DialogTranslate" Y="0"/>
-                    </TransformGroup>
+                    <TranslateTransform x:Name="SearchResultsTranslate" Y="0"/>
                 </Border.RenderTransform>
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-
-                    <Grid Grid.Row="0">
-                        <StackPanel>
-                            <TextBlock x:Name="DialogEyebrow" Text="NEUER EINTRAG" Style="{StaticResource EyebrowTextStyle}"/>
-                            <TextBlock x:Name="DialogTitle" Text="Titel" Style="{StaticResource SectionTitleTextStyle}"
-                                       FontSize="27" LineHeight="32" Margin="0,7,0,0"/>
+                    <Grid Margin="9,4,9,7">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="14" Height="3" CornerRadius="1.5" Background="{StaticResource AccentBrush}"
+                                    VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SearchResultsTitle" Text="Suchergebnisse" Style="{StaticResource EyebrowTextStyle}"
+                                       Margin="7,0,0,0"/>
                         </StackPanel>
-                        <Button x:Name="DialogCloseButton" Style="{StaticResource IconButtonStyle}" Width="36" Height="36"
-                                HorizontalAlignment="Right" VerticalAlignment="Top" Click="DialogClose_Click"
-                                AutomationProperties.Name="Dialog schließen" ToolTip="Schließen">
-                            <controls:IconView Data="{StaticResource IcoClose}" Width="16" Height="16"/>
-                        </Button>
+                        <TextBlock x:Name="SearchResultsCount" Style="{StaticResource SmallTextStyle}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
-
-                    <ScrollViewer Grid.Row="1" MaxHeight="540" VerticalScrollBarVisibility="Auto"
-                                  HorizontalScrollBarVisibility="Disabled" Margin="0,18,0,0">
-                        <StackPanel x:Name="DialogBody"/>
-                    </ScrollViewer>
-
-                    <Grid Grid.Row="2" Margin="0,20,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock x:Name="DialogHintText" Text="Wird automatisch lokal gespeichert"
-                                   Style="{StaticResource SmallTextStyle}" VerticalAlignment="Center"
-                                   TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
-                        <StackPanel x:Name="DialogButtons" Grid.Column="1" Orientation="Horizontal"/>
-                    </Grid>
+                    <StackPanel x:Name="SearchResultsList" Grid.Row="1"/>
                 </Grid>
             </Border>
+
+            <!-- ============================================================= -->
+            <!-- Dialoge                                                       -->
+            <!-- ============================================================= -->
+            <Grid x:Name="DialogLayer" Grid.ColumnSpan="2" Visibility="Collapsed" Panel.ZIndex="500"
+                  WindowChrome.IsHitTestVisibleInChrome="True">
+                <Border x:Name="DialogScrim" Background="#000000" Opacity="0"
+                        MouseLeftButtonDown="DialogScrim_MouseLeftButtonDown"/>
+                <Border x:Name="DialogCard" Width="600" MaxHeight="760" Padding="28"
+                        Background="{DynamicResource CardBgBrush}" CornerRadius="28"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Effect="{StaticResource DialogShadowEffect}" RenderTransformOrigin="0.5,0.5">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="DialogScale" ScaleX="1" ScaleY="1"/>
+                            <TranslateTransform x:Name="DialogTranslate" Y="0"/>
+                        </TransformGroup>
+                    </Border.RenderTransform>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <StackPanel>
+                                <TextBlock x:Name="DialogEyebrow" Text="NEUER EINTRAG" Style="{StaticResource EyebrowTextStyle}"/>
+                                <TextBlock x:Name="DialogTitle" Text="Titel" Style="{StaticResource SectionTitleTextStyle}"
+                                           FontSize="27" LineHeight="32" Margin="0,7,0,0"/>
+                            </StackPanel>
+                            <Button x:Name="DialogCloseButton" Style="{StaticResource IconButtonStyle}" Width="36" Height="36"
+                                    HorizontalAlignment="Right" VerticalAlignment="Top" Click="DialogClose_Click"
+                                    AutomationProperties.Name="Dialog schließen" ToolTip="Schließen">
+                                <controls:IconView Data="{StaticResource IcoClose}" Width="16" Height="16"/>
+                            </Button>
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="1" MaxHeight="540" VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled" Margin="0,18,0,0">
+                            <StackPanel x:Name="DialogBody"/>
+                        </ScrollViewer>
+
+                        <Grid Grid.Row="2" Margin="0,20,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="DialogHintText" Text="Wird automatisch lokal gespeichert"
+                                       Style="{StaticResource SmallTextStyle}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                            <StackPanel x:Name="DialogButtons" Grid.Column="1" Orientation="Horizontal"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ============================================================= -->
+            <!-- Toast                                                         -->
+            <!-- ============================================================= -->
+            <Border x:Name="Toast" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                    Margin="0,0,0,28" Padding="16,11" Background="{DynamicResource ToastBgBrush}"
+                    CornerRadius="15" Effect="{StaticResource DialogShadowEffect}" Visibility="Collapsed"
+                    Opacity="0" IsHitTestVisible="False" Panel.ZIndex="700">
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="ToastTranslate" Y="8"/>
+                </Border.RenderTransform>
+                <StackPanel Orientation="Horizontal">
+                    <controls:IconView Data="{StaticResource IcoInfo}" Width="17" Height="17"
+                                       Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ToastText" Text="" FontFamily="{StaticResource TextFont}" FontSize="12.5"
+                               FontWeight="Medium" Foreground="#F7F5F0" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
         </Grid>
 
         <!-- ============================================================= -->
-        <!-- Toast                                                         -->
-        <!-- ============================================================= -->
-        <Border x:Name="Toast" Grid.RowSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                Margin="0,0,0,28" Padding="16,11" Background="{DynamicResource ToastBgBrush}"
-                CornerRadius="15" Effect="{StaticResource DialogShadowEffect}" Visibility="Collapsed"
-                Opacity="0" IsHitTestVisible="False" Panel.ZIndex="700">
-            <Border.RenderTransform>
-                <TranslateTransform x:Name="ToastTranslate" Y="8"/>
-            </Border.RenderTransform>
-            <StackPanel Orientation="Horizontal">
-                <controls:IconView Data="{StaticResource IcoInfo}" Width="17" Height="17"
-                          Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
-                <TextBlock x:Name="ToastText" Text="" FontFamily="{StaticResource TextFont}" FontSize="12.5"
-                           FontWeight="Medium" Foreground="#F7F5F0" Margin="9,0,0,0" VerticalAlignment="Center"/>
-            </StackPanel>
-        </Border>
-
-        <!-- ============================================================= -->
-        <!-- Fensterknöpfe: nur Minimieren, Maximieren, Schließen          -->
-        <!-- ============================================================= -->
-        <StackPanel x:Name="WindowControls" Grid.RowSpan="2" Orientation="Horizontal"
-                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,31,18,0"
-                    Panel.ZIndex="800" WindowChrome.IsHitTestVisibleInChrome="True">
-            <Button Style="{StaticResource WindowButtonStyle}" Click="Minimize_Click"
-                    AutomationProperties.Name="Minimieren" ToolTip="Minimieren">
-                <controls:IconView Data="{StaticResource IcoMinus}" Width="15" Height="15"/>
-            </Button>
-            <Button x:Name="MaximizeButton" Style="{StaticResource WindowButtonStyle}" Click="Maximize_Click"
-                    AutomationProperties.Name="Maximieren" ToolTip="Maximieren">
-                <Grid>
-                    <controls:IconView x:Name="MaximizeIcon" Data="{StaticResource IcoMaximize}" Width="14" Height="14"/>
-                    <controls:IconView x:Name="RestoreIcon" Data="{StaticResource IcoRestore}" Width="14" Height="14"
-                              Visibility="Collapsed"/>
-                </Grid>
-            </Button>
-            <Button Style="{StaticResource WindowButtonStyle}" Click="Close_Click"
-                    AutomationProperties.Name="Schließen" ToolTip="Schließen">
-                <controls:IconView Data="{StaticResource IcoClose}" Width="15" Height="15"/>
-            </Button>
-        </StackPanel>
-    </Grid>
-
-
-        <!-- ============================================================= -->
-        <!-- Willkommensführung beim ersten Start                         -->
+        <!-- Willkommensführung beim ersten Start                          -->
         <!-- ============================================================= -->
         <Grid x:Name="OnboardingLayer" Visibility="Collapsed"
               Background="{DynamicResource WindowBgBrush}"

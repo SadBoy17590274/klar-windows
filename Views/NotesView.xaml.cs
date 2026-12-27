@@ -21,9 +21,6 @@ public partial class NotesView : UserControl
         EmptyState.Visibility = LocalData.Notes.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void NewNote_Click(object sender, RoutedEventArgs e)
-        => Host?.OpenNoteDialog(null);
-
     private void NoteCard_OpenRequested(object? sender, NoteItem note)
         => Host?.OpenNoteDialog(note);
 }

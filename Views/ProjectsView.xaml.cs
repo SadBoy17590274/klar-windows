@@ -20,9 +20,6 @@ public partial class ProjectsView : UserControl
         EmptyState.Visibility = LocalData.Projects.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void NewProject_Click(object sender, RoutedEventArgs e)
-        => Host?.OpenProjectDialog(null);
-
     private void ProjectCard_OpenRequested(object? sender, ProjectItem project)
         => Host?.OpenProjectDialog(project);
 }
