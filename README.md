@@ -1,17 +1,17 @@
-# Klar 1.5.0 – Windows-App
+# Klar 1.5.1 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; oben im Hauptfenster stehen nur die zentrale Suche und die Hauptaktion. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
 > **Bestehende Installation aktualisieren:** Wer Klar bereits installiert hat, muss nichts neu herunterladen oder neu installieren. Klar findet das neue Release automatisch beim Start oder über **Einstellungen → Allgemein → Nach Updates suchen** und installiert es nach Klick auf **„Jetzt aktualisieren“**.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/Klar-Setup-1.5.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/Klar-Portable-1.5.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.1/Klar-Setup-1.5.1-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.1/Klar-Portable-1.5.1-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.1/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.5.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.5.0) den Installer **`Klar-Setup-1.5.0-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.5.1](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.5.1) den Installer **`Klar-Setup-1.5.1-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -19,15 +19,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/Klar-Portable-1.5.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.1/Klar-Portable-1.5.1-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.5.1/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.5.0-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.5.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.5.1-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.5.1-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -104,7 +104,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 ## Galerie
 
-> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.5.0 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem ruhigen Teal-Akzent und dem neuen O-App-Icon.
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.5.1 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem ruhigen Teal-Akzent und dem neuen App-Icon mit weißem Hintergrund und schwarzem K.
 
 ### Dunkelmodus
 
@@ -142,7 +142,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 - **Hellmodus:** warmes Papier `#F3F0EA` mit weißen Karten.
 - **Karten:** überall gleicher Radius (24 px), gleicher Rahmen, gleicher Schatten, gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
 - **Ein Akzentton, keine Verläufe:** Ruhiges Nordsee-Teal `#1F9D8C`. Alle Akzente – aktive Icons, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter, ausgewählte Modus-Vorschau – beziehen sich auf dieselbe einfarbige Ressource `AccentBrush`. Die Zähler in der Seitenleiste sind bewusst weiß mit dunkler Zahl. Dazu kommen neutrale Flächen: Schwarz, Anthrazit und warmes Papier.
-- **App-Icon:** Das frühere orangefarbene K-Badge ist durch ein tealfarbenes Icon mit dunklem O ersetzt. Dieselben Bilddaten werden für Fenster, Taskleiste, Installer und Download-Seite verwendet.
+- **App-Icon:** Weißer, abgerundeter Hintergrund mit schwarzem K. Dieselben Bilddaten werden für Fenster, Taskleiste, Installer und Download-Seite verwendet.
 - **Bewegung:** weich und kurz. Gestaffelte Karten, gerichtetes Kalenderblättern, auftauchende Suchergebnisse, sanfte Dialoge, Federn beim Abhaken, leichte Drehung von Plus und Zahnrad, Hover-Skalierung. Die Einstellung „Animationen“ schaltet die großen Übergänge ab; einzelne Hover-Mikroanimationen sind fest im App-Styling.
 
 ## Projektstruktur

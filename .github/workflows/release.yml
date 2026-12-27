@@ -209,7 +209,7 @@ jobs:
           body: |
             **Klar v${{ steps.version.outputs.version }} – Windows-App**
 
-            **Neues Branding und aufgeräumtes Layout:** Klar nutzt eine feste linke Seitenleiste, die sich auf eine kompakte Icon-Leiste einklappen lässt. Der Marken-Header ist entfernt, die Navigation startet direkt oben. Im Hauptfenster bleiben oben nur die mittig zentrierte Suche und die farbige Hauptaktion; die bisherige obere Leiste entfällt. Minimieren, Maximieren/Wiederherstellen und Schließen sitzen ganz oben rechts am Fenster. Der Akzent ist jetzt ein ruhiges Teal (`#1F9D8C`), und das App-Icon zeigt ein O.
+            **Neues Branding und aufgeräumtes Layout:** Klar nutzt eine feste linke Seitenleiste, die sich auf eine kompakte Icon-Leiste einklappen lässt. Der Marken-Header ist entfernt, die Navigation startet direkt oben. Im Hauptfenster bleiben oben nur die mittig zentrierte Suche und die farbige Hauptaktion; die bisherige obere Leiste entfällt. Minimieren, Maximieren/Wiederherstellen und Schließen sitzen ganz oben rechts am Fenster. Der Akzent ist jetzt ein ruhiges Teal (`#1F9D8C`), und das App-Icon zeigt ein schwarzes K auf weißem Hintergrund.
 
             **Automatische Updates:** Klar prüft beim Start und unter „Einstellungen“ → „Nach Updates suchen“ auf GitHub nach einer neuen Version. Nach „Jetzt aktualisieren“ wird der Installer automatisch geladen, per SHA-256 geprüft und ohne manuelles Neuinstallieren ausgeführt; danach startet Klar neu. Deine lokalen Daten bleiben erhalten.
 

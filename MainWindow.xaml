@@ -451,9 +451,10 @@
 
                     <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="OnboardingHeader_MouseLeftButtonDown">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="38" Height="38" CornerRadius="13" Background="{StaticResource AccentBrush}">
-                                <TextBlock Text="O" FontFamily="{StaticResource DisplayFont}" FontSize="19"
-                                           FontWeight="Bold" Foreground="{StaticResource OnAccentBrush}"
+                            <Border Width="38" Height="38" CornerRadius="13" Background="#FFFFFF"
+                                    BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
+                                <TextBlock Text="K" FontFamily="{StaticResource DisplayFont}" FontSize="19"
+                                           FontWeight="Bold" Foreground="#0B0B0B"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
                             </Border>
                             <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
