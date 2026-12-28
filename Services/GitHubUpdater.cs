@@ -48,6 +48,8 @@ public sealed class GitHubUpdater
     public const string Repository = "klar-windows";
     public const string LatestReleaseApiUrl =
         "https://api.github.com/repos/SadBoy17590274/klar-windows/releases/latest";
+    public const string LatestChecksumsUrl =
+        "https://github.com/SadBoy17590274/klar-windows/releases/latest/download/SHA256SUMS.txt";
     public const string TrustedReleasePathPrefix = "/SadBoy17590274/klar-windows/releases/download/";
 
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
@@ -140,6 +142,36 @@ public sealed class GitHubUpdater
         return null;
     }
 
+    /// <summary>
+    /// Liest den neuesten stabilen Windows-Installer direkt aus SHA256SUMS.txt.
+    /// Diese Datei wird über /releases/latest/download bereitgestellt und ist
+    /// nicht vom auf 60 Abfragen pro Stunde begrenzten REST-API-Kontingent abhängig.
+    /// </summary>
+    public static bool TryExtractLatestInstaller(
+        string? checksumText, out Version version, out string installerFileName, out string sha256)
+    {
+        version = new Version(0, 0, 0);
+        installerFileName = string.Empty;
+        sha256 = string.Empty;
+        if (string.IsNullOrWhiteSpace(checksumText)) return false;
+
+        var found = false;
+        foreach (var raw in checksumText.Split('\n'))
+        {
+            var match = Regex.Match(raw.Trim(),
+                @"^([0-9a-fA-F]{64})\s+\*?(Klar-Setup-(\d+\.\d+\.\d+)-win-x64\.exe)$",
+                RegexOptions.IgnoreCase);
+            if (!match.Success || !TryParseVersion(match.Groups[3].Value, out var candidate)) continue;
+            if (found && candidate <= version) continue;
+
+            version = candidate;
+            installerFileName = match.Groups[2].Value;
+            sha256 = match.Groups[1].Value.ToLowerInvariant();
+            found = true;
+        }
+        return found;
+    }
+
     public async Task<UpdateCheckResult> CheckForUpdatesAsync(Version currentVersion, CancellationToken cancellationToken = default)
     {
         using var client = CreateClient(TimeSpan.FromSeconds(20));
@@ -150,7 +182,16 @@ public sealed class GitHubUpdater
             using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
 
             if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
-                throw new UpdaterException("GitHub hat die Update-Abfrage gerade begrenzt. Bitte versuche es später erneut.");
+            {
+                try
+                {
+                    return await CheckForUpdatesFromLatestAssetsAsync(client, currentVersion, cancellationToken);
+                }
+                catch (Exception ex) when (ex is UpdaterException or HttpRequestException)
+                {
+                    throw new UpdaterException(BuildRateLimitMessage(response), ex);
+                }
+            }
             if (!response.IsSuccessStatusCode)
                 throw new UpdaterException($"GitHub antwortet auf die Update-Abfrage mit HTTP {(int)response.StatusCode}.");
 
@@ -176,6 +217,55 @@ public sealed class GitHubUpdater
         {
             throw new UpdaterException("Die Update-Antwort von GitHub konnte nicht gelesen werden.", ex);
         }
+    }
+
+    private static async Task<UpdateCheckResult> CheckForUpdatesFromLatestAssetsAsync(
+        HttpClient client, Version currentVersion, CancellationToken cancellationToken)
+    {
+        var checksumText = await client.GetStringAsync(LatestChecksumsUrl, cancellationToken);
+        if (!TryExtractLatestInstaller(checksumText, out var latestVersion, out var installerName, out var checksum))
+            throw new UpdaterException("Im neuesten GitHub-Release wurde kein kompatibler Windows-Installer gefunden.");
+
+        if (latestVersion <= currentVersion)
+            return new UpdateCheckResult(false, null, currentVersion, latestVersion);
+
+        var versionText = FormatVersion(latestVersion);
+        var tagName = $"v{versionText}";
+        var installerUrl = RequireTrustedReleaseUrl(
+            $"https://github.com/{Owner}/{Repository}/releases/download/{tagName}/{installerName}", "Installer");
+        var releaseUrl = $"https://github.com/{Owner}/{Repository}/releases/tag/{tagName}";
+        var info = new UpdateInfo(
+            versionText,
+            FormatVersion(currentVersion),
+            tagName,
+            $"Klar {versionText}",
+            "Die Update-Prüfung hat die Release-Dateien direkt von GitHub geladen. Die vollständigen Hinweise stehen auf der GitHub-Release-Seite.",
+            releaseUrl,
+            installerUrl.ToString(),
+            installerName,
+            checksum,
+            0);
+        return new UpdateCheckResult(true, info, currentVersion, latestVersion);
+    }
+
+    private static string BuildRateLimitMessage(HttpResponseMessage response)
+    {
+        var reset = string.Empty;
+        if (response.Headers.TryGetValues("X-RateLimit-Reset", out var values) &&
+            long.TryParse(values.FirstOrDefault(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var unix))
+        {
+            try
+            {
+                var local = DateTimeOffset.FromUnixTimeSeconds(unix).ToLocalTime();
+                reset = $" Das Limit wird voraussichtlich um {local:HH:mm} Uhr zurückgesetzt.";
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                // Kein verwertbarer Zeitstempel; die allgemeine Meldung bleibt gültig.
+            }
+        }
+        return "GitHub hat das stündliche API-Limit für nicht angemeldete Anfragen erreicht (60 Anfragen pro Stunde und IP)." +
+               reset + " Bitte versuche es später erneut.";
     }
 
     private async Task<UpdateCheckResult> BuildResultAsync(
@@ -409,7 +499,7 @@ public sealed class GitHubUpdater
     private static HttpClient CreateClient(TimeSpan timeout)
     {
         var client = new HttpClient { Timeout = timeout };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("Klar-Updater/1.1");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("Klar-Updater/1.2");
         return client;
     }
 

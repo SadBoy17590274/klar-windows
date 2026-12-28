@@ -77,4 +77,31 @@ public class GitHubUpdaterTests
         const string sums = "not-a-hash  Klar-Setup-1.1.0-win-x64.exe\n1234  Klar-Setup-1.1.0-win-x64.exe";
         Assert.Null(GitHubUpdater.ExtractInstallerChecksum(sums, "Klar-Setup-1.1.0-win-x64.exe"));
     }
+
+    [Fact]
+    public void TryExtractLatestInstaller_ReadsHighestStableInstallerFromLatestChecksums()
+    {
+        const string sums = """
+            cd97d17f8bc3cf5d2e501b2304a2de34643f364214ad03eeacd4b0e0376046c1  Klar-Setup-1.9.0-win-x64.exe
+            41c442ab23b846d67d7e397f17f58364d603001a9c14a8eced04dfd0365cae43  Klar-Portable-1.9.0-win-x64.zip
+            0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef *Klar-Setup-1.10.0-win-x64.exe
+            """;
+
+        Assert.True(GitHubUpdater.TryExtractLatestInstaller(sums, out var version, out var fileName, out var sha256));
+        Assert.Equal(new Version(1, 10, 0), version);
+        Assert.Equal("Klar-Setup-1.10.0-win-x64.exe", fileName);
+        Assert.Equal("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", sha256);
+    }
+
+    [Fact]
+    public void TryExtractLatestInstaller_RejectsMissingOrMalformedStableInstaller()
+    {
+        const string sums = """
+            not-a-hash  Klar-Setup-1.9.0-win-x64.exe
+            0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  Klar-Setup-1.9.0-rc.1-win-x64.exe
+            0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef  Klar-Portable-1.9.0-win-x64.zip
+            """;
+        Assert.False(GitHubUpdater.TryExtractLatestInstaller(sums, out _, out _, out _));
+        Assert.False(GitHubUpdater.TryExtractLatestInstaller(null, out _, out _, out _));
+    }
 }
