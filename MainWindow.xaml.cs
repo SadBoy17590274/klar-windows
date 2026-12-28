@@ -1555,7 +1555,7 @@ public partial class MainWindow : Window
         }));
 
         ShowDialog(existing is null ? "NEUE NOTIZ" : "NOTIZ BEARBEITEN",
-            existing is null ? "Was möchtest du festhalten?" : "Gedanke bearbeiten",
+            string.Empty,
             body, "Wird automatisch lokal gespeichert", buttons);
     }
 
@@ -1649,7 +1649,7 @@ public partial class MainWindow : Window
             })
         };
         ShowDialog(existing is null ? "NEUE AUFGABE" : "AUFGABE BEARBEITEN",
-            existing is null ? string.Empty : "Aufgabe anpassen",
+            string.Empty,
             body, "Wird automatisch lokal gespeichert", buttons);
     }
 
@@ -1739,7 +1739,7 @@ public partial class MainWindow : Window
                 : "Das Projekt konnte nicht gespeichert werden. Bitte prüfe den Speicherplatz.");
         }));
         ShowDialog(existing is null ? "NEUES PROJEKT" : "PROJEKT BEARBEITEN",
-            existing is null ? "Eine Idee bekommt Richtung" : "Projekt anpassen",
+            string.Empty,
             body, "Wird automatisch lokal gespeichert", buttons);
     }
 

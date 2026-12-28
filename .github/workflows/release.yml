@@ -213,7 +213,7 @@ jobs:
 
             **Flüssigere Animationen:** Gestaffelte Karten werden bereits während ihrer Verzögerung verborgen gehalten und blitzen nicht mehr auf. Suche, Dialoge und Toasts blenden tatsächlich ein und starten bei schnellen Wechseln vom sichtbaren Zwischenwert. Der Kalender beschleunigt beim Hinausblättern und gleitet mit EaseOut herein; gedrückte Buttons und der Toggle-Schalter kehren vollständig in ihre Ausgangslage zurück.
 
-            **Aufgeräumter Aufgaben-Dialog:** Beim Anlegen einer neuen Aufgabe zeigt der Dialog nur noch die Kennzeichnung „NEUE AUFGABE“; der bisherige Untertitel „Ein kleiner nächster Schritt“ entfällt. Beim Bearbeiten einer bestehenden Aufgabe bleibt „Aufgabe anpassen“ erhalten.
+            **Aufgeräumte Dialoge:** In den Dialogen für Notizen, Aufgaben und Projekte erscheint nur noch die jeweilige Kennzeichnung wie „NEUE NOTIZ“, „NEUE AUFGABE“ oder „NEUES PROJEKT“. Die früheren großen Zusatzüberschriften entfallen sowohl beim Anlegen als auch beim Bearbeiten.
 
             **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Ordnern und Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
 
