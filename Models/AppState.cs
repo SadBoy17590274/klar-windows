@@ -36,4 +36,10 @@ public static class AppState
     public static bool StartOnToday { get; set; } = true;
     public static bool CalendarReminders { get; set; } = true;
     public static bool CalendarHolidays { get; set; } = true;
+    public static bool WindowPlacementSaved { get; set; }
+    public static bool WindowMaximized { get; set; } = true;
+    public static double WindowLeft { get; set; }
+    public static double WindowTop { get; set; }
+    public static double WindowWidth { get; set; }
+    public static double WindowHeight { get; set; }
 }

@@ -41,6 +41,36 @@ public sealed class LocalStoreTests : IDisposable
         Assert.Equal("Mein Klar", AppState.WorkspaceName);
         Assert.True(AppState.IsDark);
         Assert.True(AppState.StartOnToday);
+        Assert.False(AppState.WindowPlacementSaved);
+        Assert.True(AppState.WindowMaximized);
+    }
+
+    [Fact]
+    public void SaveThenLoad_RestoresWindowPlacement()
+    {
+        AppState.WindowPlacementSaved = true;
+        AppState.WindowMaximized = false;
+        AppState.WindowLeft = -1180.5;
+        AppState.WindowTop = 44;
+        AppState.WindowWidth = 1280;
+        AppState.WindowHeight = 820;
+
+        Assert.True(LocalStore.Save());
+        AppState.WindowPlacementSaved = false;
+        AppState.WindowMaximized = true;
+        AppState.WindowLeft = 0;
+        AppState.WindowTop = 0;
+        AppState.WindowWidth = 0;
+        AppState.WindowHeight = 0;
+
+        LocalStore.Load();
+
+        Assert.True(AppState.WindowPlacementSaved);
+        Assert.False(AppState.WindowMaximized);
+        Assert.Equal(-1180.5, AppState.WindowLeft);
+        Assert.Equal(44, AppState.WindowTop);
+        Assert.Equal(1280, AppState.WindowWidth);
+        Assert.Equal(820, AppState.WindowHeight);
     }
 
     [Fact]
@@ -150,6 +180,9 @@ public sealed class LocalStoreTests : IDisposable
         AppState.OnboardingCompleted = true;
         AppState.WorkspaceName = "Alter Raum";
         AppState.IsDark = false;
+        AppState.WindowPlacementSaved = true;
+        AppState.WindowMaximized = false;
+        AppState.WindowLeft = 320;
         LocalData.Notes.Add(new NoteItem(Guid.NewGuid(), "Alt", "Weg damit", "Arbeit", DateTime.Now, true));
 
         var source = Path.Combine(_root, "quelle.txt");
@@ -164,6 +197,8 @@ public sealed class LocalStoreTests : IDisposable
 
         Assert.False(AppState.OnboardingCompleted);
         Assert.True(AppState.IsDark);
+        Assert.False(AppState.WindowPlacementSaved);
+        Assert.True(AppState.WindowMaximized);
         Assert.Equal("Mein Klar", AppState.WorkspaceName);
         Assert.Equal(DayOfWeek.Monday, AppState.WeekStart);
         Assert.Empty(LocalData.Notes);

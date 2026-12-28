@@ -117,6 +117,12 @@ public static class LocalStore
             AppState.StartOnToday = true;
             AppState.CalendarReminders = true;
             AppState.CalendarHolidays = true;
+            AppState.WindowPlacementSaved = false;
+            AppState.WindowMaximized = true;
+            AppState.WindowLeft = 0;
+            AppState.WindowTop = 0;
+            AppState.WindowWidth = 0;
+            AppState.WindowHeight = 0;
 
             try
             {
@@ -194,7 +200,13 @@ public static class LocalStore
             WorkspaceName = AppState.WorkspaceName,
             StartOnToday = AppState.StartOnToday,
             CalendarReminders = AppState.CalendarReminders,
-            CalendarHolidays = AppState.CalendarHolidays
+            CalendarHolidays = AppState.CalendarHolidays,
+            WindowPlacementSaved = AppState.WindowPlacementSaved,
+            WindowMaximized = AppState.WindowMaximized,
+            WindowLeft = AppState.WindowLeft,
+            WindowTop = AppState.WindowTop,
+            WindowWidth = AppState.WindowWidth,
+            WindowHeight = AppState.WindowHeight
         },
         Events = LocalData.Events.ToList(),
         Tasks = LocalData.Tasks.ToList(),
@@ -223,6 +235,12 @@ public static class LocalStore
         AppState.StartOnToday = settings.StartOnToday;
         AppState.CalendarReminders = settings.CalendarReminders;
         AppState.CalendarHolidays = settings.CalendarHolidays;
+        AppState.WindowPlacementSaved = settings.WindowPlacementSaved;
+        AppState.WindowMaximized = settings.WindowMaximized;
+        AppState.WindowLeft = settings.WindowLeft;
+        AppState.WindowTop = settings.WindowTop;
+        AppState.WindowWidth = settings.WindowWidth;
+        AppState.WindowHeight = settings.WindowHeight;
         AppState.CurrentView = DemoView.Today;
 
         LocalData.ClearAll();
@@ -363,5 +381,11 @@ public static class LocalStore
         public bool StartOnToday { get; set; } = true;
         public bool CalendarReminders { get; set; } = true;
         public bool CalendarHolidays { get; set; } = true;
+        public bool WindowPlacementSaved { get; set; }
+        public bool WindowMaximized { get; set; } = true;
+        public double WindowLeft { get; set; }
+        public double WindowTop { get; set; }
+        public double WindowWidth { get; set; }
+        public double WindowHeight { get; set; }
     }
 }

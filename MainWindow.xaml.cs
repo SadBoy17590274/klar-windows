@@ -75,11 +75,12 @@ public partial class MainWindow : Window
     private HwndSource? _hwndSource;
     private bool _sidebarCollapsed;
     private bool _responsiveSidebarCollapsed;
+    private WindowState _lastNonMinimizedWindowState = WindowState.Maximized;
 
     public MainWindow()
     {
         InitializeComponent();
-        FitWindowToWorkArea();
+        RestoreWindowPlacement();
 
         _navEntries.AddRange(new[]
         {
@@ -121,6 +122,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        CaptureWindowPlacement();
         LocalStore.Save();
         LocalStore.SaveFailed -= LocalStore_SaveFailed;
         ThemeManager.ThemeChanged -= ThemeManager_ThemeChanged;
@@ -212,16 +214,73 @@ public partial class MainWindow : Window
         public uint Flags;
     }
 
-    private void FitWindowToWorkArea()
+    private void RestoreWindowPlacement()
     {
         var workArea = SystemParameters.WorkArea;
         MinWidth = Math.Min(MinWidth, Math.Max(960, workArea.Width));
         MinHeight = Math.Min(MinHeight, Math.Max(620, workArea.Height));
-        Width = Math.Min(1480, Math.Max(MinWidth, workArea.Width - 16));
-        Height = Math.Min(920, Math.Max(MinHeight, workArea.Height - 16));
         WindowStartupLocation = WindowStartupLocation.Manual;
-        Left = workArea.Left + (workArea.Width - Width) / 2;
-        Top = workArea.Top + (workArea.Height - Height) / 2;
+
+        if (!AppState.WindowPlacementSaved ||
+            !double.IsFinite(AppState.WindowLeft) || !double.IsFinite(AppState.WindowTop) ||
+            !double.IsFinite(AppState.WindowWidth) || !double.IsFinite(AppState.WindowHeight) ||
+            AppState.WindowWidth < 1 || AppState.WindowHeight < 1)
+        {
+            // Ohne gespeicherte Geometrie startet Klar maximiert. Die normalen
+            // Wiederherstellungsgrenzen bleiben mittig im sichtbaren Arbeitsbereich.
+            Width = Math.Min(1480, Math.Max(MinWidth, workArea.Width - 16));
+            Height = Math.Min(920, Math.Max(MinHeight, workArea.Height - 16));
+            Left = workArea.Left + (workArea.Width - Width) / 2;
+            Top = workArea.Top + (workArea.Height - Height) / 2;
+            _lastNonMinimizedWindowState = WindowState.Maximized;
+            WindowState = WindowState.Maximized;
+            return;
+        }
+
+        // Gespeicherte Werte auf den aktuell vorhandenen Bildschirmbereich
+        // begrenzen, damit ein entferntes Zweitdisplay das Fenster nicht
+        // außerhalb des sichtbaren Desktops wiederherstellt.
+        var screenLeft = SystemParameters.VirtualScreenLeft;
+        var screenTop = SystemParameters.VirtualScreenTop;
+        var screenWidth = SystemParameters.VirtualScreenWidth;
+        var screenHeight = SystemParameters.VirtualScreenHeight;
+        if (!double.IsFinite(screenWidth) || screenWidth <= 0) screenWidth = workArea.Width;
+        if (!double.IsFinite(screenHeight) || screenHeight <= 0) screenHeight = workArea.Height;
+        if (!double.IsFinite(screenLeft)) screenLeft = workArea.Left;
+        if (!double.IsFinite(screenTop)) screenTop = workArea.Top;
+
+        var maxWidth = Math.Max(MinWidth, screenWidth);
+        var maxHeight = Math.Max(MinHeight, screenHeight);
+        Width = Math.Clamp(AppState.WindowWidth, MinWidth, maxWidth);
+        Height = Math.Clamp(AppState.WindowHeight, MinHeight, maxHeight);
+        var maxLeft = screenLeft + Math.Max(0, screenWidth - Width);
+        var maxTop = screenTop + Math.Max(0, screenHeight - Height);
+        Left = Math.Clamp(AppState.WindowLeft, screenLeft, Math.Max(screenLeft, maxLeft));
+        Top = Math.Clamp(AppState.WindowTop, screenTop, Math.Max(screenTop, maxTop));
+        _lastNonMinimizedWindowState = AppState.WindowMaximized
+            ? WindowState.Maximized
+            : WindowState.Normal;
+        WindowState = _lastNonMinimizedWindowState;
+    }
+
+    private void CaptureWindowPlacement()
+    {
+        var restoreState = WindowState == WindowState.Minimized
+            ? _lastNonMinimizedWindowState
+            : WindowState;
+        var bounds = restoreState == WindowState.Normal && WindowState == WindowState.Normal
+            ? new Rect(Left, Top, ActualWidth, ActualHeight)
+            : RestoreBounds;
+        if (bounds.IsEmpty || !double.IsFinite(bounds.Width) || !double.IsFinite(bounds.Height) ||
+            bounds.Width < 1 || bounds.Height < 1)
+            return;
+
+        AppState.WindowPlacementSaved = true;
+        AppState.WindowMaximized = restoreState == WindowState.Maximized;
+        AppState.WindowLeft = bounds.Left;
+        AppState.WindowTop = bounds.Top;
+        AppState.WindowWidth = bounds.Width;
+        AppState.WindowHeight = bounds.Height;
     }
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -2327,6 +2386,8 @@ public partial class MainWindow : Window
 
     private void Window_StateChanged(object? sender, EventArgs e)
     {
+        if (WindowState != WindowState.Minimized)
+            _lastNonMinimizedWindowState = WindowState;
         if (MaximizeButton is null) return;
         var maximized = WindowState == WindowState.Maximized;
         MaximizeIcon.Visibility = maximized ? Visibility.Collapsed : Visibility.Visible;

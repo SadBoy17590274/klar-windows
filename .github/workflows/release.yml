@@ -219,6 +219,8 @@ jobs:
 
             **Dateien ohne Ordner:** Die Ordnerverwaltung und die Ordnerliste in der Seitenleiste sind entfernt. „Datei“ öffnet direkt den Datei-Manager von Windows; die ausgewählte Datei wird lokal gespeichert und erscheint in einer gemeinsamen, flachen Dateiliste. Dateien aus älteren Versionen bleiben erhalten und werden automatisch in diese Liste übernommen.
 
+            **Fensterzustand merken:** Beim ersten Start öffnet sich Klar maximiert. Beim Schließen werden Fenstergröße, Position und der normale bzw. maximierte Zustand gespeichert und beim nächsten Start wiederhergestellt. Die gespeicherte Geometrie wird auf den aktuell sichtbaren Bildschirmbereich begrenzt, damit ein entferntes Zweitdisplay das Fenster nicht unsichtbar macht. Ein minimiertes Fenster wird beim nächsten Start im zuletzt aktiven normalen oder maximierten Zustand geöffnet.
+
             **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
 
             **Synchrones Taskleisten-Icon:** Klar verwendet die feste AppUserModelID `SadBoy17590274.Klar.Desktop`, und die vom Installer erzeugten Startmenü- und Desktop-Verknüpfungen nutzen dieselbe ID sowie das weiße K-Icon der EXE. Windows kann ältere Taskleisten-Icons zwischenspeichern: In diesem Fall Klar schließen, das alte Symbol lösen und neu anheften oder den Explorer neu starten; alternativ hilft `ie4uinit.exe -show`.
