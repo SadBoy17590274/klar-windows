@@ -191,10 +191,10 @@
                                        FontSize="9.5" VerticalAlignment="Center"/>
                             <Button x:Name="AddFolderButton" Style="{StaticResource IconButtonStyle}"
                                     Width="28" Height="28" HorizontalAlignment="Right" Click="AddFolder_Click"
-                                    controls:Motion.HoverRotate="24" ToolTip="Ordner hinzufügen"
+                                    ToolTip="Ordner hinzufügen"
                                     AutomationProperties.Name="Ordner hinzufügen">
                                 <controls:IconView Data="{StaticResource IcoPlus}" Width="15" Height="15"
-                                                   Foreground="{DynamicResource AccentBrush}" Tag="rotate-icon"/>
+                                                   Foreground="{DynamicResource AccentBrush}"/>
                             </Button>
                         </Grid>
                         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
@@ -367,12 +367,10 @@
                                     Margin="0,0,132,0">
                             <Button x:Name="TopPrimaryButton" Style="{StaticResource PrimaryButtonStyle}"
                                     Height="40" Padding="15,0,16,0" Click="TopPrimaryButton_Click"
-                                    controls:Motion.HoverRotate="22"
                                     AutomationProperties.Name="Neuen Eintrag anlegen" ToolTip="Neuen Eintrag anlegen">
                                 <StackPanel Orientation="Horizontal">
                                     <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
-                                                       Foreground="{DynamicResource OnAccentBrush}"
-                                                       Tag="rotate-icon"/>
+                                                       Foreground="{DynamicResource OnAccentBrush}"/>
                                     <TextBlock x:Name="TopPrimaryLabel" Text="Eintrag" Margin="7,0,0,0"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
