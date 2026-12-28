@@ -37,7 +37,6 @@ public sealed class LocalStoreTests : IDisposable
         Assert.Empty(LocalData.Tasks);
         Assert.Empty(LocalData.Events);
         Assert.Empty(LocalData.Projects);
-        Assert.Empty(LocalData.Folders);
         Assert.Empty(LocalData.Files);
         Assert.Equal("Mein Klar", AppState.WorkspaceName);
         Assert.True(AppState.IsDark);
@@ -54,13 +53,9 @@ public sealed class LocalStoreTests : IDisposable
         AppState.WeekStart = DayOfWeek.Sunday;
         AppState.WorkspaceName = "Testraum";
         AppState.StartOnToday = false;
-        AppState.CurrentFolder = "Arbeit";
         AppState.SettingsCategory = SettingsCategory.General;
         AppState.CalendarReminders = false;
         AppState.CalendarHolidays = false;
-
-        LocalData.Folders.Add("Persönlich");
-        LocalData.Folders.Add("Arbeit");
 
         var eventId = Guid.NewGuid();
         LocalData.Events.Add(new CalendarEvent(
@@ -90,7 +85,7 @@ public sealed class LocalStoreTests : IDisposable
         LocalData.Projects.Add(new ProjectItem(projectId, "Projekt", "Beschreibung", "Geplant", 42, "Nächster Schritt", "Im März"));
 
         var fileId = Guid.NewGuid();
-        LocalData.Files.Add(new FileItem(fileId, "Arbeit", "Brief", "PDF", 2048, new DateTime(2027, 3, 4, 8, 0, 0), "gespeichert.pdf"));
+        LocalData.Files.Add(new FileItem(fileId, "Brief", "PDF", 2048, new DateTime(2027, 3, 4, 8, 0, 0), "gespeichert.pdf"));
 
         Assert.True(LocalStore.Save());
         Assert.True(File.Exists(LocalStore.DataFilePath));
@@ -103,7 +98,6 @@ public sealed class LocalStoreTests : IDisposable
         AppState.OnboardingCompleted = false;
         AppState.IsDark = true;
         AppState.WorkspaceName = "Mein Klar";
-        AppState.CurrentFolder = string.Empty;
         AppState.WeekStart = DayOfWeek.Monday;
         LocalStore.Load();
 
@@ -116,10 +110,8 @@ public sealed class LocalStoreTests : IDisposable
         Assert.False(AppState.StartOnToday);
         Assert.False(AppState.CalendarReminders);
         Assert.False(AppState.CalendarHolidays);
-        Assert.Equal("Arbeit", AppState.CurrentFolder);
         Assert.Equal(SettingsCategory.General, AppState.SettingsCategory);
 
-        Assert.Equal(new[] { "Persönlich", "Arbeit" }, LocalData.Folders.ToArray());
         var ev = Assert.Single(LocalData.Events);
         Assert.Equal(eventId, ev.Id);
         Assert.Equal("Arzttermin", ev.Title);
@@ -150,7 +142,6 @@ public sealed class LocalStoreTests : IDisposable
         Assert.Equal("Brief", file.Title);
         Assert.Equal("2 KB", file.Size);
         Assert.Equal("gespeichert.pdf", file.StoredFileName);
-        Assert.Equal("Arbeit", file.Folder);
     }
 
     [Fact]
@@ -159,12 +150,11 @@ public sealed class LocalStoreTests : IDisposable
         AppState.OnboardingCompleted = true;
         AppState.WorkspaceName = "Alter Raum";
         AppState.IsDark = false;
-        LocalData.Folders.Add("Arbeit");
         LocalData.Notes.Add(new NoteItem(Guid.NewGuid(), "Alt", "Weg damit", "Arbeit", DateTime.Now, true));
 
         var source = Path.Combine(_root, "quelle.txt");
         File.WriteAllText(source, "lokaler Inhalt");
-        var imported = LocalStore.ImportFile(source, "Arbeit");
+        var imported = LocalStore.ImportFile(source);
         LocalData.Files.Add(imported);
         var storedPath = LocalStore.GetStoredFilePath(imported.StoredFileName);
         Assert.True(File.Exists(storedPath));
@@ -181,7 +171,6 @@ public sealed class LocalStoreTests : IDisposable
         Assert.Empty(LocalData.Events);
         Assert.Empty(LocalData.Projects);
         Assert.Empty(LocalData.Files);
-        Assert.Empty(LocalData.Folders);
         Assert.False(File.Exists(storedPath));
         Assert.True(File.Exists(LocalStore.DataFilePath));
 
@@ -211,6 +200,48 @@ public sealed class LocalStoreTests : IDisposable
     }
 
     [Fact]
+    public void Load_IgnoresLegacyFolderMetadataAndKeepsFiles()
+    {
+        Directory.CreateDirectory(LocalStore.DataDirectory);
+        File.WriteAllText(LocalStore.DataFilePath, """
+            {
+              "SchemaVersion": 1,
+              "OnboardingCompleted": true,
+              "Settings": { "IsDark": true, "CurrentFolder": "Arbeit" },
+              "Events": [],
+              "Tasks": [],
+              "Notes": [],
+              "Projects": [],
+              "Folders": ["Arbeit"],
+              "Files": [
+                {
+                  "Id": "55555555-5555-5555-5555-555555555555",
+                  "Folder": "Arbeit",
+                  "Title": "Alte Datei",
+                  "Kind": "PDF",
+                  "SizeBytes": 2048,
+                  "Modified": "2027-03-04T08:00:00",
+                  "StoredFileName": "gespeichert.pdf"
+                }
+              ]
+            }
+            """);
+
+        LocalStore.Load();
+
+        var file = Assert.Single(LocalData.Files);
+        Assert.Equal("Alte Datei", file.Title);
+        Assert.Equal("PDF", file.Kind);
+        Assert.Equal("gespeichert.pdf", file.StoredFileName);
+        Assert.True(LocalStore.Save());
+
+        var saved = File.ReadAllText(LocalStore.DataFilePath);
+        Assert.DoesNotContain("\"Folders\":", saved);
+        Assert.DoesNotContain("\"Folder\":", saved);
+        Assert.DoesNotContain("\"CurrentFolder\":", saved);
+    }
+
+    [Fact]
     public void ImportFile_CopiesIntoLocalStorageAndDeleteRemovesIt()
     {
         Directory.CreateDirectory(LocalStore.DataDirectory);
@@ -219,12 +250,11 @@ public sealed class LocalStoreTests : IDisposable
         var source = Path.Combine(sourceDirectory, "Mein Bericht.TXT");
         File.WriteAllText(source, "hallo");
 
-        var item = LocalStore.ImportFile(source, "Arbeit");
+        var item = LocalStore.ImportFile(source);
         var storedPath = LocalStore.GetStoredFilePath(item.StoredFileName);
 
         Assert.Equal("Mein Bericht", item.Title);
         Assert.Equal("TXT", item.Kind);
-        Assert.Equal("Arbeit", item.Folder);
         Assert.Equal(5, item.SizeBytes);
         Assert.True(File.Exists(storedPath));
         Assert.Equal("hallo", File.ReadAllText(storedPath));

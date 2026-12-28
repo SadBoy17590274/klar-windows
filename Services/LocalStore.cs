@@ -112,7 +112,6 @@ public static class LocalStore
             AppState.HintsEnabled = true;
             AppState.WeekStart = DayOfWeek.Monday;
             AppState.CurrentView = DemoView.Today;
-            AppState.CurrentFolder = string.Empty;
             AppState.SettingsCategory = SettingsCategory.Appearance;
             AppState.WorkspaceName = "Mein Klar";
             AppState.StartOnToday = true;
@@ -142,12 +141,10 @@ public static class LocalStore
         }
     }
 
-    public static FileItem ImportFile(string sourcePath, string folder)
+    public static FileItem ImportFile(string sourcePath)
     {
         if (!File.Exists(sourcePath))
             throw new FileNotFoundException("Die ausgewählte Datei wurde nicht gefunden.", sourcePath);
-        if (string.IsNullOrWhiteSpace(folder))
-            throw new InvalidOperationException("Lege zuerst einen Ordner an, bevor du eine Datei hinzufügst.");
 
         Directory.CreateDirectory(FilesDirectory);
         var id = Guid.NewGuid();
@@ -160,7 +157,7 @@ public static class LocalStore
         var kind = string.IsNullOrWhiteSpace(extension) ? "DATEI" : extension.TrimStart('.').ToUpperInvariant();
         var title = Path.GetFileNameWithoutExtension(sourcePath);
         if (string.IsNullOrWhiteSpace(title)) title = Path.GetFileName(sourcePath);
-        return new FileItem(id, folder, title, kind, info.Length, DateTime.Now, storedName);
+        return new FileItem(id, title, kind, info.Length, DateTime.Now, storedName);
     }
 
     public static string GetStoredFilePath(string storedFileName)
@@ -193,7 +190,6 @@ public static class LocalStore
             AnimationsEnabled = AppState.AnimationsEnabled,
             HintsEnabled = AppState.HintsEnabled,
             WeekStart = AppState.WeekStart.ToString(),
-            CurrentFolder = AppState.CurrentFolder,
             SettingsCategory = AppState.SettingsCategory.ToString(),
             WorkspaceName = AppState.WorkspaceName,
             StartOnToday = AppState.StartOnToday,
@@ -204,7 +200,6 @@ public static class LocalStore
         Tasks = LocalData.Tasks.ToList(),
         Notes = LocalData.Notes.ToList(),
         Projects = LocalData.Projects.ToList(),
-        Folders = LocalData.Folders.ToList(),
         Files = LocalData.Files.ToList()
     };
 
@@ -229,15 +224,8 @@ public static class LocalStore
         AppState.CalendarReminders = settings.CalendarReminders;
         AppState.CalendarHolidays = settings.CalendarHolidays;
         AppState.CurrentView = DemoView.Today;
-        AppState.CurrentFolder = settings.CurrentFolder ?? string.Empty;
 
         LocalData.ClearAll();
-
-        foreach (var folder in (snapshot.Folders ?? new List<string>())
-                     .Where(f => !string.IsNullOrWhiteSpace(f))
-                     .Select(f => f.Trim())
-                     .Distinct(StringComparer.OrdinalIgnoreCase))
-            LocalData.Folders.Add(folder);
 
         foreach (var ev in (snapshot.Events ?? new List<CalendarEvent>()).Where(e => e is not null).OrderBy(e => e.Start))
             LocalData.Events.Add(NormalizeEvent(ev));
@@ -253,25 +241,14 @@ public static class LocalStore
 
         foreach (var file in (snapshot.Files ?? new List<FileItem>()).Where(f => f is not null))
         {
-            var folder = string.IsNullOrWhiteSpace(file.Folder) ? "Allgemein" : file.Folder.Trim();
-            if (!LocalData.Folders.Contains(folder, StringComparer.OrdinalIgnoreCase))
-                LocalData.Folders.Add(folder);
             LocalData.Files.Add(file with
             {
                 Id = file.Id == Guid.Empty ? Guid.NewGuid() : file.Id,
-                Folder = folder,
                 Title = string.IsNullOrWhiteSpace(file.Title) ? "Ohne Titel" : file.Title,
                 Kind = string.IsNullOrWhiteSpace(file.Kind) ? "DATEI" : file.Kind,
                 StoredFileName = file.StoredFileName ?? string.Empty
             });
         }
-
-        if (string.IsNullOrWhiteSpace(AppState.CurrentFolder) ||
-            !LocalData.Folders.Contains(AppState.CurrentFolder, StringComparer.OrdinalIgnoreCase))
-            AppState.CurrentFolder = LocalData.Folders.FirstOrDefault() ?? string.Empty;
-        else
-            AppState.CurrentFolder = LocalData.Folders.First(f =>
-                f.Equals(AppState.CurrentFolder, StringComparison.OrdinalIgnoreCase));
     }
 
     private static CalendarEvent NormalizeEvent(CalendarEvent ev) => ev with
@@ -370,7 +347,6 @@ public static class LocalStore
         public List<TaskItem>? Tasks { get; set; } = new();
         public List<NoteItem>? Notes { get; set; } = new();
         public List<ProjectItem>? Projects { get; set; } = new();
-        public List<string>? Folders { get; set; } = new();
         public List<FileItem>? Files { get; set; } = new();
 
         public static WorkspaceSnapshot CreateFresh() => new();
@@ -382,7 +358,6 @@ public static class LocalStore
         public bool AnimationsEnabled { get; set; } = true;
         public bool HintsEnabled { get; set; } = true;
         public string? WeekStart { get; set; } = nameof(DayOfWeek.Monday);
-        public string? CurrentFolder { get; set; }
         public string? SettingsCategory { get; set; } = "Appearance";
         public string? WorkspaceName { get; set; } = "Mein Klar";
         public bool StartOnToday { get; set; } = true;

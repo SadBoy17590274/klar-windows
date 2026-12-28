@@ -108,7 +108,6 @@ public sealed record ProjectItem(
 
 public sealed record FileItem(
     Guid Id,
-    string Folder,
     string Title,
     string Kind,
     long SizeBytes,
@@ -152,8 +151,7 @@ public sealed record SearchItem(
     string Title,
     string Subtitle,
     DemoView TargetView,
-    string IconKey,
-    string? Folder = null);
+    string IconKey);
 
 public sealed class TodayViewModel
 {
@@ -201,7 +199,6 @@ public static class LocalData
 {
     public static DateTime Today => DateTime.Today;
 
-    public static ObservableCollection<string> Folders { get; } = new();
     public static ObservableCollection<CalendarEvent> Events { get; } = new();
     public static ObservableCollection<TaskItem> Tasks { get; } = new();
     public static ObservableCollection<NoteItem> Notes { get; } = new();
@@ -216,9 +213,6 @@ public static class LocalData
 
     public static IReadOnlyList<TaskItem> OpenTasks =>
         Tasks.Where(t => !t.IsDone).ToList();
-
-    public static IReadOnlyList<FileItem> FilesForFolder(string folder) =>
-        Files.Where(f => string.Equals(f.Folder, folder, StringComparison.OrdinalIgnoreCase)).ToList();
 
     public static TodayViewModel CreateTodayViewModel() => new()
     {
@@ -264,8 +258,8 @@ public static class LocalData
 
         foreach (var f in Files)
         {
-            if (Match(f.Title) || Match(f.Kind) || Match(f.Folder))
-                results.Add(new SearchItem("Datei", f.Title, $"{f.Folder} · {f.Kind} · {f.Size}", DemoView.Files, "IcoFile", f.Folder));
+            if (Match(f.Title) || Match(f.Kind))
+                results.Add(new SearchItem("Datei", f.Title, $"{f.Kind} · {f.Size}", DemoView.Files, "IcoFile"));
         }
 
         return results.Take(8);
@@ -278,6 +272,5 @@ public static class LocalData
         Notes.Clear();
         Projects.Clear();
         Files.Clear();
-        Folders.Clear();
     }
 }

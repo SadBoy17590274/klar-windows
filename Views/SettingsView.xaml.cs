@@ -48,7 +48,6 @@ public partial class SettingsView : UserControl
         EventsCountText.Text = LocalData.Events.Count.ToString();
         ProjectsCountText.Text = LocalData.Projects.Count.ToString();
         FilesCountText.Text = LocalData.Files.Count.ToString();
-        FoldersCountText.Text = LocalData.Folders.Count.ToString();
     }
 
     public void ShowCategory(SettingsCategory category, bool animate = true)

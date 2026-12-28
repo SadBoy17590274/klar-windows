@@ -43,14 +43,6 @@ public partial class MainWindow : Window
         public FrameworkElement? CounterHost { get; init; }
     }
 
-    private sealed class FolderEntry
-    {
-        public required string Folder { get; init; }
-        public required Button Button { get; init; }
-        public required IconView Icon { get; init; }
-        public required TextBlock Label { get; init; }
-    }
-
     private sealed class SettingsEntry
     {
         public required SettingsCategory Category { get; init; }
@@ -60,7 +52,6 @@ public partial class MainWindow : Window
     }
 
     private readonly List<NavEntry> _navEntries = new();
-    private readonly List<FolderEntry> _folderEntries = new();
     private readonly List<SettingsEntry> _settingsEntries = new();
     private bool _windowLoaded;
     private bool _inSettings;
@@ -108,7 +99,6 @@ public partial class MainWindow : Window
             new SettingsEntry { Category = SettingsCategory.Data, Button = SettingsDataButton, Icon = SettingsDataIcon, Label = SettingsDataLabel }
         });
 
-        BuildFolderEntries();
         Loaded += MainWindow_Loaded;
         SizeChanged += MainWindow_SizeChanged;
         LocalData.Tasks.CollectionChanged += Tasks_CollectionChanged;
@@ -637,7 +627,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// Wechselt zwischen der breiten und der kompakten Seitenleiste. Die
-    /// kompakte Variante zeigt nur Icons; Ordner und Zähler bleiben erhalten,
+    /// kompakte Variante zeigt nur Icons; Zähler bleiben erhalten,
     /// werden aber ausgeblendet.
     /// </summary>
     private void ApplySidebarAppearance(bool compact)
@@ -657,7 +647,6 @@ public partial class MainWindow : Window
             entry.Button.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
         }
 
-        FilesSection.Visibility = visible;
         StorageBadge.Visibility = visible;
         SettingsLabel.Visibility = visible;
         SettingsButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
@@ -690,73 +679,6 @@ public partial class MainWindow : Window
         }
     }
 
-    private void BuildFolderEntries()
-    {
-        FolderList.Children.Clear();
-        _folderEntries.Clear();
-        var folderIcon = (Geometry)FindResource("IcoFolder");
-        var chevron = (Geometry)FindResource("IcoChevronRight");
-        var textFont = (FontFamily)FindResource("TextFont");
-        var style = (Style)FindResource("FolderButtonStyle");
-
-        if (LocalData.Folders.Count == 0)
-        {
-            FolderList.Children.Add(new TextBlock
-            {
-                Text = "Noch keine Ordner. Lege mit dem Plus daneben deinen ersten Ordner an.",
-                Style = (Style)FindResource("SmallTextStyle"),
-                TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(11, 8, 11, 10)
-            });
-            return;
-        }
-
-        foreach (var folder in LocalData.Folders)
-        {
-            var icon = new IconView
-            {
-                Data = folderIcon, Width = 18, Height = 18,
-                HorizontalAlignment = HorizontalAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            icon.SetResourceReference(Control.ForegroundProperty, "TextSecondaryBrush");
-
-            var label = new TextBlock
-            {
-                Text = folder, FontFamily = textFont, FontSize = 12.5, FontWeight = FontWeights.Medium,
-                VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis
-            };
-            label.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
-
-            var arrow = new IconView
-            {
-                Data = chevron, Width = 12, Height = 12,
-                HorizontalAlignment = HorizontalAlignment.Right,
-                VerticalAlignment = VerticalAlignment.Center, Opacity = 0.55
-            };
-            arrow.SetResourceReference(Control.ForegroundProperty, "TextTertiaryBrush");
-
-            var grid = new Grid();
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            grid.Children.Add(icon);
-            Grid.SetColumn(label, 1);
-            grid.Children.Add(label);
-            Grid.SetColumn(arrow, 2);
-            grid.Children.Add(arrow);
-
-            var button = new Button
-            {
-                Style = style, Content = grid, Tag = folder, Height = 38
-            };
-            AutomationProperties.SetName(button, $"Ordner {folder}");
-            button.Click += Folder_Click;
-            FolderList.Children.Add(button);
-            _folderEntries.Add(new FolderEntry { Folder = folder, Button = button, Icon = icon, Label = label });
-        }
-    }
-
     private void SetNavEntryActive(NavEntry entry, bool active)
     {
         if (active)
@@ -775,38 +697,13 @@ public partial class MainWindow : Window
         }
     }
 
-    private void SetFolderEntriesState(bool foldersActive)
-    {
-        var accent = (Brush)FindResource("AccentBrush");
-        foreach (var entry in _folderEntries)
-        {
-            var active = foldersActive && entry.Folder == AppState.CurrentFolder;
-            if (active)
-            {
-                entry.Icon.Foreground = accent;
-                entry.Label.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
-                entry.Label.FontWeight = FontWeights.SemiBold;
-                entry.Button.SetResourceReference(Control.BackgroundProperty, "SelectedBgBrush");
-            }
-            else
-            {
-                entry.Icon.SetResourceReference(Control.ForegroundProperty, "TextSecondaryBrush");
-                entry.Label.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
-                entry.Label.FontWeight = FontWeights.Medium;
-                entry.Button.Background = Brushes.Transparent;
-            }
-        }
-    }
-
     private void UpdateNavSelection(DemoView view, bool animateIndicator)
     {
-        var isFiles = view == DemoView.Files;
         var isSettings = view == DemoView.Settings;
         foreach (var entry in _navEntries)
         {
             SetNavEntryActive(entry, !isSettings && entry.View == view);
         }
-        SetFolderEntriesState(isFiles);
         SetTopActionActive(SettingsButton, SettingsGearIcon, SettingsLabel, isSettings);
         MainSidebarContent.Visibility = isSettings ? Visibility.Collapsed : Visibility.Visible;
         SettingsSidebarContent.Visibility = isSettings ? Visibility.Visible : Visibility.Collapsed;
@@ -845,69 +742,8 @@ public partial class MainWindow : Window
             Navigate(view);
     }
 
-    private void Folder_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is Button { Tag: string folder })
-            Navigate(DemoView.Files, folder);
-    }
-
-    private void AddFolder_Click(object sender, RoutedEventArgs e)
-    {
-        OpenAddFolderDialog();
-    }
-
-    private void OpenAddFolderDialog()
-    {
-        if (_dialogOpen) return;
-        var nameBox = NewTextBox(string.Empty);
-        var body = new StackPanel();
-        body.Children.Add(Field("NAME DES ORDNERS", nameBox, 10));
-        body.Children.Add(new TextBlock
-        {
-            Text = "Der Ordner erscheint in der Seitenleiste unter „Dateien“. Seine Dateien bleiben ausschließlich auf diesem Gerät.",
-            Style = (Style)FindResource("SmallTextStyle"),
-            TextWrapping = TextWrapping.Wrap
-        });
-        var buttons = new List<Button>
-        {
-            DialogButton("Abbrechen", false, CloseDialog),
-            DialogButton("Ordner anlegen", true, () =>
-            {
-                var name = nameBox.Text.Trim();
-                if (name.Length == 0)
-                {
-                    ShowToast("Bitte gib einen Namen für den Ordner ein.");
-                    nameBox.Focus();
-                    return;
-                }
-                if (LocalData.Folders.Contains(name, StringComparer.OrdinalIgnoreCase))
-                {
-                    ShowToast($"Der Ordner „{name}“ existiert bereits.");
-                    nameBox.Focus();
-                    return;
-                }
-
-                LocalData.Folders.Add(name);
-                var saved = LocalStore.Save();
-                CloseDialog();
-                BuildFolderEntries();
-                if (AppState.CurrentView == DemoView.Files)
-                    Navigate(DemoView.Files, name);
-                ShowToast(saved ? $"Ordner „{name}“ wurde angelegt." : "Der Ordner konnte nicht gespeichert werden.");
-            })
-        };
-        ShowDialog("NEUER ORDNER", "Wie soll er heißen?", body, "Wird automatisch lokal gespeichert", buttons);
-    }
-
     public void AddFileFromDisk()
     {
-        if (string.IsNullOrWhiteSpace(AppState.CurrentFolder) ||
-            !LocalData.Folders.Contains(AppState.CurrentFolder, StringComparer.OrdinalIgnoreCase))
-        {
-            ShowToast("Lege zuerst in der Seitenleiste unter „Dateien“ einen Ordner an.");
-            return;
-        }
-
         var picker = new OpenFileDialog
         {
             Title = "Datei zu Klar hinzufügen",
@@ -919,7 +755,7 @@ public partial class MainWindow : Window
 
         try
         {
-            var item = LocalStore.ImportFile(picker.FileName, AppState.CurrentFolder);
+            var item = LocalStore.ImportFile(picker.FileName);
             LocalData.Files.Add(item);
             var saved = LocalStore.Save();
             RefreshCurrentView();
@@ -962,7 +798,7 @@ public partial class MainWindow : Window
     //  Navigation und View-Wechsel
     // ==================================================================
 
-    private void Navigate(DemoView view, string? folder = null, bool animate = true, bool animateIndicator = true)
+    private void Navigate(DemoView view, bool animate = true, bool animateIndicator = true)
     {
         if (view == DemoView.Settings)
         {
@@ -971,16 +807,6 @@ public partial class MainWindow : Window
         }
 
         _inSettings = false;
-        if (view == DemoView.Files)
-        {
-            var chosen = folder ?? AppState.CurrentFolder;
-            if (!LocalData.Folders.Contains(chosen, StringComparer.OrdinalIgnoreCase))
-                chosen = LocalData.Folders.FirstOrDefault() ?? string.Empty;
-            else
-                chosen = LocalData.Folders.First(f => f.Equals(chosen, StringComparison.OrdinalIgnoreCase));
-            AppState.CurrentFolder = chosen;
-        }
-
         CloseSearch(true);
         AppState.CurrentView = view;
         _currentView = view switch
@@ -990,7 +816,7 @@ public partial class MainWindow : Window
             DemoView.Notes => new NotesView(),
             DemoView.Tasks => new TasksView(),
             DemoView.Projects => new ProjectsView(),
-            DemoView.Files => new FilesView(AppState.CurrentFolder),
+            DemoView.Files => new FilesView(),
             _ => new TodayView()
         };
         ViewHost.Content = _currentView;
@@ -1187,7 +1013,7 @@ public partial class MainWindow : Window
         if (!_inSettings) return;
         _inSettings = false;
         var target = _returnView == DemoView.Settings ? DemoView.Today : _returnView;
-        Navigate(target, target == DemoView.Files ? AppState.CurrentFolder : null);
+        Navigate(target);
     }
 
     // ==================================================================
@@ -1357,7 +1183,7 @@ public partial class MainWindow : Window
     private void ActivateSearchItem(SearchItem item)
     {
         CloseSearch(true);
-        Navigate(item.TargetView, item.TargetView == DemoView.Files ? item.Folder : null);
+        Navigate(item.TargetView);
     }
 
     private void Window_PreviewMouseDown(object sender, MouseButtonEventArgs e)
@@ -1822,7 +1648,7 @@ public partial class MainWindow : Window
         var body = new StackPanel();
         body.Children.Add(new TextBlock
         {
-            Text = "Alle Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen werden dauerhaft von diesem Gerät gelöscht. Danach beginnst du wieder mit der Willkommensführung.",
+            Text = "Alle Notizen, Termine, Aufgaben, Projekte, Dateien und Einstellungen werden dauerhaft von diesem Gerät gelöscht. Danach beginnst du wieder mit der Willkommensführung.",
             Style = (Style)FindResource("BodyTextStyle"),
             Margin = new Thickness(0, 0, 0, 14)
         });
@@ -1857,7 +1683,6 @@ public partial class MainWindow : Window
         _inSettings = false;
         _currentView = null;
         ViewHost.Content = null;
-        BuildFolderEntries();
         UpdateSidebarCounts();
         ShowOnboarding();
     }

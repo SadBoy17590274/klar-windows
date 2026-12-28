@@ -463,13 +463,6 @@
         </Setter>
     </Style>
 
-    <Style x:Key="FolderButtonStyle" TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
-        <Setter Property="Height" Value="38"/>
-        <Setter Property="FontSize" Value="12.5"/>
-        <Setter Property="Padding" Value="10,0"/>
-        <Setter Property="Margin" Value="0,1"/>
-    </Style>
-
     <!-- Hauptnavigation in der linken Seitenleiste. -->
     <Style x:Key="SidebarNavButtonStyle" TargetType="Button" BasedOn="{StaticResource NavButtonStyle}">
         <Setter Property="Height" Value="44"/>

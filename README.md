@@ -1,17 +1,17 @@
-# Klar 1.7.5 – Windows-App
+# Klar 1.8.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; oben im Hauptfenster stehen nur die zentrale Suche und die Hauptaktion. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
 > **Bestehende Installation aktualisieren:** Wer Klar bereits installiert hat, muss nichts neu herunterladen oder neu installieren. Klar findet das neue Release automatisch beim Start oder über **Einstellungen → Allgemein → Nach Updates suchen** und installiert es nach Klick auf **„Jetzt aktualisieren“**.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/Klar-Setup-1.7.5-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/Klar-Portable-1.7.5-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.8.0/Klar-Setup-1.8.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.8.0/Klar-Portable-1.8.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.8.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.7.5](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.7.5) den Installer **`Klar-Setup-1.7.5-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.8.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.8.0) den Installer **`Klar-Setup-1.8.0-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -19,15 +19,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/Klar-Portable-1.7.5-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.8.0/Klar-Portable-1.8.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.8.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.7.5-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.7.5-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.8.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.8.0-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -61,7 +61,7 @@ Die Führung wird mit **Weiter**, **Zurück** und am Ende **Los geht's** durchge
 
 Der gesamte Arbeitsraum wird als JSON-Datei unter `%LOCALAPPDATA%\Klar\Daten\klar.json` gespeichert. Importierte Dateien liegen unter `%LOCALAPPDATA%\Klar\Daten\Dateien`. Klar schreibt bei jeder Änderung sofort lokal; es gibt keine Cloud und kein Konto.
 
-- **Automatisch gespeichert:** Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner sowie Einstellungen bleiben nach dem Schließen und erneuten Öffnen erhalten.
+- **Automatisch gespeichert:** Notizen, Termine, Aufgaben, Projekte, Dateien sowie Einstellungen bleiben nach dem Schließen und erneuten Öffnen erhalten.
 - **Sicherung:** Vor jedem Speichern wird die vorherige Fassung als `klar.json.bak` abgelegt. Ist die Hauptdatei beschädigt, lädt Klar die Sicherung und bewahrt die beschädigte Datei zur Untersuchung auf.
 - **Zurücksetzen:** Unter **Einstellungen → Daten → Daten zurücksetzen** werden alle Einträge, importierten Dateien und Einstellungen endgültig gelöscht. Danach startet die Willkommensführung erneut.
 
@@ -78,16 +78,16 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 | Bereich | Vorhandener Funktionsumfang |
 |---|---|
 | **Willkommensführung** | Vier klickbare Schritte beim ersten Start und nach jedem Reset; der Abschluss wird gespeichert. |
-| **Linke Seitenleiste** | Feste Navigation mit sechs Bereichen (Heute, Kalender, Notizen, Aufgaben, Projekte, Dateien) und weißen Zählern. Ordner und Einstellungen liegen ebenfalls in der Seitenleiste. Beim Öffnen der Einstellungen wird die normale App-Navigation vollständig ausgeblendet und durch die vier Einstellungsbereiche ersetzt. Über den Pfeil oder automatisch bei schmalen Fenstern klappt sie auf eine kompakte Icon-Leiste ein. Der frühere Marken-Header ist entfernt; die Navigation beginnt direkt oben. |
+| **Linke Seitenleiste** | Feste Navigation mit sechs Bereichen (Heute, Kalender, Notizen, Aufgaben, Projekte, Dateien) und weißen Zählern. Einstellungen liegen ebenfalls in der Seitenleiste. Beim Öffnen der Einstellungen wird die normale App-Navigation vollständig ausgeblendet und durch die vier Einstellungsbereiche ersetzt. Über den Pfeil oder automatisch bei schmalen Fenstern klappt sie auf eine kompakte Icon-Leiste ein. Der frühere Marken-Header ist entfernt; die Navigation beginnt direkt oben. |
 | **Obere Aktionen** | Die breite obere Leiste ist entfernt. Im Hauptfenster bleiben oben nur die mittig zentrierte Suche und rechts die kontrastreiche Hauptaktion, die ihren Eintragstyp an den aktiven Bereich anpasst (Eintrag, Termin, Notiz, Aufgabe, Projekt oder Datei). Für die Fensterknöpfe bleibt oben rechts ausreichend Platz. |
 | **Heute** | Titel mit aktuellem Datum, kompakte Tagesübersicht (Termine, offene Aufgaben, angepinnte Notizen) und darunter die Karten für nächsten Termin, Tagesablauf, fällige Aufgaben und angepinnte Notizen. Aufgaben lassen sich abhaken; Fortschritt und Zähler reagieren. Auf kleineren Fenstern bleibt der Bereich scrollbar, und leere Bereiche zeigen Hinweise zum Einstieg. |
 | **Kalender** | Monatsansicht mit den gespeicherten Terminen, Tagesauswahl, Vor-/Zurückblättern, „Heute“ und Wochenbeginn Montag/Sonntag. Termine lassen sich anlegen, bearbeiten und löschen. |
 | **Notizen** | Notizen anlegen, bearbeiten und löschen; angepinnte Notizen erscheinen auch unter „Heute“. |
 | **Aufgaben** | Aufgaben anlegen, abhaken und löschen; Fortschrittsanzeige und Zähler in der Seitenleiste reagieren und der Status bleibt gespeichert. |
 | **Projekte** | Projekte mit Status, Beschreibung, Fortschritt, Horizont und nächstem Schritt anlegen, bearbeiten und löschen. |
-| **Dateien** | Eigene Ordner anlegen, Dateien per Dateiauswahl hinzufügen und mit dem Standardprogramm öffnen. Klar kopiert importierte Dateien in den lokalen Datenordner; die Sammlung bleibt erhalten. |
+| **Dateien** | Eine flache Dateiliste ohne Ordnerverwaltung. Über „Datei“ oben rechts öffnet sich der Datei-Manager von Windows; die ausgewählte Datei wird in den lokalen Datenordner kopiert und kann anschließend mit dem Standardprogramm geöffnet werden. Dateien aus älteren Versionen bleiben erhalten und erscheinen ebenfalls in der gemeinsamen Liste. |
 | **Suche** | Die Suchleiste sitzt mittig oben im Hauptfenster und durchsucht die lokal gespeicherten Termine, Notizen, Aufgaben, Projekte und Dateien. Ergebnisse erscheinen direkt darunter; `Strg + F` fokussiert die Suche, ein Klick außerhalb oder `Esc` schließt sie. |
-| **Einstellungen** | Im Einstellungsmodus zeigt die linke Seitenleiste ausschließlich Darstellung, Allgemein, Kalender und Daten als Hauptnavigation. Die normale App-Navigation und die Ordnerliste sind dann ausgeblendet. „Zurück zum Arbeitsraum“ steht unten in der Seitenleiste; auch `Esc` führt zurück. |
+| **Einstellungen** | Im Einstellungsmodus zeigt die linke Seitenleiste ausschließlich Darstellung, Allgemein, Kalender und Daten als Hauptnavigation. Die normale App-Navigation ist dann ausgeblendet. „Zurück zum Arbeitsraum“ steht unten in der Seitenleiste; auch `Esc` führt zurück. |
 | **Darstellung** | Hell/Dunkel, Animationen, Hinweise und Wochenbeginn werden auf die ganze App angewandt und gespeichert. |
 | **Daten** | Live-Übersicht über die gespeicherten Einträge und „Daten zurücksetzen“ mit Bestätigung; löscht Arbeitsraum, importierte Dateien und Einstellungen und startet die Willkommensführung neu. |
 | **Updates** | Prüft beim Start und auf Wunsch auf GitHub nach einer neuen Version. Nach Bestätigung wird der Installer geladen, per SHA-256 geprüft und installiert; danach startet Klar neu. |
@@ -104,7 +104,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 ## Galerie
 
-> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.7.5 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.8.0 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
 
 ### Dunkelmodus
 
@@ -150,7 +150,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 | Pfad | Inhalt |
 |---|---|
-| `MainWindow.xaml` / `.cs` | Fensterrahmen mit Windows-Schaltflächen oben rechts, einklappbare Seitenleiste mit eigenständigem Einstellungsmodus, zentrale Suche und kontextabhängige Hauptaktion, Ordnerliste, Dialoge, Animationen, Navigation |
+| `MainWindow.xaml` / `.cs` | Fensterrahmen mit Windows-Schaltflächen oben rechts, einklappbare Seitenleiste mit eigenständigem Einstellungsmodus, zentrale Suche und kontextabhängige Hauptaktion, Dateidialog, Dialoge, Animationen, Navigation |
 | `Views/` | Heute, Kalender, Notizen, Aufgaben, Projekte, Dateien, Einstellungen |
 | `Controls/` | Wiederverwendbare Karten, PageHeader, IconView, ToggleSwitch, Motion-Helfer |
 | `Styles/` | Theme-Farben, Icon-Pfade, Button-/Karten-/Eingabestile |
@@ -166,7 +166,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 - **Lokal statt Cloud:** Es gibt keine Synchronisierung, kein Konto und keinen Export in andere Cloud-Dienste. Ein Backup des Arbeitsraums ist die Kopie des Ordners `%LOCALAPPDATA%\Klar\Daten`.
 - **Erinnerungen und Feiertage:** Die Schalter werden gespeichert; aktive Windows-Benachrichtigungen und eine Feiertagsmarkierung im Kalender folgen in einer späteren Version.
-- **Dateien:** Importierte Dateien sind lokale Kopien. Öffnen und Bearbeiten übernimmt das Standardprogramm von Windows; Klar selbst verändert den Dateiinhalt nicht. Einzelne Dateien oder Ordner lassen sich derzeit nicht in Klar löschen – dafür dient der vollständige Reset.
+- **Dateien:** Importierte Dateien sind lokale Kopien. Öffnen und Bearbeiten übernimmt das Standardprogramm von Windows; Klar selbst verändert den Dateiinhalt nicht. Es gibt keine Ordnerverwaltung; einzelne Dateien lassen sich derzeit nicht in Klar löschen – dafür dient der vollständige Reset.
 - **Deinstallation:** Die Deinstallation entfernt die App. Der Datenordner unter `%LOCALAPPDATA%\Klar` bleibt standardmäßig erhalten und kann über „Daten zurücksetzen“ oder manuell gelöscht werden.
 - **Keine Code-Signatur:** Die Pakete sind nicht signiert; beim manuellen Erst-Download kann Windows SmartScreen warnen. Automatische Updates werden per SHA-256 geprüft.
 

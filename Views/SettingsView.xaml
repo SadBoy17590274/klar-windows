@@ -556,14 +556,6 @@
                                     <TextBlock Text="Dateien" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16"
-                                    Padding="15,12,12,10">
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="FoldersCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
-                                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Ordner" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
-                                </StackPanel>
-                            </Border>
                         </UniformGrid>
                     </Grid>
                 </Border>
@@ -612,7 +604,7 @@
                             <TextBlock Text="Neu anfangen" Style="{StaticResource SectionTitleTextStyle}" FontSize="22"/>
                             <TextBlock Style="{StaticResource BodyTextStyle}" Margin="0,7,0,0" MaxWidth="660"
                                        HorizontalAlignment="Left"
-                                       Text="Löscht Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen endgültig. Danach beginnt Klar wieder mit der Willkommensführung."/>
+                                       Text="Löscht Notizen, Termine, Aufgaben, Projekte, Dateien und Einstellungen endgültig. Danach beginnt Klar wieder mit der Willkommensführung."/>
                         </StackPanel>
                         <Button Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Click="Reset_Click"
                                 AutomationProperties.Name="Daten zurücksetzen">

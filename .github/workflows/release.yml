@@ -215,15 +215,17 @@ jobs:
 
             **Aufgeräumte Dialoge:** In den Dialogen für Termine, Notizen, Aufgaben und Projekte erscheint nur noch die jeweilige Kennzeichnung wie „NEUER TERMIN“, „NEUE NOTIZ“, „NEUE AUFGABE“ oder „NEUES PROJEKT“. Die früheren großen Zusatzüberschriften wie „Was steht an?“ entfallen sowohl beim Anlegen als auch beim Bearbeiten.
 
-            **Ruhige Plus-Schaltflächen:** Das Plus-Symbol der Hauptaktion und der Ordner-Schaltfläche bleibt beim Darüberfahren mit der Maus stehen. Die frühere Hover-Drehung ist vollständig entfernt; Klickfunktion und Beschriftung bleiben unverändert.
+            **Ruhige Plus-Schaltflächen:** Das Plus-Symbol der Hauptaktion bleibt beim Darüberfahren mit der Maus stehen. Die frühere Hover-Drehung ist vollständig entfernt; Klickfunktion und Beschriftung bleiben unverändert.
 
-            **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Ordnern und Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
+            **Dateien ohne Ordner:** Die Ordnerverwaltung und die Ordnerliste in der Seitenleiste sind entfernt. „Datei“ öffnet direkt den Datei-Manager von Windows; die ausgewählte Datei wird lokal gespeichert und erscheint in einer gemeinsamen, flachen Dateiliste. Dateien aus älteren Versionen bleiben erhalten und werden automatisch in diese Liste übernommen.
+
+            **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
 
             **Synchrones Taskleisten-Icon:** Klar verwendet die feste AppUserModelID `SadBoy17590274.Klar.Desktop`, und die vom Installer erzeugten Startmenü- und Desktop-Verknüpfungen nutzen dieselbe ID sowie das weiße K-Icon der EXE. Windows kann ältere Taskleisten-Icons zwischenspeichern: In diesem Fall Klar schließen, das alte Symbol lösen und neu anheften oder den Explorer neu starten; alternativ hilft `ie4uinit.exe -show`.
 
             **Automatische Updates:** Klar prüft beim Start und unter „Einstellungen“ → „Nach Updates suchen“ auf GitHub nach einer neuen Version. Nach „Jetzt aktualisieren“ wird der Installer automatisch geladen, per SHA-256 geprüft und ohne manuelles Neuinstallieren ausgeführt; danach startet Klar neu. Deine lokalen Daten bleiben erhalten.
 
-            **Willkommensführung & lokale Daten:** Beim ersten Start (und nach einem Reset) führt Klar in vier klickbaren Schritten durch die App. Notizen, Termine, Aufgaben, Projekte, Dateien, Ordner und Einstellungen werden automatisch lokal unter `%LOCALAPPDATA%\Klar\Daten` gespeichert und bleiben nach dem Neustart erhalten.
+            **Willkommensführung & lokale Daten:** Beim ersten Start (und nach einem Reset) führt Klar in vier klickbaren Schritten durch die App. Notizen, Termine, Aufgaben, Projekte, Dateien und Einstellungen werden automatisch lokal unter `%LOCALAPPDATA%\Klar\Daten` gespeichert und bleiben nach dem Neustart erhalten.
 
             - `Klar-Setup-${{ steps.version.outputs.version }}-win-x64.exe` – Installer für die Einzelplatz-Installation ohne Administratorrechte, mit Startmenü-Verknüpfung und optionaler Desktop-Verknüpfung
             - `Klar-Portable-${{ steps.version.outputs.version }}-win-x64.zip` – selbstständiges portables Paket

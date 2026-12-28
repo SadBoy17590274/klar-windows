@@ -166,7 +166,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <controls:IconView x:Name="NavFilesIcon" Data="{StaticResource IcoFolder}"
+                                <controls:IconView x:Name="NavFilesIcon" Data="{StaticResource IcoFile}"
                                                    Width="19" Height="19" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavFilesLabel" Grid.Column="1" Text="Dateien"
                                            VerticalAlignment="Center"/>
@@ -179,29 +179,6 @@
                             </Grid>
                         </Button>
                     </StackPanel>
-
-                    <!-- Ordner des Dateibereichs -->
-                    <Grid x:Name="FilesSection" Grid.Row="1" Margin="0,18,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-                        <Grid Grid.Row="0" Margin="10,0,4,7">
-                            <TextBlock Text="ORDNER" Style="{StaticResource EyebrowTextStyle}"
-                                       FontSize="9.5" VerticalAlignment="Center"/>
-                            <Button x:Name="AddFolderButton" Style="{StaticResource IconButtonStyle}"
-                                    Width="28" Height="28" HorizontalAlignment="Right" Click="AddFolder_Click"
-                                    ToolTip="Ordner hinzufügen"
-                                    AutomationProperties.Name="Ordner hinzufügen">
-                                <controls:IconView Data="{StaticResource IcoPlus}" Width="15" Height="15"
-                                                   Foreground="{DynamicResource AccentBrush}"/>
-                            </Button>
-                        </Grid>
-                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                                      HorizontalScrollBarVisibility="Disabled" Focusable="False">
-                            <StackPanel x:Name="FolderList"/>
-                        </ScrollViewer>
-                    </Grid>
 
                     <Border x:Name="StorageBadge" Grid.Row="2" Background="{DynamicResource ChipBgBrush}"
                             CornerRadius="12" Padding="10,7" Margin="0,10,0,8">

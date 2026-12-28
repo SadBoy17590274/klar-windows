@@ -10,8 +10,8 @@
 
         <controls:PageHeader x:Name="Header" Grid.Row="0"
                              Eyebrow="DEINE ABLAGE"
-                             Title="Persönlich"
-                             Subtitle="6 Dateien · übersichtlich an einem Ort."/>
+                             Title="Dateien"
+                             Subtitle="0 Dateien · lokal auf diesem Gerät gespeichert."/>
 
         <ItemsControl x:Name="FilesList" Grid.Row="1" Margin="-8" Focusable="False">
             <ItemsControl.ItemsPanel>
@@ -32,7 +32,7 @@
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
                     <Border Width="48" Height="48" CornerRadius="16" Background="{DynamicResource ChipBgBrush}"
                             HorizontalAlignment="Center">
-                        <controls:IconView Data="{StaticResource IcoFolder}" Width="23" Height="23"
+                        <controls:IconView Data="{StaticResource IcoFile}" Width="23" Height="23"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
