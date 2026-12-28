@@ -1,17 +1,17 @@
-# Klar 1.7.4 – Windows-App
+# Klar 1.7.5 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; oben im Hauptfenster stehen nur die zentrale Suche und die Hauptaktion. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
 > **Bestehende Installation aktualisieren:** Wer Klar bereits installiert hat, muss nichts neu herunterladen oder neu installieren. Klar findet das neue Release automatisch beim Start oder über **Einstellungen → Allgemein → Nach Updates suchen** und installiert es nach Klick auf **„Jetzt aktualisieren“**.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.4/Klar-Setup-1.7.4-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.4/Klar-Portable-1.7.4-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.4/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/Klar-Setup-1.7.5-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/Klar-Portable-1.7.5-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.7.4](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.7.4) den Installer **`Klar-Setup-1.7.4-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.7.5](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.7.5) den Installer **`Klar-Setup-1.7.5-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -19,15 +19,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.4/Klar-Portable-1.7.4-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/Klar-Portable-1.7.5-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.4/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.7.5/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.7.4-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.7.4-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.7.5-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.7.5-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -104,7 +104,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 ## Galerie
 
-> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.7.4 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.7.5 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
 
 ### Dunkelmodus
 

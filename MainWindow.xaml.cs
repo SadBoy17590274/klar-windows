@@ -1476,7 +1476,7 @@ public partial class MainWindow : Window
         }));
 
         ShowDialog(existing is null ? "NEUER TERMIN" : "TERMIN BEARBEITEN",
-            existing is null ? "Was steht an?" : "Termin anpassen",
+            string.Empty,
             body, "Wird automatisch lokal gespeichert", buttons);
     }
 
