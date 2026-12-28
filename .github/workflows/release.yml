@@ -213,6 +213,8 @@ jobs:
 
             **Flüssigere Animationen:** Gestaffelte Karten werden bereits während ihrer Verzögerung verborgen gehalten und blitzen nicht mehr auf. Suche, Dialoge und Toasts blenden tatsächlich ein und starten bei schnellen Wechseln vom sichtbaren Zwischenwert. Der Kalender beschleunigt beim Hinausblättern und gleitet mit EaseOut herein; gedrückte Buttons und der Toggle-Schalter kehren vollständig in ihre Ausgangslage zurück.
 
+            **Aufgeräumter Aufgaben-Dialog:** Beim Anlegen einer neuen Aufgabe zeigt der Dialog nur noch die Kennzeichnung „NEUE AUFGABE“; der bisherige Untertitel „Ein kleiner nächster Schritt“ entfällt. Beim Bearbeiten einer bestehenden Aufgabe bleibt „Aufgabe anpassen“ erhalten.
+
             **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Ordnern und Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
 
             **Synchrones Taskleisten-Icon:** Klar verwendet die feste AppUserModelID `SadBoy17590274.Klar.Desktop`, und die vom Installer erzeugten Startmenü- und Desktop-Verknüpfungen nutzen dieselbe ID sowie das weiße K-Icon der EXE. Windows kann ältere Taskleisten-Icons zwischenspeichern: In diesem Fall Klar schließen, das alte Symbol lösen und neu anheften oder den Explorer neu starten; alternativ hilft `ie4uinit.exe -show`.

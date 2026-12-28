@@ -1649,7 +1649,7 @@ public partial class MainWindow : Window
             })
         };
         ShowDialog(existing is null ? "NEUE AUFGABE" : "AUFGABE BEARBEITEN",
-            existing is null ? "Ein kleiner nächster Schritt" : "Aufgabe anpassen",
+            existing is null ? string.Empty : "Aufgabe anpassen",
             body, "Wird automatisch lokal gespeichert", buttons);
     }
 
@@ -2014,6 +2014,7 @@ public partial class MainWindow : Window
         DialogCloseButton.Visibility = dismissable ? Visibility.Visible : Visibility.Collapsed;
         DialogEyebrow.Text = eyebrow;
         DialogTitle.Text = title;
+        DialogTitle.Visibility = string.IsNullOrWhiteSpace(title) ? Visibility.Collapsed : Visibility.Visible;
         DialogHintText.Text = hint;
         DialogBody.Children.Clear();
         DialogBody.Children.Add(body);
