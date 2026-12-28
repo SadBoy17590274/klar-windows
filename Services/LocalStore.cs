@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using KlarPrototype.Models;
 
 namespace KlarPrototype.Services;
@@ -111,10 +112,10 @@ public static class LocalStore
             AppState.AnimationsEnabled = true;
             AppState.HintsEnabled = true;
             AppState.WeekStart = DayOfWeek.Monday;
-            AppState.CurrentView = DemoView.Today;
+            AppState.CurrentView = DemoView.Notes;
             AppState.SettingsCategory = SettingsCategory.Appearance;
             AppState.WorkspaceName = "Mein Klar";
-            AppState.StartOnToday = true;
+            AppState.StartOnNotes = true;
             AppState.CalendarReminders = true;
             AppState.CalendarHolidays = true;
             AppState.WindowPlacementSaved = false;
@@ -198,7 +199,7 @@ public static class LocalStore
             WeekStart = AppState.WeekStart.ToString(),
             SettingsCategory = AppState.SettingsCategory.ToString(),
             WorkspaceName = AppState.WorkspaceName,
-            StartOnToday = AppState.StartOnToday,
+            StartOnNotes = AppState.StartOnNotes,
             CalendarReminders = AppState.CalendarReminders,
             CalendarHolidays = AppState.CalendarHolidays,
             WindowPlacementSaved = AppState.WindowPlacementSaved,
@@ -232,7 +233,7 @@ public static class LocalStore
         AppState.WorkspaceName = string.IsNullOrWhiteSpace(settings.WorkspaceName)
             ? "Mein Klar"
             : settings.WorkspaceName;
-        AppState.StartOnToday = settings.StartOnToday;
+        AppState.StartOnNotes = settings.StartOnNotes ?? settings.StartOnToday ?? true;
         AppState.CalendarReminders = settings.CalendarReminders;
         AppState.CalendarHolidays = settings.CalendarHolidays;
         AppState.WindowPlacementSaved = settings.WindowPlacementSaved;
@@ -241,7 +242,7 @@ public static class LocalStore
         AppState.WindowTop = settings.WindowTop;
         AppState.WindowWidth = settings.WindowWidth;
         AppState.WindowHeight = settings.WindowHeight;
-        AppState.CurrentView = DemoView.Today;
+        AppState.CurrentView = DemoView.Notes;
 
         LocalData.ClearAll();
 
@@ -378,7 +379,10 @@ public static class LocalStore
         public string? WeekStart { get; set; } = nameof(DayOfWeek.Monday);
         public string? SettingsCategory { get; set; } = "Appearance";
         public string? WorkspaceName { get; set; } = "Mein Klar";
-        public bool StartOnToday { get; set; } = true;
+        public bool? StartOnNotes { get; set; }
+        [JsonPropertyName("StartOnToday")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? StartOnToday { get; set; }
         public bool CalendarReminders { get; set; } = true;
         public bool CalendarHolidays { get; set; } = true;
         public bool WindowPlacementSaved { get; set; }

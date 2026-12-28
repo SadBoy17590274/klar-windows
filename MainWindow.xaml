@@ -60,41 +60,6 @@
 
                     <!-- Vertikale Hauptnavigation -->
                     <StackPanel x:Name="SidebarNav" Grid.Row="0" Margin="0,6,0,0">
-                        <Button x:Name="NavToday" Style="{StaticResource SidebarNavButtonStyle}" Tag="Today"
-                                Click="Nav_Click" AutomationProperties.Name="Heute" ToolTip="Heute">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <controls:IconView x:Name="NavTodayIcon" Data="{StaticResource IcoToday}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="NavTodayLabel" Grid.Column="1" Text="Heute"
-                                           VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="#FFFFFF"
-                                        BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
-                                        CornerRadius="8" Padding="7,2" VerticalAlignment="Center">
-                                    <TextBlock x:Name="NavTodayCount" Text="0" FontSize="10.5"
-                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
-                                </Border>
-                            </Grid>
-                        </Button>
-
-                        <Button x:Name="NavCalendar" Style="{StaticResource SidebarNavButtonStyle}" Tag="Calendar"
-                                Click="Nav_Click" AutomationProperties.Name="Kalender" ToolTip="Kalender">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <controls:IconView x:Name="NavCalendarIcon" Data="{StaticResource IcoCalendar}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="NavCalendarLabel" Grid.Column="1" Text="Kalender"
-                                           VerticalAlignment="Center"/>
-                            </Grid>
-                        </Button>
-
                         <Button x:Name="NavNotes" Style="{StaticResource SidebarNavButtonStyle}" Tag="Notes"
                                 Click="Nav_Click" AutomationProperties.Name="Notizen" ToolTip="Notizen">
                             <Grid>
@@ -113,6 +78,20 @@
                                     <TextBlock x:Name="NavNotesCount" Text="0" FontSize="10.5"
                                                FontWeight="SemiBold" Foreground="#0B0B0B"/>
                                 </Border>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="NavCalendar" Style="{StaticResource SidebarNavButtonStyle}" Tag="Calendar"
+                                Click="Nav_Click" AutomationProperties.Name="Kalender" ToolTip="Kalender">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <controls:IconView x:Name="NavCalendarIcon" Data="{StaticResource IcoCalendar}"
+                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="NavCalendarLabel" Grid.Column="1" Text="Kalender"
+                                           VerticalAlignment="Center"/>
                             </Grid>
                         </Button>
 

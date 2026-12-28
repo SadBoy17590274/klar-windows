@@ -59,7 +59,7 @@ public partial class MainWindow : Window
     private bool _dialogOpen;
     private bool _dialogDismissable = true;
     private int _dialogVersion;
-    private DemoView _returnView = DemoView.Today;
+    private DemoView _returnView = DemoView.Notes;
     private UserControl? _currentView;
     private SettingsView? _settingsView;
     private CancellationTokenSource? _toastCts;
@@ -84,7 +84,6 @@ public partial class MainWindow : Window
 
         _navEntries.AddRange(new[]
         {
-            new NavEntry { View = DemoView.Today, Button = NavToday, Icon = NavTodayIcon, Label = NavTodayLabel, CounterHost = NavTodayCount.Parent as FrameworkElement },
             new NavEntry { View = DemoView.Calendar, Button = NavCalendar, Icon = NavCalendarIcon, Label = NavCalendarLabel },
             new NavEntry { View = DemoView.Notes, Button = NavNotes, Icon = NavNotesIcon, Label = NavNotesLabel, CounterHost = NavNotesCount.Parent as FrameworkElement },
             new NavEntry { View = DemoView.Tasks, Button = NavTasks, Icon = NavTasksIcon, Label = NavTasksLabel, CounterHost = NavTasksCount.Parent as FrameworkElement },
@@ -317,9 +316,9 @@ public partial class MainWindow : Window
             "Klar ist dein persönlicher Raum für Notizen, Termine, Aufgaben und Projekte. Ruhig, übersichtlich und ganz auf diesem Gerät.",
             new[]
             {
-                new OnboardingFeature("IcoToday", "Heute", "Dein Tag auf einen Blick"),
+                new OnboardingFeature("IcoNote", "Notizen", "Gedanken und Ideen festhalten"),
                 new OnboardingFeature("IcoCalendar", "Kalender", "Termine planen und sehen"),
-                new OnboardingFeature("IcoNote", "Notizen & Aufgaben", "Gedanken und Schritte festhalten"),
+                new OnboardingFeature("IcoTasks", "Aufgaben", "Schritte planen und abhaken"),
                 new OnboardingFeature("IcoProjects", "Projekte", "Ideen mit Richtung")
             }),
         new("SO GEHT'S", "In vier Klicks startklar.",
@@ -557,7 +556,7 @@ public partial class MainWindow : Window
     {
         RefreshWorkspaceBrand();
         UpdateSidebarCounts();
-        var startView = AppState.StartOnToday ? DemoView.Today : DemoView.Calendar;
+        var startView = AppState.StartOnNotes ? DemoView.Notes : DemoView.Calendar;
         Navigate(startView, animate: true, animateIndicator: false);
         if (!_loadWarningShown && LocalStore.LoadWarning is { Length: > 0 } warning)
         {
@@ -626,7 +625,6 @@ public partial class MainWindow : Window
 
     private void UpdateSidebarCounts()
     {
-        NavTodayCount.Text = (LocalData.EventsToday.Count + LocalData.TasksDueToday.Count).ToString();
         NavNotesCount.Text = LocalData.Notes.Count.ToString();
         NavTasksCount.Text = LocalData.OpenTasks.Count.ToString();
         NavProjectsCount.Text = LocalData.Projects.Count.ToString();
@@ -1051,7 +1049,7 @@ public partial class MainWindow : Window
     {
         if (_inSettings) return;
         _inSettings = true;
-        _returnView = AppState.CurrentView is DemoView.Settings ? DemoView.Today : AppState.CurrentView;
+        _returnView = AppState.CurrentView is DemoView.Settings ? DemoView.Notes : AppState.CurrentView;
         AppState.CurrentView = DemoView.Settings;
         CloseSearch(true);
         _settingsView ??= new SettingsView();
@@ -1071,7 +1069,7 @@ public partial class MainWindow : Window
     {
         if (!_inSettings) return;
         _inSettings = false;
-        var target = _returnView == DemoView.Settings ? DemoView.Today : _returnView;
+        var target = _returnView == DemoView.Settings ? DemoView.Notes : _returnView;
         Navigate(target);
     }
 
@@ -1381,7 +1379,7 @@ public partial class MainWindow : Window
         var titleBox = NewTextBox(existing?.Title ?? string.Empty);
         var contentBox = NewTextBox(existing?.Excerpt ?? string.Empty, multiline: true, height: 150);
         var tagBox = NewTextBox(existing?.Tag ?? "Persönlich");
-        var pinRow = CreateToggleRow("Auf der Heute-Seite anpinnen", existing?.Pinned ?? false, out var pinToggle);
+        var pinRow = CreateToggleRow("Oben in Notizen anpinnen", existing?.Pinned ?? false, out var pinToggle);
 
         var body = new StackPanel();
         body.Children.Add(Field("TITEL", titleBox, 14));
@@ -2449,11 +2447,11 @@ public partial class MainWindow : Window
         {
             DemoView? view = e.Key switch
             {
-                Key.D1 => DemoView.Today,
+                Key.D1 => DemoView.Notes,
                 Key.D2 => DemoView.Calendar,
-                Key.D3 => DemoView.Notes,
-                Key.D4 => DemoView.Tasks,
-                Key.D5 => DemoView.Projects,
+                Key.D3 => DemoView.Tasks,
+                Key.D4 => DemoView.Projects,
+                Key.D5 => DemoView.Files,
                 _ => null
             };
             if (view is not null)

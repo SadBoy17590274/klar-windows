@@ -97,8 +97,8 @@ public partial class SettingsView : UserControl
         AnimationSwitch.IsChecked = AppState.AnimationsEnabled;
         HintsSwitch.IsChecked = AppState.HintsEnabled;
         SyncWeekRadiosInternal();
-        StartTodayOption.IsChecked = AppState.StartOnToday;
-        StartCalendarOption.IsChecked = !AppState.StartOnToday;
+        StartNotesOption.IsChecked = AppState.StartOnNotes;
+        StartCalendarOption.IsChecked = !AppState.StartOnNotes;
         WorkspaceNameBox.Text = AppState.WorkspaceName;
         RemindersSwitch.IsChecked = AppState.CalendarReminders;
         HolidaysSwitch.IsChecked = AppState.CalendarHolidays;
@@ -177,12 +177,12 @@ public partial class SettingsView : UserControl
     private void StartView_Checked(object sender, RoutedEventArgs e)
     {
         if (_loading || sender is not FrameworkElement { Tag: string tag }) return;
-        var today = tag == "Today";
-        if (AppState.StartOnToday == today) return;
-        AppState.StartOnToday = today;
+        var startOnNotes = tag == "Notes";
+        if (AppState.StartOnNotes == startOnNotes) return;
+        AppState.StartOnNotes = startOnNotes;
         _loading = true;
-        StartTodayOption.IsChecked = today;
-        StartCalendarOption.IsChecked = !today;
+        StartNotesOption.IsChecked = startOnNotes;
+        StartCalendarOption.IsChecked = !startOnNotes;
         _loading = false;
         LocalStore.Save();
     }

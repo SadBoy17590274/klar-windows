@@ -11,7 +11,7 @@
         <controls:PageHeader Grid.Row="0"
                              Eyebrow="GEDANKEN &amp; IDEEN"
                              Title="Notizen"
-                             Subtitle="Alles, was bleiben darf. Angepinnte Notizen stehen dir auch unter „Heute“ zur Seite."/>
+                             Subtitle="Alles, was bleiben darf. Angepinnte Notizen stehen oben in deiner Liste."/>
 
         <ItemsControl Grid.Row="1" ItemsSource="{Binding}" Margin="-8" Focusable="False">
             <ItemsControl.ItemsPanel>

@@ -40,7 +40,7 @@ public sealed class LocalStoreTests : IDisposable
         Assert.Empty(LocalData.Files);
         Assert.Equal("Mein Klar", AppState.WorkspaceName);
         Assert.True(AppState.IsDark);
-        Assert.True(AppState.StartOnToday);
+        Assert.True(AppState.StartOnNotes);
         Assert.False(AppState.WindowPlacementSaved);
         Assert.True(AppState.WindowMaximized);
     }
@@ -82,7 +82,7 @@ public sealed class LocalStoreTests : IDisposable
         AppState.HintsEnabled = false;
         AppState.WeekStart = DayOfWeek.Sunday;
         AppState.WorkspaceName = "Testraum";
-        AppState.StartOnToday = false;
+        AppState.StartOnNotes = false;
         AppState.SettingsCategory = SettingsCategory.General;
         AppState.CalendarReminders = false;
         AppState.CalendarHolidays = false;
@@ -137,7 +137,7 @@ public sealed class LocalStoreTests : IDisposable
         Assert.False(AppState.HintsEnabled);
         Assert.Equal(DayOfWeek.Sunday, AppState.WeekStart);
         Assert.Equal("Testraum", AppState.WorkspaceName);
-        Assert.False(AppState.StartOnToday);
+        Assert.False(AppState.StartOnNotes);
         Assert.False(AppState.CalendarReminders);
         Assert.False(AppState.CalendarHolidays);
         Assert.Equal(SettingsCategory.General, AppState.SettingsCategory);
@@ -242,7 +242,7 @@ public sealed class LocalStoreTests : IDisposable
             {
               "SchemaVersion": 1,
               "OnboardingCompleted": true,
-              "Settings": { "IsDark": true, "CurrentFolder": "Arbeit" },
+              "Settings": { "IsDark": true, "CurrentFolder": "Arbeit", "StartOnToday": false },
               "Events": [],
               "Tasks": [],
               "Notes": [],
@@ -268,12 +268,15 @@ public sealed class LocalStoreTests : IDisposable
         Assert.Equal("Alte Datei", file.Title);
         Assert.Equal("PDF", file.Kind);
         Assert.Equal("gespeichert.pdf", file.StoredFileName);
+        Assert.False(AppState.StartOnNotes);
         Assert.True(LocalStore.Save());
 
         var saved = File.ReadAllText(LocalStore.DataFilePath);
         Assert.DoesNotContain("\"Folders\":", saved);
         Assert.DoesNotContain("\"Folder\":", saved);
         Assert.DoesNotContain("\"CurrentFolder\":", saved);
+        Assert.DoesNotContain("\"StartOnToday\":", saved);
+        Assert.Contains("\"StartOnNotes\": false", saved);
     }
 
     [Fact]

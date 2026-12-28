@@ -17,7 +17,10 @@ public partial class NotesView : UserControl
 
     public void Refresh()
     {
-        DataContext = LocalData.Notes;
+        DataContext = LocalData.Notes
+            .OrderByDescending(note => note.Pinned)
+            .ThenByDescending(note => note.Updated)
+            .ToList();
         EmptyState.Visibility = LocalData.Notes.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
