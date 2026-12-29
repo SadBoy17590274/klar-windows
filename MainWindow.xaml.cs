@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Shell;
 using System.Windows.Threading;
 using KlarPrototype.Controls;
 using KlarPrototype.Models;
@@ -81,6 +82,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         RestoreWindowPlacement();
+        UpdateWindowChromeCornerRadius();
 
         _navEntries.AddRange(new[]
         {
@@ -2384,6 +2386,7 @@ public partial class MainWindow : Window
 
     private void Window_StateChanged(object? sender, EventArgs e)
     {
+        UpdateWindowChromeCornerRadius();
         if (WindowState != WindowState.Minimized)
             _lastNonMinimizedWindowState = WindowState;
         if (MaximizeButton is null) return;
@@ -2393,6 +2396,21 @@ public partial class MainWindow : Window
         var action = maximized ? "Wiederherstellen" : "Maximieren";
         MaximizeButton.ToolTip = action;
         AutomationProperties.SetName(MaximizeButton, action);
+    }
+
+    /// <summary>
+    /// Das App-Fenster liegt im wiederhergestellten Zustand auf der 8-px-Overlay-Stufe.
+    /// Maximiert stoßen die Fensterkanten bündig an den Bildschirmrand und bleiben gerade (0 px).
+    /// </summary>
+    private void UpdateWindowChromeCornerRadius()
+    {
+        var chrome = WindowChrome.GetWindowChrome(this);
+        if (chrome is null) return;
+        var radius = WindowState == WindowState.Maximized
+            ? new CornerRadius(0)
+            : new CornerRadius(8);
+        if (chrome.CornerRadius != radius)
+            chrome.CornerRadius = radius;
     }
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)

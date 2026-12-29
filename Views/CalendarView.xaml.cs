@@ -132,7 +132,7 @@ public partial class CalendarView : UserControl
             {
                 Width = 28,
                 Height = 28,
-                CornerRadius = new CornerRadius(14),
+                CornerRadius = new CornerRadius(4),
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top
             };

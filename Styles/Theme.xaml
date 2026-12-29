@@ -34,13 +34,15 @@
     <DropShadowEffect x:Key="DialogShadowEffect" BlurRadius="50" ShadowDepth="18" Direction="270"
                       Opacity="0.48" Color="#000000" RenderingBias="Performance"/>
 
-    <!-- ControlCornerRadius: kompakte 4-px-Rundung für Bedienelemente und Karten. -->
+    <!-- ControlCornerRadius: 4-px-Rundung für Bedienelemente innerhalb von Containern
+         (Buttons, Eingabefelder, Badges, Listen-Backplates). -->
     <CornerRadius x:Key="ControlCornerRadiusValue">4</CornerRadius>
     <Style x:Key="ControlCornerRadius" TargetType="Border">
         <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadiusValue}"/>
     </Style>
 
-    <!-- OverlayCornerRadius: 8-px-Rundung für Suche, Dialoge, Toast und Onboarding. -->
+    <!-- OverlayCornerRadius: 8-px-Rundung für Top-Level-Container
+         (Karten, Dialoge, Flyouts, Overlays, Popups, Tooltips). -->
     <CornerRadius x:Key="OverlayCornerRadiusValue">8</CornerRadius>
     <Style x:Key="OverlayCornerRadius" TargetType="Border">
         <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadiusValue}"/>

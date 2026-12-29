@@ -27,7 +27,7 @@
         </ItemsControl>
 
         <Grid x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed">
-            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
+            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
                     <Border Width="48" Height="48" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"

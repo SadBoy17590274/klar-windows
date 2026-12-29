@@ -71,7 +71,7 @@
 
                     <Grid Margin="0,22,0,12">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="16" Height="3" CornerRadius="1.5" Background="{DynamicResource AccentBrush}"
+                            <Border Width="16" Height="3" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
                             <TextBlock Text="ANGEPINNT" Style="{StaticResource EyebrowTextStyle}"
                                        Margin="7,0,0,0" VerticalAlignment="Center"/>
@@ -95,7 +95,7 @@
                         </ItemsControl>
 
                         <Grid x:Name="PinnedEmptyState" Margin="8" Visibility="Collapsed">
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
                                     <Border Width="44" Height="44" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
