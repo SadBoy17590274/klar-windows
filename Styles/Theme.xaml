@@ -34,6 +34,12 @@
     <DropShadowEffect x:Key="DialogShadowEffect" BlurRadius="50" ShadowDepth="18" Direction="270"
                       Opacity="0.48" Color="#000000" RenderingBias="Performance"/>
 
+    <!-- Einheitliche Rundung für Overlays: Suche, Dialoge, Toast und Onboarding. -->
+    <CornerRadius x:Key="OverlayCornerRadiusValue">8</CornerRadius>
+    <Style x:Key="OverlayCornerRadius" TargetType="Border">
+        <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadiusValue}"/>
+    </Style>
+
     <!-- Kleine, wiederverwendbare Textstile -->
     <Style x:Key="EyebrowTextStyle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>

@@ -223,6 +223,8 @@ jobs:
 
             **Notizen statt Heute in der Sidebar:** Die Hauptnavigation beginnt jetzt mit „Notizen“; der frühere Eintrag „Heute“ ist aus der Seitenleiste entfernt. Notizen ist die standardmäßige Startansicht, alternativ kann in den Einstellungen der Kalender gewählt werden. Angepinnte Notizen werden oben in der Notizliste einsortiert. Die Tastenkürzel `Strg+1` bis `Strg+5` folgen der neuen Reihenfolge Notizen, Kalender, Aufgaben, Projekte, Dateien.
 
+            **Einheitliche Overlay-Ecken:** Suchergebnisse, Dialoge, Toasts, die Willkommenskarte und Tooltips verwenden jetzt denselben Style `OverlayCornerRadius` mit 8 px. Die übrigen Karten und Bedienelemente behalten ihre bisherige Rundung.
+
             **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
 
             **Synchrones Taskleisten-Icon:** Klar verwendet die feste AppUserModelID `SadBoy17590274.Klar.Desktop`, und die vom Installer erzeugten Startmenü- und Desktop-Verknüpfungen nutzen dieselbe ID sowie das weiße K-Icon der EXE. Windows kann ältere Taskleisten-Icons zwischenspeichern: In diesem Fall Klar schließen, das alte Symbol lösen und neu anheften oder den Explorer neu starten; alternativ hilft `ie4uinit.exe -show`.

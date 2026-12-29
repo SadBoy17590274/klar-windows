@@ -1,17 +1,17 @@
-# Klar 1.10.0 – Windows-App
+# Klar 1.10.1 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; oben im Hauptfenster stehen nur die zentrale Suche und die Hauptaktion. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
 > **Bestehende Installation aktualisieren:** Wer Klar bereits installiert hat, muss nichts neu herunterladen oder neu installieren. Klar findet das neue Release automatisch beim Start oder über **Einstellungen → Allgemein → Nach Updates suchen** und installiert es nach Klick auf **„Jetzt aktualisieren“**.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.0/Klar-Setup-1.10.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.0/Klar-Portable-1.10.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.1/Klar-Setup-1.10.1-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.1/Klar-Portable-1.10.1-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.1/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.10.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.10.0) den Installer **`Klar-Setup-1.10.0-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.10.1](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.10.1) den Installer **`Klar-Setup-1.10.1-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -19,15 +19,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.0/Klar-Portable-1.10.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.1/Klar-Portable-1.10.1-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.10.1/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.10.0-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.10.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.10.1-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.10.1-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -105,7 +105,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 ## Galerie
 
-> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.10.0 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.10.1 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
 
 ### Dunkelmodus
 
@@ -142,6 +142,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 - **Dunkelmodus:** tiefes Schwarz `#050505`, Seitenleiste `#0B0B0B`, Karten `#111111` mit neutralen Graustufen.
 - **Hellmodus:** neutrales Hellgrau `#F4F4F4` mit weißen Karten und Graustufen.
 - **Karten:** überall gleicher Radius (24 px), gleicher Rahmen, gleicher Schatten, gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
+- **Overlays:** Suchergebnisse, Dialoge, Toasts, die Willkommenskarte und Tooltips verwenden gemeinsam den Style `OverlayCornerRadius` mit 8 px.
 - **Streng monochrom, keine Verläufe:** Alle Akzente – aktive Icons, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter und ausgewählte Modus-Vorschau – beziehen sich auf `AccentBrush` und `OnAccentBrush`. Im Dunkelmodus ist der Kontrastton Weiß `#F5F5F5` mit dunkler Schrift, im Hellmodus Schwarz `#171717` mit heller Schrift. Flächen, Rahmen, Hover- und Auswahlzustände verwenden ausschließlich abgestufte Grautöne.
 - **App-Icon:** Weißer, abgerundeter Hintergrund mit schwarzem K. Dieselben Bilddaten werden für Fenster, Taskleiste, Installer und Download-Seite verwendet.
 - **Taskleisten-Icon:** Klar setzt beim Start die feste AppUserModelID `SadBoy17590274.Klar.Desktop`; die Startmenü- und Desktop-Verknüpfungen des Installers verwenden dieselbe ID und das EXE-Icon. Falls Windows nach einem Update noch ein zwischengespeichertes früheres Icon zeigt: Klar schließen, das alte Taskleisten-Symbol lösen, die App neu starten und bei Bedarf neu anheften. Alternativ hilft ein Neustart des Windows-Explorers oder `ie4uinit.exe -show`.
