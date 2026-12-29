@@ -14,7 +14,7 @@
 
             <Grid Grid.Row="0">
                 <TextBlock Text="Heute fällig" Style="{StaticResource CardTitleTextStyle}"/>
-                <Border Background="{DynamicResource AccentBrush}" CornerRadius="8" Padding="8,4"
+                <Border Background="{DynamicResource AccentBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4"
                         HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock x:Name="OpenBadgeText" Text="2 OFFEN" FontFamily="{StaticResource TextFont}"
                                FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource OnAccentBrush}"/>

@@ -56,7 +56,7 @@
                                     </Grid.RowDefinitions>
 
                                     <!-- Miniaturvorschau: tiefes Schwarz -->
-                                    <Border Grid.Row="0" Background="#0A0A0A" CornerRadius="14"
+                                    <Border Grid.Row="0" Background="#0A0A0A" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                             BorderBrush="#272727" BorderThickness="1" ClipToBounds="True">
                                         <Grid Margin="10">
                                             <Grid.ColumnDefinitions>
@@ -136,7 +136,7 @@
                                     </Grid.RowDefinitions>
 
                                     <!-- Miniaturvorschau: warmes Papier -->
-                                    <Border Grid.Row="0" Background="#F5F5F5" CornerRadius="14"
+                                    <Border Grid.Row="0" Background="#F5F5F5" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                             BorderBrush="#E2E2E2" BorderThickness="1" ClipToBounds="True">
                                         <Grid Margin="10">
                                             <Grid.ColumnDefinitions>
@@ -218,7 +218,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="40" Height="40" CornerRadius="13" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoSparkles}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -245,7 +245,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="40" Height="40" CornerRadius="13" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoBell}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -272,7 +272,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="40" Height="40" CornerRadius="13" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoCalendarHeart}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -281,7 +281,7 @@
                                        FontSize="19" LineHeight="24" Margin="0,14,0,0"/>
                             <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,7,0,10"
                                        Text="Womit soll deine Kalenderwoche beginnen? Das ändert nur die Anordnung im Monatsraster."/>
-                            <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="15"
+                            <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     Padding="4" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton x:Name="WeekMondayAppearance" GroupName="WeekStartAppearance"
@@ -312,7 +312,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="42" Height="42" CornerRadius="14" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="42" Height="42" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoNote}" Width="21" Height="21"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -340,7 +340,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="42" Height="42" CornerRadius="14" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="42" Height="42" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoNote}" Width="21" Height="21"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -349,7 +349,7 @@
                                        Margin="0,16,0,0"/>
                             <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,8,0,18"
                                        Text="Womit öffnet sich Klar? „Notizen“ zeigt dir sofort deine Gedanken."/>
-                            <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="15"
+                            <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     Padding="4" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton x:Name="StartNotesOption" GroupName="StartView"
@@ -371,7 +371,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="42" Height="42" CornerRadius="14" Background="{DynamicResource AccentBrush}"
+                            <Border Width="42" Height="42" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource AccentBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoDownload}" Width="20" Height="20"
                                           Foreground="{DynamicResource OnAccentBrush}" StrokeThickness="2"
@@ -410,7 +410,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="42" Height="42" CornerRadius="14" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="42" Height="42" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoCalendar}" Width="21" Height="21"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -419,7 +419,7 @@
                                        Margin="0,16,0,0"/>
                             <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,8,0,18"
                                        Text="Du entscheidest, ob deine Woche mit Montag oder Sonntag beginnt. Die Auswahl gilt überall."/>
-                            <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="15"
+                            <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     Padding="4" HorizontalAlignment="Left">
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton x:Name="WeekMondayCalendar" GroupName="WeekStartCalendar"
@@ -443,7 +443,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="42" Height="42" CornerRadius="14" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="42" Height="42" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoBell}" Width="21" Height="21"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -470,7 +470,7 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Border Width="42" Height="42" CornerRadius="14" Background="{DynamicResource SurfaceBrush}"
+                            <Border Width="42" Height="42" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                                     HorizontalAlignment="Left">
                                 <controls:IconView Data="{StaticResource IcoCalendarHeart}" Width="21" Height="21"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -516,7 +516,7 @@
                         <TextBlock Grid.Row="1" Style="{StaticResource BodyTextStyle}" Margin="0,6,0,13"
                                    Text="Was gerade in deinem persönlichen Raum liegt. Alle Einträge leben lokal auf diesem Gerät."/>
                         <UniformGrid Grid.Row="2" Columns="3" Rows="2">
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,10"
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="0,0,10,10"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock x:Name="NotesCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
@@ -524,7 +524,7 @@
                                     <TextBlock Text="Notizen" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,10"
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="0,0,10,10"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock x:Name="TasksCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
@@ -532,7 +532,7 @@
                                     <TextBlock Text="Aufgaben" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,0,10"
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="0,0,0,10"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock x:Name="EventsCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
@@ -540,7 +540,7 @@
                                     <TextBlock Text="Termine" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,0"
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="0,0,10,0"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock x:Name="ProjectsCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
@@ -548,7 +548,7 @@
                                     <TextBlock Text="Projekte" Style="{StaticResource SmallTextStyle}" Margin="0,1,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="16" Margin="0,0,10,0"
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="0,0,10,0"
                                     Padding="15,12,12,10">
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock x:Name="FilesCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
@@ -569,7 +569,7 @@
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <Border Width="46" Height="46" CornerRadius="15" Background="{DynamicResource AccentBrush}"
+                        <Border Width="46" Height="46" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource AccentBrush}"
                                 HorizontalAlignment="Left">
                             <controls:IconView Data="{StaticResource IcoDatabase}" Width="23" Height="23"
                                       Foreground="{DynamicResource OnAccentBrush}" StrokeThickness="2"
@@ -580,7 +580,7 @@
                         <StackPanel Grid.Row="2" Margin="0,8,0,12">
                             <TextBlock Style="{StaticResource BodyTextStyle}"
                                        Text="Deine Daten leben ausschließlich auf diesem PC. Kein Konto, keine Cloud, kein Tracking."/>
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="11,10"
+                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="11,10"
                                     Margin="0,12,0,0">
                                 <TextBlock Text="%LOCALAPPDATA%\Klar\Daten" FontFamily="Cascadia Mono, Consolas"
                                            FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"

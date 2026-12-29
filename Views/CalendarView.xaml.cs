@@ -185,7 +185,7 @@ public partial class CalendarView : UserControl
         var chip = new Border
         {
             Height = 20,
-            CornerRadius = new CornerRadius(7),
+            CornerRadius = new CornerRadius(4),
             Padding = new Thickness(6, 0, 6, 0),
             Margin = new Thickness(0, 0, 0, 3),
             Cursor = Cursors.Hand,

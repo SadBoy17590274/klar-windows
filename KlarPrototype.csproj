@@ -11,7 +11,7 @@
     <RootNamespace>KlarPrototype</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\klar.ico</ApplicationIcon>
-    <Version>1.10.1</Version>
+    <Version>1.10.2</Version>
     <Product>Klar</Product>
     <AssemblyTitle>Klar</AssemblyTitle>
     <Description>Persönlicher Arbeitsraum für Notizen, Kalender, Aufgaben und Projekte.</Description>

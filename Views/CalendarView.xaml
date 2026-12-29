@@ -29,7 +29,7 @@
         </controls:PageHeader>
 
         <Border Grid.Row="1" Style="{StaticResource StaticCardStyle}" Padding="0">
-            <Border x:Name="MonthClip" CornerRadius="23" ClipToBounds="True" Margin="1"
+            <Border x:Name="MonthClip" CornerRadius="{StaticResource ControlCornerRadiusValue}" ClipToBounds="True" Margin="1"
                     Background="{DynamicResource CardBgBrush}" SizeChanged="MonthClip_SizeChanged">
                 <Grid x:Name="MonthContent" Background="Transparent" RenderTransformOrigin="0.5,0.5">
                     <Grid.RenderTransform>

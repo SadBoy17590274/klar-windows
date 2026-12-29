@@ -14,7 +14,7 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0">
-                <Border Width="54" Height="54" CornerRadius="17" Background="{DynamicResource SurfaceBrush}"
+                <Border Width="54" Height="54" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource SurfaceBrush}"
                         HorizontalAlignment="Left">
                     <controls:IconView Data="{StaticResource IcoFile}" Width="25" Height="25" HorizontalAlignment="Center"
                               VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>

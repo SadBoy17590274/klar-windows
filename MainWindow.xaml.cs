@@ -425,7 +425,7 @@ public partial class MainWindow : Window
         {
             var callout = new Border
             {
-                CornerRadius = new CornerRadius(16),
+                CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(14, 12, 14, 12),
                 Margin = new Thickness(0, 16, 0, 0)
             };
@@ -461,7 +461,7 @@ public partial class MainWindow : Window
     {
         var border = new Border
         {
-            CornerRadius = new CornerRadius(16),
+            CornerRadius = new CornerRadius(4),
             Padding = new Thickness(14, 12, 14, 12),
             Margin = new Thickness(6)
         };
@@ -1202,7 +1202,7 @@ public partial class MainWindow : Window
 
         var pill = new Border
         {
-            Background = (Brush)FindResource("ChipBgBrush"), CornerRadius = new CornerRadius(7),
+            Background = (Brush)FindResource("ChipBgBrush"), CornerRadius = new CornerRadius(4),
             Padding = new Thickness(7, 3, 7, 3), VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Right
         };
@@ -1709,7 +1709,7 @@ public partial class MainWindow : Window
             Style = (Style)FindResource("BodyTextStyle"),
             Margin = new Thickness(0, 0, 0, 14)
         });
-        var notice = new Border { CornerRadius = new CornerRadius(14), Padding = new Thickness(12, 11, 12, 11) };
+        var notice = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(12, 11, 12, 11) };
         notice.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
         notice.Child = new TextBlock
         {
@@ -1831,7 +1831,7 @@ public partial class MainWindow : Window
         {
             Text = "STATUS", Style = (Style)FindResource("LabelTextStyle"), FontSize = 10.5
         });
-        var holder = new Border { CornerRadius = new CornerRadius(15), Padding = new Thickness(4), HorizontalAlignment = HorizontalAlignment.Left };
+        var holder = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(4), HorizontalAlignment = HorizontalAlignment.Left };
         holder.SetResourceReference(Border.BackgroundProperty, "InputBgBrush");
         var stack = new StackPanel { Orientation = Orientation.Horizontal };
         var groupName = $"ProjectStatus{_dialogVersion}";
@@ -2145,7 +2145,7 @@ public partial class MainWindow : Window
 
         var block = new Border
         {
-            CornerRadius = new CornerRadius(16),
+            CornerRadius = new CornerRadius(4),
             Padding = new Thickness(14, 12, 14, 12)
         };
         block.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");

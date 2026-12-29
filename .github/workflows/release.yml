@@ -225,6 +225,8 @@ jobs:
 
             **Einheitliche Overlay-Ecken:** Suchergebnisse, Dialoge, Toasts, die Willkommenskarte und Tooltips verwenden jetzt denselben Style `OverlayCornerRadius` mit 8 px. Die übrigen Karten und Bedienelemente behalten ihre bisherige Rundung.
 
+            **Kompakte Control-Ecken:** Der neue Style `ControlCornerRadius` setzt Buttons, Eingabefelder, Karten, Badges, Auswahlsegmente, Kalenderflächen und weitere Bedienelemente einheitlich auf 4 px. Rein runde Formen wie Toggle-Pillen, Punkte und Akzentlinien behalten ihre geometrische Form; Overlays bleiben bei 8 px.
+
             **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
 
             **Synchrones Taskleisten-Icon:** Klar verwendet die feste AppUserModelID `SadBoy17590274.Klar.Desktop`, und die vom Installer erzeugten Startmenü- und Desktop-Verknüpfungen nutzen dieselbe ID sowie das weiße K-Icon der EXE. Windows kann ältere Taskleisten-Icons zwischenspeichern: In diesem Fall Klar schließen, das alte Symbol lösen und neu anheften oder den Explorer neu starten; alternativ hilft `ie4uinit.exe -show`.
