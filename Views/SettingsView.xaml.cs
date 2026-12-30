@@ -65,7 +65,7 @@ public partial class SettingsView : UserControl
         {
             case SettingsCategory.Appearance:
                 Header.Title = "Darstellung";
-        Header.Subtitle = "Tiefes Dunkelblau, klare Kontraste und weiche Lichtkanten.";
+        Header.Subtitle = "Ruhige Farben, klare Kontraste und weiche Lichtkanten.";
                 break;
             case SettingsCategory.General:
                 Header.Title = "Allgemein";
@@ -92,6 +92,8 @@ public partial class SettingsView : UserControl
     private void SyncAllFromState()
     {
         _loading = true;
+        DarkOption.IsChecked = ThemeManager.Current == KlarPrototype.ThemeMode.Dark;
+        LightOption.IsChecked = ThemeManager.Current == KlarPrototype.ThemeMode.Light;
         AnimationSwitch.IsChecked = AppState.AnimationsEnabled;
         HintsSwitch.IsChecked = AppState.HintsEnabled;
         SyncWeekRadiosInternal();
@@ -128,6 +130,22 @@ public partial class SettingsView : UserControl
         HintsStateText.Text = AppState.HintsEnabled ? "An" : "Aus";
         RemindersStateText.Text = AppState.CalendarReminders ? "An" : "Aus";
         HolidaysStateText.Text = AppState.CalendarHolidays ? "An" : "Aus";
+    }
+
+    private void DarkOption_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.IsDark = true;
+        ThemeManager.Apply(KlarPrototype.ThemeMode.Dark);
+        LocalStore.Save();
+    }
+
+    private void LightOption_Checked(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        AppState.IsDark = false;
+        ThemeManager.Apply(KlarPrototype.ThemeMode.Light);
+        LocalStore.Save();
     }
 
     private void AnimationSwitch_Changed(object sender, RoutedEventArgs e)

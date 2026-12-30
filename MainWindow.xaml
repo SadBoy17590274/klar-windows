@@ -320,7 +320,7 @@
                                     AutomationProperties.Name="Neuen Eintrag anlegen" ToolTip="Neuen Eintrag anlegen">
                                 <StackPanel Orientation="Horizontal">
                                     <controls:IconView Data="{StaticResource IcoPlus}" Width="16" Height="16"
-                                                       Foreground="{DynamicResource OnAccentBrush}"/>
+                                                       Foreground="{DynamicResource ButtonForegroundBrush}"/>
                                     <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" x:Name="TopPrimaryLabel" Text="Eintrag" Margin="8,0,0,0"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
@@ -343,7 +343,7 @@
                     Style="{StaticResource OverlayCornerRadius}"
                     Background="{DynamicResource CardBgBrush}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                    Effect="{StaticResource DialogShadowEffect}" Padding="12" Visibility="Collapsed"
+                    Effect="{DynamicResource DialogShadowEffect}" Padding="12" Visibility="Collapsed"
                     Panel.ZIndex="180" WindowChrome.IsHitTestVisibleInChrome="True">
                 <Border.RenderTransform>
                     <TranslateTransform x:Name="SearchResultsTranslate" Y="0"/>
@@ -379,7 +379,7 @@
                         Background="{DynamicResource CardBgBrush}"
                         BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                         HorizontalAlignment="Center" VerticalAlignment="Center"
-                        Effect="{StaticResource DialogShadowEffect}" RenderTransformOrigin="0.5,0.5">
+                        Effect="{DynamicResource DialogShadowEffect}" RenderTransformOrigin="0.5,0.5">
                     <Border.RenderTransform>
                         <TransformGroup>
                             <ScaleTransform x:Name="DialogScale" ScaleX="1" ScaleY="1"/>
@@ -431,7 +431,7 @@
                     Margin="0,0,0,24" Padding="16,12" Background="{DynamicResource ToastBgBrush}"
                     Style="{StaticResource OverlayCornerRadius}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                    Effect="{StaticResource DialogShadowEffect}" Visibility="Collapsed"
+                    Effect="{DynamicResource DialogShadowEffect}" Visibility="Collapsed"
                     Opacity="0" IsHitTestVisible="False" Panel.ZIndex="700">
                 <Border.RenderTransform>
                     <TranslateTransform x:Name="ToastTranslate" Y="8"/>
@@ -486,7 +486,7 @@
                     Style="{StaticResource OverlayCornerRadius}"
                     Background="{DynamicResource CardBgBrush}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                    Effect="{StaticResource DialogShadowEffect}"
+                    Effect="{DynamicResource DialogShadowEffect}"
                     HorizontalAlignment="Center" VerticalAlignment="Center">
                 <Grid Margin="32,32,32,24">
                     <Grid.RowDefinitions>

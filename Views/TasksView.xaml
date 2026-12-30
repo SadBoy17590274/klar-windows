@@ -48,7 +48,7 @@
         <Grid x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed">
             <Border Background="{DynamicResource CardBgBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                    Effect="{StaticResource CardShadowEffect}">
+                    Effect="{DynamicResource CardShadowEffect}">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                     <Border Width="48" Height="48" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
                             BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"

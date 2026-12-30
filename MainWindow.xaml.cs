@@ -1735,7 +1735,7 @@ public partial class MainWindow : Window
     {
         DetachTaskHandlers();
         LocalStore.ResetAll();
-        ThemeManager.Apply();
+        ThemeManager.Apply(KlarPrototype.ThemeMode.Dark);
         _settingsView = null;
         _inSettings = false;
         _currentView = null;
@@ -1864,7 +1864,7 @@ public partial class MainWindow : Window
                 Data = (Geometry)FindResource(iconKey), Width = 16, Height = 16,
                 VerticalAlignment = VerticalAlignment.Center
             };
-            icon.SetResourceReference(Control.ForegroundProperty, "OnAccentBrush");
+            icon.SetResourceReference(Control.ForegroundProperty, "ButtonForegroundBrush");
             content.Children.Add(icon);
             content.Children.Add(new TextBlock
             {

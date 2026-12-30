@@ -28,6 +28,11 @@
     <SolidColorBrush x:Key="ChipBgBrush" Color="#22304A"/>
     <SolidColorBrush x:Key="OutsideDayBgBrush" Color="#111C33"/>
     <SolidColorBrush x:Key="ToastBgBrush" Color="#182235"/>
+    <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#E5EAF0"/>
+    <SolidColorBrush x:Key="ButtonForegroundBrush" Color="#0B1220"/>
+    <SolidColorBrush x:Key="ButtonHoverBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="ButtonPressedBrush" Color="#CCCCCC"/>
+    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#E5EAF0"/>
 
     <!-- Schatten -->
     <DropShadowEffect x:Key="SidebarShadowEffect" BlurRadius="36" ShadowDepth="10" Direction="270"

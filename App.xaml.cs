@@ -22,7 +22,7 @@ public partial class App : Application
         base.OnStartup(e);
         LocalStore.Load();
         RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.Default;
-        ThemeManager.Apply();
+        ThemeManager.Apply(AppState.IsDark ? KlarPrototype.ThemeMode.Dark : KlarPrototype.ThemeMode.Light);
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         var mainWindow = new MainWindow();
         MainWindow = mainWindow;
