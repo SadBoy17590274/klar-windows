@@ -137,8 +137,8 @@ public partial class MainWindow : Window
     {
         if (!_windowLoaded) return;
 
-        // Die aktiven Zustände halten ihre Pinsel als lokale Werte. Nach einem
-        // Theme-Wechsel werden sie mit den neuen Akzentfarben neu angewendet.
+        // Die aktiven Zustände halten ihre Pinsel als lokale Werte. Beim erneuten
+        // Anwenden der OLED-Palette werden sie mit den aktuellen Pinseln gesetzt.
         UpdateNavSelection(AppState.CurrentView, animateIndicator: false);
         if (AppState.CurrentView == DemoView.Calendar && _currentView is CalendarView calendar)
             calendar.RefreshData();
@@ -1727,7 +1727,7 @@ public partial class MainWindow : Window
     {
         DetachTaskHandlers();
         LocalStore.ResetAll();
-        ThemeManager.Apply(KlarPrototype.ThemeMode.Dark);
+        ThemeManager.Apply();
         _settingsView = null;
         _inSettings = false;
         _currentView = null;
@@ -1854,7 +1854,7 @@ public partial class MainWindow : Window
                 Data = (Geometry)FindResource(iconKey), Width = 16, Height = 16,
                 VerticalAlignment = VerticalAlignment.Center
             };
-            icon.SetResourceReference(Control.ForegroundProperty, primary ? "OnAccentBrush" : "TextSecondaryBrush");
+            icon.SetResourceReference(Control.ForegroundProperty, "OnAccentBrush");
             content.Children.Add(icon);
             content.Children.Add(new TextBlock
             {
@@ -2412,15 +2412,6 @@ public partial class MainWindow : Window
         if (modifiers == ModifierKeys.Control && e.Key == Key.F)
         {
             FocusTopSearch();
-            e.Handled = true;
-            return;
-        }
-        if (modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.L)
-        {
-            ThemeManager.Toggle();
-            AppState.IsDark = ThemeManager.Current == KlarPrototype.ThemeMode.Dark;
-            LocalStore.Save();
-            _settingsView?.SyncFromAppState();
             e.Handled = true;
             return;
         }

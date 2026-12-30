@@ -75,7 +75,7 @@
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavNotesCount" Text="0" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavNotesCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -109,7 +109,7 @@
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavTasksCount" Text="0" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavTasksCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -129,7 +129,7 @@
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavProjectsCount" Text="0" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavProjectsCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -149,7 +149,7 @@
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavFilesCount" Text="0" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavFilesCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -438,7 +438,7 @@
                 <StackPanel Orientation="Horizontal">
                     <controls:IconView Data="{StaticResource IcoInfo}" Width="16" Height="16"
                                        Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="ToastText" Text="" Foreground="#F7F7F7" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="ToastText" Text="" Foreground="{DynamicResource TextPrimaryBrush}" Margin="8,0,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
             </Border>
 
@@ -498,7 +498,7 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="#FFFFFF"
                                     BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
-                                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="K" Foreground="#0B0B0B"
+                            <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="K" Foreground="{DynamicResource OnAccentBrush}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0"/>
                             </Border>
                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">

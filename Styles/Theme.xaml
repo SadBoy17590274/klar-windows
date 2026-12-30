@@ -6,28 +6,26 @@
     <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
 
-    <!-- Monochromes Highlight: im Dunkelmodus Weiß, im Hellmodus Schwarz.
-         ThemeManager tauscht AccentBrush und OnAccentBrush zur Laufzeit. -->
-    <SolidColorBrush x:Key="AccentBrush" Color="#F5F5F5"/>
-    <SolidColorBrush x:Key="OnAccentBrush" Color="#0A0A0A"/>
+    <!-- Windows-Fluent OLED Dark: reines Schwarz, monochrome Flächen und Weiß als Akzent. -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#000000"/>
 
-    <!-- Standardwerte Dunkelmodus; ThemeManager tauscht diese Pinsel zur Laufzeit. -->
-    <SolidColorBrush x:Key="WindowBgBrush" Color="#050505"/>
-    <SolidColorBrush x:Key="SidebarBgBrush" Color="#0B0B0B"/>
-    <SolidColorBrush x:Key="CardBgBrush" Color="#111111"/>
-    <SolidColorBrush x:Key="CardHoverBgBrush" Color="#171717"/>
-    <SolidColorBrush x:Key="SelectedBgBrush" Color="#232323"/>
-    <SolidColorBrush x:Key="HoverBgBrush" Color="#1C1C1C"/>
-    <SolidColorBrush x:Key="SurfaceBrush" Color="#171717"/>
-    <SolidColorBrush x:Key="InputBgBrush" Color="#181818"/>
-    <SolidColorBrush x:Key="BorderBrush" Color="#2A2A2A"/>
-    <SolidColorBrush x:Key="BorderStrongBrush" Color="#444444"/>
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F5F5F5"/>
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A9A9A9"/>
-    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#777777"/>
-    <SolidColorBrush x:Key="ChipBgBrush" Color="#1C1C1C"/>
-    <SolidColorBrush x:Key="OutsideDayBgBrush" Color="#090909"/>
-    <SolidColorBrush x:Key="ToastBgBrush" Color="#242424"/>
+    <SolidColorBrush x:Key="WindowBgBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="SidebarBgBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="CardBgBrush" Color="#2B2B2B"/>
+    <SolidColorBrush x:Key="CardHoverBgBrush" Color="#333333"/>
+    <SolidColorBrush x:Key="SelectedBgBrush" Color="#333333"/>
+    <SolidColorBrush x:Key="HoverBgBrush" Color="#333333"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#333333"/>
+    <SolidColorBrush x:Key="InputBgBrush" Color="#333333"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C5C5C5"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#C5C5C5"/>
+    <SolidColorBrush x:Key="ChipBgBrush" Color="#333333"/>
+    <SolidColorBrush x:Key="OutsideDayBgBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="ToastBgBrush" Color="#2B2B2B"/>
 
     <!-- Schatten -->
     <DropShadowEffect x:Key="SidebarShadowEffect" BlurRadius="36" ShadowDepth="10" Direction="270"

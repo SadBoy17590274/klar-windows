@@ -65,7 +65,7 @@ public partial class SettingsView : UserControl
         {
             case SettingsCategory.Appearance:
                 Header.Title = "Darstellung";
-                Header.Subtitle = "So fühlt sich Klar für dich an.";
+        Header.Subtitle = "Reines Schwarz, klare Kontraste und ruhige Abstände.";
                 break;
             case SettingsCategory.General:
                 Header.Title = "Allgemein";
@@ -92,8 +92,6 @@ public partial class SettingsView : UserControl
     private void SyncAllFromState()
     {
         _loading = true;
-        DarkOption.IsChecked = ThemeManager.Current == ThemeMode.Dark;
-        LightOption.IsChecked = ThemeManager.Current == ThemeMode.Light;
         AnimationSwitch.IsChecked = AppState.AnimationsEnabled;
         HintsSwitch.IsChecked = AppState.HintsEnabled;
         SyncWeekRadiosInternal();
@@ -130,22 +128,6 @@ public partial class SettingsView : UserControl
         HintsStateText.Text = AppState.HintsEnabled ? "An" : "Aus";
         RemindersStateText.Text = AppState.CalendarReminders ? "An" : "Aus";
         HolidaysStateText.Text = AppState.CalendarHolidays ? "An" : "Aus";
-    }
-
-    private void DarkOption_Checked(object sender, RoutedEventArgs e)
-    {
-        if (_loading) return;
-        AppState.IsDark = true;
-        ThemeManager.Apply(ThemeMode.Dark);
-        LocalStore.Save();
-    }
-
-    private void LightOption_Checked(object sender, RoutedEventArgs e)
-    {
-        if (_loading) return;
-        AppState.IsDark = false;
-        ThemeManager.Apply(ThemeMode.Light);
-        LocalStore.Save();
     }
 
     private void AnimationSwitch_Changed(object sender, RoutedEventArgs e)
