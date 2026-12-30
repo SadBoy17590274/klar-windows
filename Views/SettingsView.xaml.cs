@@ -65,7 +65,7 @@ public partial class SettingsView : UserControl
         {
             case SettingsCategory.Appearance:
                 Header.Title = "Darstellung";
-        Header.Subtitle = "Reines Schwarz, klare Kontraste und ruhige Abstände.";
+        Header.Subtitle = "Tiefes Dunkelblau, klare Kontraste und weiche Lichtkanten.";
                 break;
             case SettingsCategory.General:
                 Header.Title = "Allgemein";

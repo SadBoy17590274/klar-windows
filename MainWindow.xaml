@@ -28,7 +28,7 @@
             <!-- Feste linke Seitenleiste                                      -->
             <!-- ============================================================= -->
             <Border x:Name="SidebarHost" Grid.Column="0" Width="268"
-                    Background="{DynamicResource SidebarBgBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
+                    CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                     WindowChrome.IsHitTestVisibleInChrome="True">
                 <Grid x:Name="SidebarFrame" Margin="16,16,16,16">
                     <Grid.RowDefinitions>
@@ -71,7 +71,7 @@
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavNotesLabel" Grid.Column="1" Text="Notizen"
                                            VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="#FFFFFF"
+                                    <Border Grid.Column="2" Background="{DynamicResource AccentBrush}"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavNotesCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
@@ -105,7 +105,7 @@
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavTasksLabel" Grid.Column="1" Text="Aufgaben"
                                            VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="#FFFFFF"
+                                    <Border Grid.Column="2" Background="{DynamicResource AccentBrush}"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavTasksCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
@@ -125,7 +125,7 @@
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavProjectsLabel" Grid.Column="1" Text="Projekte"
                                            VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="#FFFFFF"
+                                    <Border Grid.Column="2" Background="{DynamicResource AccentBrush}"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavProjectsCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
@@ -145,7 +145,7 @@
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavFilesLabel" Grid.Column="1" Text="Dateien"
                                            VerticalAlignment="Center"/>
-                                <Border Grid.Column="2" Background="#FFFFFF"
+                                    <Border Grid.Column="2" Background="{DynamicResource AccentBrush}"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavFilesCount" Text="0" Foreground="{DynamicResource OnAccentBrush}"/>
@@ -372,7 +372,7 @@
             <!-- ============================================================= -->
             <Grid x:Name="DialogLayer" Grid.ColumnSpan="2" Visibility="Collapsed" Panel.ZIndex="500"
                   WindowChrome.IsHitTestVisibleInChrome="True">
-                <Border x:Name="DialogScrim" Background="#000000" Opacity="0"
+                <Border x:Name="DialogScrim" Background="#0B1220" Opacity="0"
                         MouseLeftButtonDown="DialogScrim_MouseLeftButtonDown"/>
                 <Border x:Name="DialogCard" Width="600" MaxHeight="760" Padding="32,32,32,24"
                         Style="{StaticResource OverlayCornerRadius}"
@@ -497,7 +497,7 @@
 
                     <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="OnboardingHeader_MouseLeftButtonDown">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="#FFFFFF"
+                            <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource AccentBrush}"
                                     BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
                             <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="K" Foreground="{DynamicResource OnAccentBrush}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0"/>

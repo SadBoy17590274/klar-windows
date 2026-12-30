@@ -110,8 +110,8 @@
     <Style x:Key="PrimaryButtonStyle" TargetType="Button">
         <Setter Property="Height" Value="40"/>
         <Setter Property="Padding" Value="16,0,16,0"/>
-        <Setter Property="Background" Value="#FFFFFF"/>
-        <Setter Property="Foreground" Value="#000000"/>
+        <Setter Property="Background" Value="#E5EAF0"/>
+        <Setter Property="Foreground" Value="#0B1220"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
@@ -137,7 +137,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="#E5E5E5"/>
+                            <Setter TargetName="Root" Property="Background" Value="#FFFFFF"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -196,9 +196,9 @@
     <Style x:Key="SecondaryButtonStyle" TargetType="Button">
         <Setter Property="Height" Value="40"/>
         <Setter Property="Padding" Value="16,0,16,0"/>
-        <Setter Property="Background" Value="#FFFFFF"/>
-        <Setter Property="Foreground" Value="#000000"/>
-        <Setter Property="BorderBrush" Value="#FFFFFF"/>
+        <Setter Property="Background" Value="#E5EAF0"/>
+        <Setter Property="Foreground" Value="#0B1220"/>
+        <Setter Property="BorderBrush" Value="#E5EAF0"/>
         <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
@@ -224,7 +224,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="#E5E5E5"/>
+                            <Setter TargetName="Root" Property="Background" Value="#FFFFFF"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -311,7 +311,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Root" Property="Background" Value="#333333"/>
+                            <Setter TargetName="Root" Property="Background" Value="#22304A"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>
@@ -792,7 +792,7 @@
     </Style>
 
     <!-- Die App scrollt nur vertikal. Die schmale Leiste bleibt transparent,
-         damit sie sich in den OLED-Dunkelmodus ruhig einfügt. -->
+         damit sie sich in den dunklen Blau-Verlauf ruhig einfügt. -->
     <Style TargetType="{x:Type ScrollBar}">
         <Setter Property="Width" Value="8"/>
         <Setter Property="MinWidth" Value="8"/>

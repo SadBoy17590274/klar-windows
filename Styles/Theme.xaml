@@ -6,34 +6,36 @@
     <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
     <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
 
-    <!-- Windows-Fluent OLED Dark: reines Schwarz, monochrome Flächen und Weiß als Akzent. -->
-    <SolidColorBrush x:Key="AccentBrush" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="OnAccentBrush" Color="#000000"/>
+    <!-- Windows-Fluent Dark: tiefes Dunkelblau mit Verlauf, blaugrauen Flächen und weißen Lichtkanten. -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#0B1220"/>
 
-    <SolidColorBrush x:Key="WindowBgBrush" Color="#000000"/>
-    <SolidColorBrush x:Key="SidebarBgBrush" Color="#000000"/>
-    <SolidColorBrush x:Key="CardBgBrush" Color="#2B2B2B"/>
-    <SolidColorBrush x:Key="CardHoverBgBrush" Color="#333333"/>
-    <SolidColorBrush x:Key="SelectedBgBrush" Color="#333333"/>
-    <SolidColorBrush x:Key="HoverBgBrush" Color="#333333"/>
-    <SolidColorBrush x:Key="SurfaceBrush" Color="#333333"/>
-    <SolidColorBrush x:Key="InputBgBrush" Color="#333333"/>
-    <SolidColorBrush x:Key="BorderBrush" Color="#14FFFFFF"/>
-    <SolidColorBrush x:Key="BorderStrongBrush" Color="#14FFFFFF"/>
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C5C5C5"/>
-    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#C5C5C5"/>
-    <SolidColorBrush x:Key="ChipBgBrush" Color="#333333"/>
-    <SolidColorBrush x:Key="OutsideDayBgBrush" Color="#000000"/>
-    <SolidColorBrush x:Key="ToastBgBrush" Color="#2B2B2B"/>
+    <LinearGradientBrush x:Key="WindowBgBrush" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#0B1220" Offset="0"/>
+        <GradientStop Color="#111C33" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="CardBgBrush" Color="#182235"/>
+    <SolidColorBrush x:Key="CardHoverBgBrush" Color="#22304A"/>
+    <SolidColorBrush x:Key="SelectedBgBrush" Color="#22304A"/>
+    <SolidColorBrush x:Key="HoverBgBrush" Color="#22304A"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#22304A"/>
+    <SolidColorBrush x:Key="InputBgBrush" Color="#22304A"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="#17FFFFFF"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#17FFFFFF"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F5F9"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#94A3B8"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#94A3B8"/>
+    <SolidColorBrush x:Key="ChipBgBrush" Color="#22304A"/>
+    <SolidColorBrush x:Key="OutsideDayBgBrush" Color="#111C33"/>
+    <SolidColorBrush x:Key="ToastBgBrush" Color="#182235"/>
 
     <!-- Schatten -->
     <DropShadowEffect x:Key="SidebarShadowEffect" BlurRadius="36" ShadowDepth="10" Direction="270"
                       Opacity="0.36" Color="#000000" RenderingBias="Performance"/>
     <DropShadowEffect x:Key="DialogShadowEffect" BlurRadius="50" ShadowDepth="18" Direction="270"
                       Opacity="0.48" Color="#000000" RenderingBias="Performance"/>
-    <DropShadowEffect x:Key="CardShadowEffect" BlurRadius="32" ShadowDepth="10" Direction="270"
-                      Opacity="0.32" Color="#000000" RenderingBias="Performance"/>
+    <DropShadowEffect x:Key="CardShadowEffect" BlurRadius="20" ShadowDepth="8" Direction="270"
+                      Opacity="0.35" Color="#000000" RenderingBias="Performance"/>
     <DropShadowEffect x:Key="ButtonShadowEffect" BlurRadius="16" ShadowDepth="4" Direction="270"
                       Opacity="0.28" Color="#000000" RenderingBias="Performance"/>
     <DropShadowEffect x:Key="ToolTipShadowEffect" BlurRadius="20" ShadowDepth="6" Direction="270"

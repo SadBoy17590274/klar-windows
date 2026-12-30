@@ -9,24 +9,22 @@ public static class ThemeManager
 
     private static readonly Dictionary<string, string> OledDarkPalette = new()
     {
-        ["AccentBrush"] = "#FFFFFF",
-        ["OnAccentBrush"] = "#000000",
-        ["WindowBgBrush"] = "#000000",
-        ["SidebarBgBrush"] = "#000000",
-        ["CardBgBrush"] = "#2B2B2B",
-        ["CardHoverBgBrush"] = "#333333",
-        ["SelectedBgBrush"] = "#333333",
-        ["HoverBgBrush"] = "#333333",
-        ["SurfaceBrush"] = "#333333",
-        ["InputBgBrush"] = "#333333",
-        ["BorderBrush"] = "#14FFFFFF",
-        ["BorderStrongBrush"] = "#14FFFFFF",
-        ["TextPrimaryBrush"] = "#FFFFFF",
-        ["TextSecondaryBrush"] = "#C5C5C5",
-        ["TextTertiaryBrush"] = "#C5C5C5",
-        ["ChipBgBrush"] = "#333333",
-        ["OutsideDayBgBrush"] = "#000000",
-        ["ToastBgBrush"] = "#2B2B2B"
+        ["AccentBrush"] = "#F1F5F9",
+        ["OnAccentBrush"] = "#0B1220",
+        ["CardBgBrush"] = "#182235",
+        ["CardHoverBgBrush"] = "#22304A",
+        ["SelectedBgBrush"] = "#22304A",
+        ["HoverBgBrush"] = "#22304A",
+        ["SurfaceBrush"] = "#22304A",
+        ["InputBgBrush"] = "#22304A",
+        ["BorderBrush"] = "#17FFFFFF",
+        ["BorderStrongBrush"] = "#17FFFFFF",
+        ["TextPrimaryBrush"] = "#F1F5F9",
+        ["TextSecondaryBrush"] = "#94A3B8",
+        ["TextTertiaryBrush"] = "#94A3B8",
+        ["ChipBgBrush"] = "#22304A",
+        ["OutsideDayBgBrush"] = "#111C33",
+        ["ToastBgBrush"] = "#182235"
     };
 
     public static void Apply()

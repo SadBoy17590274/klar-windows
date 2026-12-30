@@ -11,7 +11,7 @@
         <controls:PageHeader x:Name="Header" Grid.Row="0"
                              Eyebrow="EINSTELLUNGEN"
                              Title="Darstellung"
-                             Subtitle="Reines Schwarz, klare Kontraste und ruhige Abstände."/>
+                             Subtitle="Tiefes Dunkelblau, klare Kontraste und weiche Lichtkanten."/>
 
         <Grid x:Name="ContentHost" Grid.Row="1">
             <!-- ========================================================= -->
