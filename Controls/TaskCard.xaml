@@ -32,9 +32,8 @@
                           AutomationProperties.Name="{Binding Title, StringFormat='Aufgabe abhaken: {0}'}"/>
                 <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Top">
                     <TextBlock.Style>
-                        <Style TargetType="TextBlock" BasedOn="{StaticResource CardTitleTextStyle}">
-                            <Setter Property="FontSize" Value="18"/>
-                            <Setter Property="LineHeight" Value="23"/>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource BodyLargeStrongTextBlockStyle}">
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsDone}" Value="True">
                                     <Setter Property="TextDecorations" Value="Strikethrough"/>
@@ -46,18 +45,18 @@
                 </TextBlock>
             </Grid>
 
-            <TextBlock Grid.Row="1" Text="{Binding Detail}" Style="{StaticResource BodyTextStyle}"
+            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="1" Text="{Binding Detail}" Style="{StaticResource BodyTextBlockStyle}"
                        Margin="32,12,0,8" MaxHeight="60" TextTrimming="CharacterEllipsis"
                        VerticalAlignment="Top"/>
 
             <Grid Grid.Row="2">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Style="{StaticResource TagPillStyle}">
-                        <TextBlock Text="{Binding Area}" Style="{StaticResource TagTextStyle}"/>
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Area}" Style="{StaticResource CaptionTextBlockStyle}"/>
                     </Border>
                     <controls:IconView Data="{StaticResource IcoClock}" Width="16" Height="16" Margin="8,0,8,0"
                               VerticalAlignment="Center"/>
-                    <TextBlock Text="{Binding DueLabel}" Style="{StaticResource SmallTextStyle}"
+                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="{Binding DueLabel}" Style="{StaticResource CaptionTextBlockStyle}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
                 <Button x:Name="DeleteButton" Style="{StaticResource IconButtonStyle}" Width="32" Height="32"

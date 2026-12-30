@@ -35,11 +35,10 @@
                             <StackPanel Orientation="Horizontal">
                                 <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                                         VerticalAlignment="Center"/>
-                                <TextBlock Text="MODUS" Style="{StaticResource EyebrowTextStyle}" Margin="8,0,0,0"/>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="MODUS" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="8,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="Dein Raum. Dein Licht." Style="{StaticResource SectionTitleTextStyle}"
-                                       FontSize="29" LineHeight="34" Margin="0,12,0,0"/>
-                            <TextBlock Style="{StaticResource BodyTextStyle}" Margin="0,12,0,0" MaxWidth="328"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="Dein Raum. Dein Licht." Style="{StaticResource TitleTextBlockStyle}" Margin="0,12,0,0"/>
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,0" MaxWidth="328"
                                        HorizontalAlignment="Left"
                                        Text="Tiefes Schwarz für ruhige Abende, warmes Papier für helle Tage. Wähle einfach, was sich gerade richtig anfühlt."/>
                         </StackPanel>
@@ -107,9 +106,8 @@
 
                                     <Grid Grid.Row="1" Margin="4,12,4,4">
                                         <StackPanel>
-                                            <TextBlock Text="Dunkel" FontFamily="{StaticResource TextFont}" FontSize="15"
-                                                       FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock Text="Tiefes Schwarz" Style="{StaticResource SmallTextStyle}"
+                                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Dunkel" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Tiefes Schwarz" Style="{StaticResource CaptionTextBlockStyle}"
                                                        Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -188,9 +186,8 @@
 
                                     <Grid Grid.Row="1" Margin="4,12,4,4">
                                         <StackPanel>
-                                            <TextBlock Text="Hell" FontFamily="{StaticResource TextFont}" FontSize="15"
-                                                       FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock Text="Warmes Papier" Style="{StaticResource SmallTextStyle}"
+                                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Hell" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Warmes Papier" Style="{StaticResource CaptionTextBlockStyle}"
                                                        Margin="0,4,0,0"/>
                                         </StackPanel>
                                         <Grid Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -223,13 +220,11 @@
                                 <controls:IconView Data="{StaticResource IcoSparkles}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Animationen" Style="{StaticResource SectionTitleTextStyle}"
-                                       FontSize="19" LineHeight="24" Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Animationen" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0"/>
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Sanfte Übergänge, gestaffelte Karten und kleine Details. Nie laut, immer stimmig."/>
                             <Grid Grid.Row="3">
-                                <TextBlock x:Name="AnimationStateText" Text="An" Style="{StaticResource MetaTextStyle}"
-                                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="AnimationStateText" Text="An" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
                                 <controls:ToggleSwitch x:Name="AnimationSwitch" HorizontalAlignment="Right"
                                                        Checked="AnimationSwitch_Changed" Unchecked="AnimationSwitch_Changed"
                                                        AutomationProperties.Name="Animationen umschalten"/>
@@ -250,13 +245,11 @@
                                 <controls:IconView Data="{StaticResource IcoBell}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Hinweise" Style="{StaticResource SectionTitleTextStyle}"
-                                       FontSize="19" LineHeight="24" Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Hinweise" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0"/>
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Kurze Erinnerungen an fällige Aufgaben und anstehende Termine – nur, wenn du sie möchtest."/>
                             <Grid Grid.Row="3">
-                                <TextBlock x:Name="HintsStateText" Text="An" Style="{StaticResource MetaTextStyle}"
-                                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="HintsStateText" Text="An" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
                                 <controls:ToggleSwitch x:Name="HintsSwitch" HorizontalAlignment="Right"
                                                        Checked="HintsSwitch_Changed" Unchecked="HintsSwitch_Changed"
                                                        AutomationProperties.Name="Hinweise umschalten"/>
@@ -277,9 +270,8 @@
                                 <controls:IconView Data="{StaticResource IcoCalendarHeart}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Wochenbeginn" Style="{StaticResource SectionTitleTextStyle}"
-                                       FontSize="19" LineHeight="24" Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Wochenbeginn" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0"/>
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Womit soll deine Kalenderwoche beginnen? Das ändert nur die Anordnung im Monatsraster."/>
                             <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     Padding="4" HorizontalAlignment="Left">
@@ -317,16 +309,16 @@
                                 <controls:IconView Data="{StaticResource IcoNote}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Dein Raum" Style="{StaticResource SectionTitleTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Dein Raum" Style="{StaticResource SubtitleTextBlockStyle}"
                                        Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Ein Name für deinen persönlichen Arbeitsraum. Er bleibt lokal auf diesem Gerät."/>
                             <StackPanel Grid.Row="3">
-                                <TextBlock Text="NAME" Style="{StaticResource LabelTextStyle}" FontSize="10.5"/>
+                                <TextBlock Margin="0,0,0,8" Foreground="{DynamicResource TextSecondaryBrush}" Text="NAME" Style="{StaticResource BodyStrongTextBlockStyle}"/>
                                 <TextBox x:Name="WorkspaceNameBox" Style="{StaticResource InputTextBoxStyle}"
                                          TextChanged="WorkspaceNameBox_TextChanged"
                                          AutomationProperties.Name="Name des Arbeitsraums"/>
-                                <TextBlock Text="Wird automatisch auf diesem Gerät gespeichert." Style="{StaticResource SmallTextStyle}"
+                                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Wird automatisch auf diesem Gerät gespeichert." Style="{StaticResource CaptionTextBlockStyle}"
                                            Margin="0,8,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Grid>
@@ -345,9 +337,9 @@
                                 <controls:IconView Data="{StaticResource IcoNote}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Startansicht" Style="{StaticResource SectionTitleTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Startansicht" Style="{StaticResource SubtitleTextBlockStyle}"
                                        Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Womit öffnet sich Klar? „Notizen“ zeigt dir sofort deine Gedanken."/>
                             <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     Padding="4" HorizontalAlignment="Left">
@@ -377,14 +369,14 @@
                                           Foreground="{DynamicResource OnAccentBrush}" StrokeThickness="2"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Immer aktuell" Style="{StaticResource SectionTitleTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Immer aktuell" Style="{StaticResource SubtitleTextBlockStyle}"
                                        Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Klar prüft beim Start und auf Wunsch auf GitHub nach einer neuen Version. Die Prüfsumme wird kontrolliert; installiert wird erst nach deiner Bestätigung."/>
                             <StackPanel Grid.Row="3">
-                                <TextBlock x:Name="UpdateVersionText" Style="{StaticResource SmallTextStyle}"
+                                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" x:Name="UpdateVersionText" Style="{StaticResource CaptionTextBlockStyle}"
                                            Text="Installierte Version 1.1.0"/>
-                                <TextBlock x:Name="UpdateStatusText" Style="{StaticResource SmallTextStyle}"
+                                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" x:Name="UpdateStatusText" Style="{StaticResource CaptionTextBlockStyle}"
                                            Margin="0,4,0,12" TextWrapping="Wrap"
                                            Text="Automatische Update-Prüfung beim Start aktiv."/>
                                 <Button x:Name="CheckUpdatesButton" Style="{StaticResource SecondaryButtonStyle}"
@@ -415,9 +407,9 @@
                                 <controls:IconView Data="{StaticResource IcoCalendar}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Wochenbeginn" Style="{StaticResource SectionTitleTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Wochenbeginn" Style="{StaticResource SubtitleTextBlockStyle}"
                                        Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Du entscheidest, ob deine Woche mit Montag oder Sonntag beginnt. Die Auswahl gilt überall."/>
                             <Border Grid.Row="3" Background="{DynamicResource InputBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     Padding="4" HorizontalAlignment="Left">
@@ -448,13 +440,12 @@
                                 <controls:IconView Data="{StaticResource IcoBell}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Erinnerungen" Style="{StaticResource SectionTitleTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Erinnerungen" Style="{StaticResource SubtitleTextBlockStyle}"
                                        Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Kurze Hinweise vor deinen Terminen – rechtzeitig, aber nicht aufdringlich."/>
                             <Grid Grid.Row="3">
-                                <TextBlock x:Name="RemindersStateText" Text="An" Style="{StaticResource MetaTextStyle}"
-                                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="RemindersStateText" Text="An" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
                                 <controls:ToggleSwitch x:Name="RemindersSwitch" HorizontalAlignment="Right"
                                                        Checked="RemindersSwitch_Changed" Unchecked="RemindersSwitch_Changed"
                                                        AutomationProperties.Name="Terminerinnerungen umschalten"/>
@@ -475,13 +466,12 @@
                                 <controls:IconView Data="{StaticResource IcoCalendarHeart}" Width="20" Height="20"
                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
-                            <TextBlock Grid.Row="1" Text="Feiertage" Style="{StaticResource SectionTitleTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Feiertage" Style="{StaticResource SubtitleTextBlockStyle}"
                                        Margin="0,12,0,0"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="2" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                        Text="Feiertage dezent im Monat markieren, damit freie Tage nicht untergehen."/>
                             <Grid Grid.Row="3">
-                                <TextBlock x:Name="HolidaysStateText" Text="An" Style="{StaticResource MetaTextStyle}"
-                                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="HolidaysStateText" Text="An" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
                                 <controls:ToggleSwitch x:Name="HolidaysSwitch" HorizontalAlignment="Right"
                                                        Checked="HolidaysSwitch_Changed" Unchecked="HolidaysSwitch_Changed"
                                                        AutomationProperties.Name="Feiertage umschalten"/>
@@ -512,48 +502,43 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Text="Übersicht" Style="{StaticResource SectionTitleTextStyle}"/>
-                        <TextBlock Grid.Row="1" Style="{StaticResource BodyTextStyle}" Margin="0,12,0,12"
+                        <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="Übersicht" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="1" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,12"
                                    Text="Was gerade in deinem persönlichen Raum liegt. Alle Einträge leben lokal auf diesem Gerät."/>
                         <UniformGrid Grid.Row="2" Columns="3" Rows="2" Margin="-8">
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="8"
                                     Padding="16,12">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="NotesCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
-                                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Notizen" Style="{StaticResource SmallTextStyle}" Margin="0,4,0,0"/>
+                                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Name="NotesCountText" Text="0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Notizen" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="8"
                                     Padding="16,12">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="TasksCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
-                                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Aufgaben" Style="{StaticResource SmallTextStyle}" Margin="0,4,0,0"/>
+                                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Name="TasksCountText" Text="0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Aufgaben" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="8"
                                     Padding="16,12">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="EventsCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
-                                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Termine" Style="{StaticResource SmallTextStyle}" Margin="0,4,0,0"/>
+                                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Name="EventsCountText" Text="0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Termine" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="8"
                                     Padding="16,12">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="ProjectsCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
-                                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Projekte" Style="{StaticResource SmallTextStyle}" Margin="0,4,0,0"/>
+                                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Name="ProjectsCountText" Text="0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Projekte" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Margin="8"
                                     Padding="16,12">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock x:Name="FilesCountText" Text="0" FontFamily="{StaticResource DisplayFont}" FontSize="29"
-                                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                    <TextBlock Text="Dateien" Style="{StaticResource SmallTextStyle}" Margin="0,4,0,0"/>
+                                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Name="FilesCountText" Text="0" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Dateien" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
@@ -575,20 +560,18 @@
                                       Foreground="{DynamicResource OnAccentBrush}" StrokeThickness="2"
                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <TextBlock Grid.Row="1" Text="Alles bleibt bei dir." Style="{StaticResource SectionTitleTextStyle}"
-                                   FontSize="22" LineHeight="28" Margin="0,12,0,0"/>
+                        <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Grid.Row="1" Text="Alles bleibt bei dir." Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0"/>
                         <StackPanel Grid.Row="2" Margin="0,12,0,12">
-                            <TextBlock Style="{StaticResource BodyTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Style="{StaticResource BodyTextBlockStyle}"
                                        Text="Deine Daten leben ausschließlich auf diesem PC. Kein Konto, keine Cloud, kein Tracking."/>
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="12,12"
                                     Margin="0,12,0,0">
-                                <TextBlock Text="%LOCALAPPDATA%\Klar\Daten" FontFamily="Cascadia Mono, Consolas"
-                                           FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}"
+                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="%LOCALAPPDATA%\Klar\Daten" Foreground="{DynamicResource TextSecondaryBrush}"
                                            TextWrapping="Wrap"/>
                             </Border>
                         </StackPanel>
                         <Border Grid.Row="3" Style="{StaticResource TagPillStyle}">
-                            <TextBlock Text="LOKAL · KEINE CLOUD" Style="{StaticResource TagTextStyle}"/>
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="LOKAL · KEINE CLOUD" Style="{StaticResource CaptionTextBlockStyle}"/>
                         </Border>
                     </Grid>
                 </Border>
@@ -601,8 +584,8 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,24,0" VerticalAlignment="Center">
-                            <TextBlock Text="Neu anfangen" Style="{StaticResource SectionTitleTextStyle}" FontSize="22"/>
-                            <TextBlock Style="{StaticResource BodyTextStyle}" Margin="0,12,0,0" MaxWidth="660"
+                            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="Neu anfangen" Style="{StaticResource SubtitleTextBlockStyle}"/>
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,0" MaxWidth="660"
                                        HorizontalAlignment="Left"
                                        Text="Löscht Notizen, Termine, Aufgaben, Projekte, Dateien und Einstellungen endgültig. Danach beginnt Klar wieder mit der Willkommensführung."/>
                         </StackPanel>
@@ -611,7 +594,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <controls:IconView Data="{StaticResource IcoTrash}" Width="16" Height="16"
                                           Foreground="{DynamicResource TextSecondaryBrush}"/>
-                                <TextBlock Text="Daten zurücksetzen" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Daten zurücksetzen" Margin="8,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                     </Grid>

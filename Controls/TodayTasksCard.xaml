@@ -13,11 +13,10 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0">
-                <TextBlock Text="Heute fällig" Style="{StaticResource CardTitleTextStyle}"/>
+                <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="Heute fällig" Style="{StaticResource SubtitleTextBlockStyle}"/>
                 <Border Background="{DynamicResource AccentBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4"
                         HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <TextBlock x:Name="OpenBadgeText" Text="2 OFFEN" FontFamily="{StaticResource TextFont}"
-                               FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource OnAccentBrush}"/>
+                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="OpenBadgeText" Text="2 OFFEN" Foreground="{DynamicResource OnAccentBrush}"/>
                 </Border>
             </Grid>
 
@@ -36,13 +35,9 @@
                             <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                 <TextBlock Text="{Binding Title}">
                                     <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="FontFamily" Value="{StaticResource TextFont}"/>
-                                            <Setter Property="FontSize" Value="13"/>
-                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
                                             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
                                             <Setter Property="TextWrapping" Value="Wrap"/>
-                                            <Setter Property="LineHeight" Value="18"/>
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsDone}" Value="True">
                                                     <Setter Property="TextDecorations" Value="Strikethrough"/>
@@ -52,20 +47,20 @@
                                         </Style>
                                     </TextBlock.Style>
                                 </TextBlock>
-                                <TextBlock Text="{Binding Detail}" Style="{StaticResource SmallTextStyle}"
+                                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="{Binding Detail}" Style="{StaticResource CaptionTextBlockStyle}"
                                            Margin="0,4,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                         </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBlock x:Name="EmptyHint" Grid.Row="1" Text="Für heute ist nichts fällig."
-                       Style="{StaticResource SmallTextStyle}" Margin="0,12,0,0"
+            <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" x:Name="EmptyHint" Grid.Row="1" Text="Für heute ist nichts fällig."
+                       Style="{StaticResource CaptionTextBlockStyle}" Margin="0,12,0,0"
                        VerticalAlignment="Top" Visibility="Collapsed"/>
 
             <ProgressBar x:Name="TodayProgress" Grid.Row="3" Style="{StaticResource AccentProgressStyle}"
                          Minimum="0" Maximum="100" Value="0"/>
-            <TextBlock x:Name="TodayProgressText" Grid.Row="4" Style="{StaticResource SmallTextStyle}"
+            <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" x:Name="TodayProgressText" Grid.Row="4" Style="{StaticResource CaptionTextBlockStyle}"
                        Margin="0,8,0,0" Text="0 von 0 erledigt"/>
         </Grid>
     </Border>

@@ -20,21 +20,20 @@
                               VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}"/>
                 </Border>
                 <Border Style="{StaticResource TagPillStyle}" HorizontalAlignment="Right" VerticalAlignment="Top">
-                    <TextBlock Text="{Binding Kind}" Style="{StaticResource TagTextStyle}"/>
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Kind}" Style="{StaticResource CaptionTextBlockStyle}"/>
                 </Border>
             </Grid>
 
             <StackPanel Grid.Row="1" Margin="0,12,0,8" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitleTextStyle}" FontSize="18"
-                           LineHeight="23" MaxHeight="48" TextTrimming="CharacterEllipsis"/>
-                <TextBlock Text="{Binding KindAndSize}" Style="{StaticResource MetaTextStyle}" Margin="0,8,0,0"/>
+                <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding Title}" Style="{StaticResource BodyLargeStrongTextBlockStyle}" MaxHeight="48" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding KindAndSize}" Style="{StaticResource CaptionTextBlockStyle}" Margin="0,8,0,0"/>
             </StackPanel>
 
             <Grid Grid.Row="2">
-                <TextBlock Text="{Binding ModifiedLabel, StringFormat='Geändert: {0}'}" Style="{StaticResource SmallTextStyle}"
+                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="{Binding ModifiedLabel, StringFormat='Geändert: {0}'}" Style="{StaticResource CaptionTextBlockStyle}"
                            VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBlock Text="Öffnen" Style="{StaticResource MetaTextStyle}" VerticalAlignment="Center"/>
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Öffnen" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"/>
                     <controls:IconView Data="{StaticResource IcoArrowUpRight}" Width="16" Height="16" Margin="8,0,0,0"
                               VerticalAlignment="Center"/>
                 </StackPanel>

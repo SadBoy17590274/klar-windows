@@ -1,17 +1,17 @@
-# Klar 1.11.0 – Windows-App
+# Klar 1.12.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; oben im Hauptfenster stehen nur die zentrale Suche und die Hauptaktion. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
 > **Bestehende Installation aktualisieren:** Wer Klar bereits installiert hat, muss nichts neu herunterladen oder neu installieren. Klar findet das neue Release automatisch beim Start oder über **Einstellungen → Allgemein → Nach Updates suchen** und installiert es nach Klick auf **„Jetzt aktualisieren“**.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.11.0/Klar-Setup-1.11.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.11.0/Klar-Portable-1.11.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.11.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.12.0/Klar-Setup-1.12.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.12.0/Klar-Portable-1.12.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.12.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.11.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.11.0) den Installer **`Klar-Setup-1.11.0-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.12.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.12.0) den Installer **`Klar-Setup-1.12.0-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -19,15 +19,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.11.0/Klar-Portable-1.11.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.12.0/Klar-Portable-1.12.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.11.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.12.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.11.0-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.11.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.12.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.12.0-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -105,7 +105,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 ## Galerie
 
-> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.11.0 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.12.0 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten Schwarz-Weiß-Design und dem App-Icon mit weißem Hintergrund und schwarzem K.
 
 ### Dunkelmodus
 
@@ -146,6 +146,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 - **Overlays und innere Controls:** Karten, Dialoge, Suchergebnisse, Toasts, die Willkommenskarte und Tooltips liegen außen auf 8 px (`OverlayCornerRadius`), ihre Buttons und Eingaben innen auf 4 px (`ControlCornerRadius`).
 - **Fluent-Spacing (4-px-Raster):** Sämtliche Layout-Abstände und expliziten Breiten und Höhen sind Vielfache von 4 px. Seiten nutzen **36 px** seitlich und unten sowie **40 px** oberhalb des Seitenkopfs. Zwischen Karten liegen **16 px** Gutter, Karten haben **16 px** Innenabstand, zwischen Kartenkopf und Inhalt liegen **12 px** und zwischen Icon und Text **8 px**.
 - **Dialoge und Formulare:** **32 px** oben, **24 px** unten und vor den Aktionen, **24 px** zwischen nebeneinanderliegenden Eingaben, **20 px** zwischen Absätzen, **16 px** zwischen Formularzeilen, **12 px** vom Formularkopf zum ersten Eingabefeld und **8 px** zwischen Label und Eingabefeld. Der Abstand zwischen Titel und erstem Beschreibungstext beträgt **24 px**.
+- **Windows-Fluent-Typografie:** Klar verwendet `Segoe UI Variable` in den optischen Größen Small, Text und Display. Verbindliche Type Ramp: `CaptionTextBlockStyle` (12/16 Regular), `BodyTextBlockStyle` (14/20 Regular), `BodyStrongTextBlockStyle` (14/20 SemiBold), `BodyLargeTextBlockStyle` (18/24 Regular), `BodyLargeStrongTextBlockStyle` (18/24 SemiBold), `SubtitleTextBlockStyle` (20/28 SemiBold), `TitleTextBlockStyle` (28/36 SemiBold), `TitleLargeTextBlockStyle` (40/52 SemiBold) und `DisplayTextBlockStyle` (68/92 SemiBold). Erlaubt sind nur Regular und SemiBold; Regular ist nie kleiner als 12 px, SemiBold nie kleiner als 14 px. Textblöcke beziehen ihre Typografie direkt aus diesen zentralen Styles, ohne lokale Schriftgrößen, Zeilenhöhen oder Schnitte.
 - **Streng monochrom, keine Verläufe:** Alle Akzente – aktive Icons, Buttons, Terminpunkte, Heute-Kreis, Fortschrittsbalken, Schalter und ausgewählte Modus-Vorschau – beziehen sich auf `AccentBrush` und `OnAccentBrush`. Im Dunkelmodus ist der Kontrastton Weiß `#F5F5F5` mit dunkler Schrift, im Hellmodus Schwarz `#171717` mit heller Schrift. Flächen, Rahmen, Hover- und Auswahlzustände verwenden ausschließlich abgestufte Grautöne.
 - **App-Icon:** Weißer, abgerundeter Hintergrund mit schwarzem K. Dieselben Bilddaten werden für Fenster, Taskleiste, Installer und Download-Seite verwendet.
 - **Taskleisten-Icon:** Klar setzt beim Start die feste AppUserModelID `SadBoy17590274.Klar.Desktop`; die Startmenü- und Desktop-Verknüpfungen des Installers verwenden dieselbe ID und das EXE-Icon. Falls Windows nach einem Update noch ein zwischengespeichertes früheres Icon zeigt: Klar schließen, das alte Taskleisten-Symbol lösen, die App neu starten und bei Bedarf neu anheften. Alternativ hilft ein Neustart des Windows-Explorers oder `ie4uinit.exe -show`.

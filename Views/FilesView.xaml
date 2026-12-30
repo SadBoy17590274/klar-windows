@@ -36,11 +36,10 @@
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
-                    <TextBlock x:Name="EmptyTitle" Text="Noch keine Dateien" FontFamily="{StaticResource DisplayFont}"
-                               FontSize="24" FontWeight="SemiBold"
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" x:Name="EmptyTitle" Text="Noch keine Dateien"
                                Foreground="{DynamicResource TextPrimaryBrush}"
                                HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                    <TextBlock x:Name="EmptyText" Text="" Style="{StaticResource BodyTextStyle}"
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="EmptyText" Text="" Style="{StaticResource BodyTextBlockStyle}"
                                TextWrapping="Wrap" TextAlignment="Center" MaxWidth="468" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>

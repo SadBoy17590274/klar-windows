@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:KlarPrototype.Controls"
              x:Name="Root">
-    <Grid Height="80" Margin="0,0,0,16" controls:Motion.Reveal="True">
+    <Grid Height="88" Margin="0,0,0,16" controls:Motion.Reveal="True">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
@@ -13,11 +13,11 @@
             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                 <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                         VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding Eyebrow, ElementName=Root}" Style="{StaticResource EyebrowTextStyle}"
+                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Eyebrow, ElementName=Root}" Style="{StaticResource BodyStrongTextBlockStyle}"
                            Margin="8,0,0,0"/>
             </StackPanel>
-            <TextBlock Text="{Binding Title, ElementName=Root}" Style="{StaticResource PageTitleTextStyle}"/>
-            <TextBlock Text="{Binding Subtitle, ElementName=Root}" Style="{StaticResource SubtitleTextStyle}"
+            <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding Title, ElementName=Root}" Style="{StaticResource TitleTextBlockStyle}"/>
+            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Subtitle, ElementName=Root}" Style="{StaticResource BodyTextBlockStyle}"
                        Margin="0,4,0,0" MaxWidth="620" HorizontalAlignment="Left"/>
         </StackPanel>
 

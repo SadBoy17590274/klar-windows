@@ -36,11 +36,10 @@
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
-                    <TextBlock Text="Noch keine Projekte" FontFamily="{StaticResource DisplayFont}" FontSize="24"
-                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Noch keine Projekte" Foreground="{DynamicResource TextPrimaryBrush}"
                                HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                    <TextBlock Text="Mit „Projekt“ oben rechts gibst du einer Idee eine Richtung. Fortschritt und nächster Schritt bleiben lokal gespeichert."
-                               Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Mit „Projekt“ oben rechts gibst du einer Idee eine Richtung. Fortschritt und nächster Schritt bleiben lokal gespeichert."
+                               Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" TextAlignment="Center"
                                MaxWidth="460" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>

@@ -385,19 +385,17 @@ public partial class MainWindow : Window
         }
 
         OnboardingContent.Children.Clear();
-        OnboardingContent.Children.Add(new TextBlock
+        var eyebrow = new TextBlock
         {
             Text = step.Eyebrow,
-            Style = (Style)FindResource("EyebrowTextStyle")
-        });
+            Style = (Style)FindResource("BodyStrongTextBlockStyle")
+        };
+        eyebrow.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+        OnboardingContent.Children.Add(eyebrow);
         var title = new TextBlock
         {
             Text = step.Title,
-            FontFamily = (FontFamily)FindResource("DisplayFont"),
-            FontSize = 34,
-            FontWeight = FontWeights.SemiBold,
-            LineHeight = 40,
-            TextWrapping = TextWrapping.Wrap,
+            Style = (Style)FindResource("TitleLargeTextBlockStyle"),
             Margin = new Thickness(0, 8, 0, 0)
         };
         title.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
@@ -406,12 +404,10 @@ public partial class MainWindow : Window
         var summary = new TextBlock
         {
             Text = step.Summary,
-            Style = (Style)FindResource("BodyTextStyle"),
-            FontSize = 14,
-            LineHeight = 21,
-            TextWrapping = TextWrapping.Wrap,
+            Style = (Style)FindResource("BodyTextBlockStyle"),
             Margin = new Thickness(0, 12, 0, 0)
         };
+        summary.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
         OnboardingContent.Children.Add(summary);
 
         var featureGrid = new UniformGrid
@@ -433,19 +429,18 @@ public partial class MainWindow : Window
             };
             callout.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
             var calloutPanel = new StackPanel();
-            calloutPanel.Children.Add(new TextBlock
+            var calloutTitle = new TextBlock
             {
                 Text = step.CalloutTitle ?? string.Empty,
-                Style = (Style)FindResource("EyebrowTextStyle"),
-                FontSize = 9.5
-            });
+                Style = (Style)FindResource("BodyStrongTextBlockStyle")
+            };
+            calloutTitle.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+            calloutPanel.Children.Add(calloutTitle);
             var path = new TextBlock
             {
                 Text = step.CalloutText,
-                FontFamily = new FontFamily("Cascadia Mono, Consolas"),
-                FontSize = 12.5,
-                Margin = new Thickness(0, 8, 0, 0),
-                TextWrapping = TextWrapping.Wrap
+                Style = (Style)FindResource("BodyTextBlockStyle"),
+                Margin = new Thickness(0, 8, 0, 0)
             };
             path.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
             calloutPanel.Children.Add(path);
@@ -489,21 +484,18 @@ public partial class MainWindow : Window
         var featureTitle = new TextBlock
         {
             Text = feature.Title,
-            FontFamily = (FontFamily)FindResource("TextFont"),
-            FontSize = 12.5,
-            FontWeight = FontWeights.SemiBold
+            Style = (Style)FindResource("BodyStrongTextBlockStyle")
         };
         featureTitle.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
         textPanel.Children.Add(featureTitle);
         var description = new TextBlock
         {
             Text = feature.Text,
-            Style = (Style)FindResource("SmallTextStyle"),
-            FontSize = 11.5,
-            LineHeight = 16,
+            Style = (Style)FindResource("CaptionTextBlockStyle"),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 4, 0, 0)
         };
+        description.SetResourceReference(TextBlock.ForegroundProperty, "TextTertiaryBrush");
         textPanel.Children.Add(description);
         Grid.SetColumn(textPanel, 1);
         row.Children.Add(textPanel);
@@ -744,14 +736,14 @@ public partial class MainWindow : Window
         {
             entry.Icon.Foreground = (Brush)FindResource("AccentBrush");
             entry.Label.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
-            entry.Label.FontWeight = FontWeights.SemiBold;
+            entry.Label.Style = (Style)FindResource("BodyStrongTextBlockStyle");
             entry.Button.SetResourceReference(Control.BackgroundProperty, "SelectedBgBrush");
         }
         else
         {
             entry.Icon.SetResourceReference(Control.ForegroundProperty, "TextSecondaryBrush");
             entry.Label.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
-            entry.Label.FontWeight = FontWeights.Medium;
+            entry.Label.Style = (Style)FindResource("BodyTextBlockStyle");
             entry.Button.Background = Brushes.Transparent;
         }
     }
@@ -783,14 +775,14 @@ public partial class MainWindow : Window
         {
             icon.Foreground = (Brush)FindResource("AccentBrush");
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
-            label.FontWeight = FontWeights.SemiBold;
+            label.Style = (Style)FindResource("BodyStrongTextBlockStyle");
             button.SetResourceReference(Control.BackgroundProperty, "SelectedBgBrush");
         }
         else
         {
             icon.SetResourceReference(Control.ForegroundProperty, "TextSecondaryBrush");
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
-            label.FontWeight = FontWeights.Medium;
+            label.Style = (Style)FindResource("BodyTextBlockStyle");
             button.Background = Brushes.Transparent;
         }
     }
@@ -1142,12 +1134,14 @@ public partial class MainWindow : Window
         SearchResultsCount.Text = results.Count == 1 ? "1 Treffer" : $"{results.Count} Treffer";
         if (results.Count == 0)
         {
-            SearchResultsList.Children.Add(new TextBlock
+            var noResults = new TextBlock
             {
                 Text = $"Keine Treffer für „{query.Trim()}“. Versuch es mit einem anderen Begriff.",
-                Style = (Style)FindResource("BodyTextStyle"),
+                Style = (Style)FindResource("BodyTextBlockStyle"),
                 Margin = new Thickness(12, 12, 12, 12)
-            });
+            };
+            noResults.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
+            SearchResultsList.Children.Add(noResults);
         }
         foreach (var result in results)
             SearchResultsList.Children.Add(BuildSearchResultButton(result));
@@ -1180,7 +1174,6 @@ public partial class MainWindow : Window
     private Button BuildSearchResultButton(SearchItem item)
     {
         var accent = (Brush)FindResource("AccentBrush");
-        var textFont = (FontFamily)FindResource("TextFont");
         var icon = new IconView
         {
             Data = (Geometry)FindResource(item.IconKey), Width = 20, Height = 20,
@@ -1189,15 +1182,16 @@ public partial class MainWindow : Window
         };
         var title = new TextBlock
         {
-            Text = item.Title, FontFamily = textFont, FontSize = 13, FontWeight = FontWeights.SemiBold,
+            Text = item.Title, Style = (Style)FindResource("BodyStrongTextBlockStyle"),
             TextTrimming = TextTrimming.CharacterEllipsis
         };
         title.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
         var subtitle = new TextBlock
         {
-            Text = item.Subtitle, Style = (Style)FindResource("SmallTextStyle"),
+            Text = item.Subtitle, Style = (Style)FindResource("CaptionTextBlockStyle"),
             Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis
         };
+        subtitle.SetResourceReference(TextBlock.ForegroundProperty, "TextTertiaryBrush");
         var textStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         textStack.Children.Add(title);
         textStack.Children.Add(subtitle);
@@ -1209,7 +1203,8 @@ public partial class MainWindow : Window
             HorizontalAlignment = HorizontalAlignment.Right
         };
         pill.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
-        var kind = new TextBlock { Text = item.Kind, Style = (Style)FindResource("TagTextStyle"), FontSize = 10.5 };
+        var kind = new TextBlock { Text = item.Kind, Style = (Style)FindResource("CaptionTextBlockStyle") };
+        kind.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
         pill.Child = kind;
 
         var grid = new Grid();
@@ -1678,12 +1673,9 @@ public partial class MainWindow : Window
     {
         if (_dialogOpen) return;
         var body = new StackPanel();
-        body.Children.Add(new TextBlock
-        {
-            Text = $"Möchtest du „{task.Title}“ wirklich löschen? Die Aufgabe wird dauerhaft von diesem Gerät entfernt.",
-            Style = (Style)FindResource("BodyTextStyle"),
-            Margin = new Thickness(0)
-        });
+        body.Children.Add(StyledText(
+            $"Möchtest du „{task.Title}“ wirklich löschen? Die Aufgabe wird dauerhaft von diesem Gerät entfernt.",
+            "BodyTextBlockStyle", "TextSecondaryBrush"));
         var buttons = new List<Button>
         {
             DialogButton("Abbrechen", false, CloseDialog),
@@ -1705,20 +1697,18 @@ public partial class MainWindow : Window
     {
         if (_dialogOpen) return;
         var body = new StackPanel();
-        body.Children.Add(new TextBlock
-        {
-            Text = "Alle Notizen, Termine, Aufgaben, Projekte, Dateien und Einstellungen werden dauerhaft von diesem Gerät gelöscht. Danach beginnst du wieder mit der Willkommensführung.",
-            Style = (Style)FindResource("BodyTextStyle"),
-            Margin = new Thickness(0, 0, 0, 20)
-        });
+        var resetText = StyledText(
+            "Alle Notizen, Termine, Aufgaben, Projekte, Dateien und Einstellungen werden dauerhaft von diesem Gerät gelöscht. Danach beginnst du wieder mit der Willkommensführung.",
+            "BodyTextBlockStyle", "TextSecondaryBrush");
+        resetText.Margin = new Thickness(0, 0, 0, 20);
+        body.Children.Add(resetText);
         var notice = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(12, 12, 12, 12) };
         notice.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
-        notice.Child = new TextBlock
-        {
-            Text = "Dieser Schritt lässt sich nicht rückgängig machen. Der Updater-Verlauf bleibt erhalten.",
-            Style = (Style)FindResource("SmallTextStyle"),
-            TextWrapping = TextWrapping.Wrap
-        };
+        var noticeText = StyledText(
+            "Dieser Schritt lässt sich nicht rückgängig machen. Der Updater-Verlauf bleibt erhalten.",
+            "CaptionTextBlockStyle", "TextTertiaryBrush");
+        noticeText.TextWrapping = TextWrapping.Wrap;
+        notice.Child = noticeText;
         body.Children.Add(notice);
         var buttons = new List<Button>
         {
@@ -1750,11 +1740,7 @@ public partial class MainWindow : Window
     {
         if (_dialogOpen) return;
         var body = new StackPanel();
-        body.Children.Add(new TextBlock
-        {
-            Text = message,
-            Style = (Style)FindResource("BodyTextStyle")
-        });
+        body.Children.Add(StyledText(message, "BodyTextBlockStyle", "TextSecondaryBrush"));
         var buttons = new List<Button> { DialogButton("Verstanden", true, CloseDialog) };
         ShowDialog("HINWEIS", title, body, "Klar · lokal auf diesem Gerät", buttons);
     }
@@ -1763,12 +1749,7 @@ public partial class MainWindow : Window
     {
         if (_dialogOpen) return;
         var body = new StackPanel();
-        body.Children.Add(new TextBlock
-        {
-            Text = message,
-            Style = (Style)FindResource("BodyTextStyle"),
-            TextWrapping = TextWrapping.Wrap
-        });
+        body.Children.Add(StyledText(message, "BodyTextBlockStyle", "TextSecondaryBrush"));
         var buttons = new List<Button> { DialogButton("Verstanden", true, CloseDialog) };
         ShowDialog(eyebrow, title, body, "Klar · lokal auf diesem Gerät", buttons);
     }
@@ -1778,8 +1759,7 @@ public partial class MainWindow : Window
         var box = new TextBox
         {
             Text = text,
-            Style = (Style)FindResource("InputTextBoxStyle"),
-            FontSize = 13.5
+            Style = (Style)FindResource("InputTextBoxStyle")
         };
         if (multiline)
         {
@@ -1793,15 +1773,20 @@ public partial class MainWindow : Window
         return box;
     }
 
+    private TextBlock StyledText(string text, string styleKey, string? foregroundKey = null)
+    {
+        var block = new TextBlock { Text = text, Style = (Style)FindResource(styleKey) };
+        if (foregroundKey is not null)
+            block.SetResourceReference(TextBlock.ForegroundProperty, foregroundKey);
+        return block;
+    }
+
     private FrameworkElement Field(string label, TextBox box, double bottomMargin)
     {
         var panel = new StackPanel { Margin = new Thickness(0, 0, 0, bottomMargin) };
-        panel.Children.Add(new TextBlock
-        {
-            Text = label,
-            Style = (Style)FindResource("LabelTextStyle"),
-            FontSize = 10.5
-        });
+        var labelBlock = StyledText(label, "BodyStrongTextBlockStyle", "TextSecondaryBrush");
+        labelBlock.Margin = new Thickness(0, 0, 0, 8);
+        panel.Children.Add(labelBlock);
         AutomationProperties.SetName(box, GermanFormat.Capitalize(label.ToLower(GermanFormat.Culture)));
         panel.Children.Add(box);
         return panel;
@@ -1810,11 +1795,8 @@ public partial class MainWindow : Window
     private FrameworkElement CreateToggleRow(string label, bool isChecked, out ToggleSwitch toggle)
     {
         var grid = new Grid { Margin = new Thickness(0) };
-        var text = new TextBlock
-        {
-            Text = label, Style = (Style)FindResource("BodyTextStyle"),
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        var text = StyledText(label, "BodyTextBlockStyle", "TextSecondaryBrush");
+        text.VerticalAlignment = VerticalAlignment.Center;
         toggle = new ToggleSwitch
         {
             IsChecked = isChecked, HorizontalAlignment = HorizontalAlignment.Right,
@@ -1829,10 +1811,9 @@ public partial class MainWindow : Window
     private FrameworkElement CreateStatusRow(string selected, List<RadioButton>? radios = null)
     {
         var wrapper = new StackPanel();
-        wrapper.Children.Add(new TextBlock
-        {
-            Text = "STATUS", Style = (Style)FindResource("LabelTextStyle"), FontSize = 10.5
-        });
+        var statusLabel = StyledText("STATUS", "BodyStrongTextBlockStyle", "TextSecondaryBrush");
+        statusLabel.Margin = new Thickness(0, 0, 0, 8);
+        wrapper.Children.Add(statusLabel);
         var holder = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(4), HorizontalAlignment = HorizontalAlignment.Left };
         holder.SetResourceReference(Border.BackgroundProperty, "InputBgBrush");
         var stack = new StackPanel { Orientation = Orientation.Horizontal };
@@ -1859,8 +1840,7 @@ public partial class MainWindow : Window
         {
             Style = (Style)FindResource(primary ? "PrimaryButtonStyle" : "SecondaryButtonStyle"),
             Height = 40, Margin = new Thickness(8, 0, 0, 0),
-            Padding = new Thickness(16, 0, 16, 0),
-            FontSize = 12.5
+            Padding = new Thickness(16, 0, 16, 0)
         };
         if (iconKey is null)
         {
@@ -1878,7 +1858,8 @@ public partial class MainWindow : Window
             content.Children.Add(icon);
             content.Children.Add(new TextBlock
             {
-                Text = label, Margin = new Thickness(8, 0, 0, 0),
+                Text = label, Style = (Style)FindResource("BodyStrongTextBlockStyle"),
+                Margin = new Thickness(8, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center
             });
             button.Content = content;
@@ -2102,23 +2083,21 @@ public partial class MainWindow : Window
     private void ShowUpdateAvailableDialog(UpdateInfo info)
     {
         var body = new StackPanel();
-        body.Children.Add(new TextBlock
-        {
-            Text = $"Installierte Version {info.CurrentVersion}  →  verfügbare Version {info.Version}",
-            Style = (Style)FindResource("MetaTextStyle"),
-            Margin = new Thickness(0, 0, 0, 20),
-            TextWrapping = TextWrapping.Wrap
-        });
+        var versionText = StyledText(
+            $"Installierte Version {info.CurrentVersion}  →  verfügbare Version {info.Version}",
+            "CaptionTextBlockStyle", "TextSecondaryBrush");
+        versionText.Margin = new Thickness(0, 0, 0, 20);
+        versionText.TextWrapping = TextWrapping.Wrap;
+        body.Children.Add(versionText);
 
         var notesBlock = CreateReleaseNotesBlock(info.ReleaseNotes);
         if (notesBlock is not null) body.Children.Add(notesBlock);
 
-        body.Children.Add(new TextBlock
-        {
-            Text = "Mit „Jetzt aktualisieren“ wird der Installer von GitHub geladen, per SHA-256 geprüft und installiert. Klar wird dafür kurz geschlossen und danach neu gestartet. Deine lokalen Dateien bleiben erhalten.",
-            Style = (Style)FindResource("BodyTextStyle"),
-            Margin = new Thickness(0, notesBlock is null ? 0 : 20, 0, 0)
-        });
+        var updateText = StyledText(
+            "Mit „Jetzt aktualisieren“ wird der Installer von GitHub geladen, per SHA-256 geprüft und installiert. Klar wird dafür kurz geschlossen und danach neu gestartet. Deine lokalen Dateien bleiben erhalten.",
+            "BodyTextBlockStyle", "TextSecondaryBrush");
+        updateText.Margin = new Thickness(0, notesBlock is null ? 0 : 20, 0, 0);
+        body.Children.Add(updateText);
 
         var buttons = new List<Button>
         {
@@ -2133,12 +2112,7 @@ public partial class MainWindow : Window
     private void ShowUpdateNoticeDialog(string eyebrow, string title, string message)
     {
         var body = new StackPanel();
-        body.Children.Add(new TextBlock
-        {
-            Text = message,
-            Style = (Style)FindResource("BodyTextStyle"),
-            TextWrapping = TextWrapping.Wrap
-        });
+        body.Children.Add(StyledText(message, "BodyTextBlockStyle", "TextSecondaryBrush"));
         var buttons = new List<Button> { DialogButton("Schließen", true, CloseDialog) };
         ShowDialog(eyebrow, title, body, "Klar · Update", buttons);
     }
@@ -2154,13 +2128,7 @@ public partial class MainWindow : Window
             Padding = new Thickness(16, 12, 16, 12)
         };
         block.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
-        block.Child = new TextBlock
-        {
-            Text = readable,
-            Style = (Style)FindResource("BodyTextStyle"),
-            TextWrapping = TextWrapping.Wrap,
-            LineHeight = 19
-        };
+        block.Child = StyledText(readable, "BodyTextBlockStyle", "TextSecondaryBrush");
         return block;
     }
 
@@ -2199,11 +2167,7 @@ public partial class MainWindow : Window
         try
         {
             var body = new StackPanel();
-            var statusText = new TextBlock
-            {
-                Text = "Verbindung zu GitHub …",
-                Style = (Style)FindResource("BodyTextStyle")
-            };
+            var statusText = StyledText("Verbindung zu GitHub …", "BodyTextBlockStyle", "TextSecondaryBrush");
             var progressBar = new ProgressBar
             {
                 Style = (Style)FindResource("AccentProgressStyle"),
@@ -2213,11 +2177,7 @@ public partial class MainWindow : Window
                 Value = 0,
                 Margin = new Thickness(0, 16, 0, 12)
             };
-            var detailText = new TextBlock
-            {
-                Text = info.InstallerFileName,
-                Style = (Style)FindResource("SmallTextStyle")
-            };
+            var detailText = StyledText(info.InstallerFileName, "CaptionTextBlockStyle", "TextTertiaryBrush");
             body.Children.Add(statusText);
             body.Children.Add(progressBar);
             body.Children.Add(detailText);

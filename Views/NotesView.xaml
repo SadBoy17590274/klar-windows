@@ -36,11 +36,10 @@
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
-                    <TextBlock Text="Noch keine Notizen" FontFamily="{StaticResource DisplayFont}" FontSize="24"
-                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Noch keine Notizen" Foreground="{DynamicResource TextPrimaryBrush}"
                                HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                    <TextBlock Text="Mit „Neue Notiz“ oben rechts hältst du deinen ersten Gedanken fest. Alles wird automatisch lokal gespeichert."
-                               Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Mit „Neue Notiz“ oben rechts hältst du deinen ersten Gedanken fest. Alles wird automatisch lokal gespeichert."
+                               Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" TextAlignment="Center"
                                MaxWidth="440" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>

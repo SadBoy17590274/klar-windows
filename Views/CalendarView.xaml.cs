@@ -63,9 +63,7 @@ public partial class CalendarView : UserControl
             var text = new TextBlock
             {
                 Text = WeekdayShort[day],
-                FontFamily = (FontFamily)FindResource("TextFont"),
-                FontSize = 10.5,
-                FontWeight = FontWeights.SemiBold,
+                Style = (Style)FindResource("BodyStrongTextBlockStyle"),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -82,8 +80,6 @@ public partial class CalendarView : UserControl
         var offset = ((int)first.DayOfWeek - (int)AppState.WeekStart + 7) % 7;
         var gridStart = first.AddDays(-offset);
         var accent = (Brush)FindResource("AccentBrush");
-        var displayFont = (FontFamily)FindResource("DisplayFont");
-        var textFont = (FontFamily)FindResource("TextFont");
 
         for (var i = 0; i < 42; i++)
         {
@@ -141,9 +137,7 @@ public partial class CalendarView : UserControl
             var number = new TextBlock
             {
                 Text = date.Day.ToString(),
-                FontFamily = displayFont,
-                FontSize = 13.5,
-                FontWeight = isToday ? FontWeights.SemiBold : FontWeights.Medium,
+                Style = (Style)FindResource(isToday ? "BodyStrongTextBlockStyle" : "BodyTextBlockStyle"),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -169,7 +163,7 @@ public partial class CalendarView : UserControl
             }
             foreach (var ev in dayEvents.Take(_maxEventsPerDay))
             {
-                var chip = BuildEventChip(ev, textFont, accent, isOutside);
+                var chip = BuildEventChip(ev, accent, isOutside);
                 eventsPanel.Children.Add(chip);
             }
             Grid.SetRow(eventsPanel, 1);
@@ -180,7 +174,7 @@ public partial class CalendarView : UserControl
         }
     }
 
-    private Border BuildEventChip(CalendarEvent ev, FontFamily textFont, Brush accent, bool muted)
+    private Border BuildEventChip(CalendarEvent ev, Brush accent, bool muted)
     {
         var chip = new Border
         {
@@ -211,9 +205,7 @@ public partial class CalendarView : UserControl
         var title = new TextBlock
         {
             Text = ev.Title,
-            FontFamily = textFont,
-            FontSize = 11,
-            FontWeight = FontWeights.Medium,
+            Style = (Style)FindResource("CaptionTextBlockStyle"),
             TextTrimming = TextTrimming.CharacterEllipsis,
             VerticalAlignment = VerticalAlignment.Center
         };

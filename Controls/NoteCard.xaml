@@ -15,7 +15,7 @@
 
             <Grid Grid.Row="0">
                 <Border Style="{StaticResource TagPillStyle}" HorizontalAlignment="Left">
-                    <TextBlock Text="{Binding Tag}" Style="{StaticResource TagTextStyle}"/>
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Tag}" Style="{StaticResource CaptionTextBlockStyle}"/>
                 </Border>
                 <Border HorizontalAlignment="Right" VerticalAlignment="Center"
                         Visibility="{Binding Pinned, Converter={StaticResource BoolToVis}}">
@@ -23,7 +23,7 @@
                         <controls:IconView Data="{StaticResource IcoPinSolid}" IsFilled="True"
                                   Foreground="{DynamicResource AccentBrush}" Width="12" Height="12"
                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="Angepinnt" Style="{StaticResource SmallTextStyle}" Margin="8,0,0,0"/>
+                        <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Angepinnt" Style="{StaticResource CaptionTextBlockStyle}" Margin="8,0,0,0"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -33,17 +33,17 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitleTextStyle}"
-                           MaxHeight="48" TextTrimming="CharacterEllipsis"/>
-                <TextBlock Grid.Row="1" Text="{Binding Excerpt}" Style="{StaticResource BodyTextStyle}"
+                <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding Title}" Style="{StaticResource SubtitleTextBlockStyle}"
+                           MaxHeight="56" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Grid.Row="1" Text="{Binding Excerpt}" Style="{StaticResource BodyTextBlockStyle}"
                            Margin="0,8,0,0" MaxHeight="84" TextTrimming="CharacterEllipsis"/>
             </Grid>
 
             <Grid Grid.Row="2">
-                <TextBlock Text="{Binding UpdatedLabel}" Style="{StaticResource SmallTextStyle}"
+                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="{Binding UpdatedLabel}" Style="{StaticResource CaptionTextBlockStyle}"
                            VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBlock Text="Öffnen" Style="{StaticResource MetaTextStyle}" VerticalAlignment="Center"/>
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Öffnen" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"/>
                     <controls:IconView Data="{StaticResource IcoArrowUpRight}" Width="16" Height="16" Margin="8,0,0,0"
                               VerticalAlignment="Center"/>
                 </StackPanel>

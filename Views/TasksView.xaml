@@ -19,8 +19,7 @@
                             Padding="16,0" Margin="0"
                             Effect="{x:Null}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Tag="SummaryText" Text="4 von 6 erledigt"
-                                       FontFamily="{StaticResource TextFont}" FontSize="12.5" FontWeight="SemiBold"
+                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Tag="SummaryText" Text="4 von 6 erledigt"
                                        Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                             <ProgressBar Tag="SummaryProgress" Style="{StaticResource AccentProgressStyle}"
                                          Width="84" Height="8" Margin="12,0,0,0" Minimum="0" Maximum="100"
@@ -56,11 +55,10 @@
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
-                    <TextBlock Text="Noch keine Aufgaben" FontFamily="{StaticResource DisplayFont}" FontSize="24"
-                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Noch keine Aufgaben" Foreground="{DynamicResource TextPrimaryBrush}"
                                HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                    <TextBlock Text="Mit „Aufgabe“ oben rechts planst du deinen nächsten Schritt. Abhaken, schließen und später wiederkommen – alles bleibt gespeichert."
-                               Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Mit „Aufgabe“ oben rechts planst du deinen nächsten Schritt. Abhaken, schließen und später wiederkommen – alles bleibt gespeichert."
+                               Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" TextAlignment="Center"
                                MaxWidth="460" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>

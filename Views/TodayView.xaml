@@ -27,31 +27,28 @@
                     <StackPanel Orientation="Horizontal" Margin="8,4,16,4">
                         <controls:IconView Data="{StaticResource IcoCalendar}" Width="16" Height="16"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SummaryEventsCount" Text="0" FontFamily="{StaticResource TextFont}"
-                                   FontSize="12.5" FontWeight="SemiBold"
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" x:Name="SummaryEventsCount" Text="0"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SummaryEventsLabel" Text="Termine" Style="{StaticResource MetaTextStyle}"
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="SummaryEventsLabel" Text="Termine" Style="{StaticResource CaptionTextBlockStyle}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="8,4,16,4">
                         <controls:IconView Data="{StaticResource IcoTasks}" Width="16" Height="16"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SummaryTasksCount" Text="0" FontFamily="{StaticResource TextFont}"
-                                   FontSize="12.5" FontWeight="SemiBold"
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" x:Name="SummaryTasksCount" Text="0"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SummaryTasksLabel" Text="offene Aufgaben" Style="{StaticResource MetaTextStyle}"
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="SummaryTasksLabel" Text="offene Aufgaben" Style="{StaticResource CaptionTextBlockStyle}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="8,4,8,4">
                         <controls:IconView Data="{StaticResource IcoPinSolid}" IsFilled="True" Width="16" Height="16"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SummaryNotesCount" Text="0" FontFamily="{StaticResource TextFont}"
-                                   FontSize="12.5" FontWeight="SemiBold"
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" x:Name="SummaryNotesCount" Text="0"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="SummaryNotesLabel" Text="angepinnte Notizen" Style="{StaticResource MetaTextStyle}"
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="SummaryNotesLabel" Text="angepinnte Notizen" Style="{StaticResource CaptionTextBlockStyle}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </StackPanel>
@@ -73,10 +70,10 @@
                         <StackPanel Orientation="Horizontal">
                             <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
-                            <TextBlock Text="ANGEPINNT" Style="{StaticResource EyebrowTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="ANGEPINNT" Style="{StaticResource BodyStrongTextBlockStyle}"
                                        Margin="8,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
-                        <TextBlock x:Name="PinnedCountText" Text="0 Notizen" Style="{StaticResource SmallTextStyle}"
+                        <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" x:Name="PinnedCountText" Text="0 Notizen" Style="{StaticResource CaptionTextBlockStyle}"
                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
 
@@ -104,12 +101,11 @@
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"
                                                            Foreground="{DynamicResource TextTertiaryBrush}"/>
                                     </Border>
-                                    <TextBlock Text="Noch keine Notiz angepinnt" FontFamily="{StaticResource TextFont}"
-                                               FontSize="14" FontWeight="SemiBold"
+                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="Noch keine Notiz angepinnt"
                                                Foreground="{DynamicResource TextPrimaryBrush}"
                                                HorizontalAlignment="Center" Margin="0,12,0,0"/>
-                                    <TextBlock Text="Öffne eine Notiz und aktiviere „Auf der Heute-Seite anpinnen“ – dann erscheint sie hier."
-                                               Style="{StaticResource SmallTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Öffne eine Notiz und aktiviere „Auf der Heute-Seite anpinnen“ – dann erscheint sie hier."
+                                               Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" TextAlignment="Center"
                                                MaxWidth="360" Margin="0,8,0,0"/>
                                 </StackPanel>
                             </Border>

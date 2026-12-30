@@ -15,31 +15,28 @@
 
                 <Grid Grid.Row="0">
                     <Border Style="{StaticResource TagPillStyle}">
-                        <TextBlock Text="{Binding Kind}" Style="{StaticResource TagTextStyle}"/>
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Kind}" Style="{StaticResource CaptionTextBlockStyle}"/>
                     </Border>
-                    <TextBlock Text="ALS NÄCHSTES" Style="{StaticResource EyebrowTextStyle}"
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="ALS NÄCHSTES" Style="{StaticResource BodyStrongTextBlockStyle}"
                                HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
 
                 <StackPanel Grid.Row="1" Margin="0,12,0,12" VerticalAlignment="Center">
                     <Border Background="{DynamicResource AccentBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="12,8"
                             HorizontalAlignment="Left">
-                        <TextBlock Text="{Binding TimeRange}" FontFamily="{StaticResource DisplayFont}"
-                                   FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource OnAccentBrush}"
-                                   LineHeight="26"/>
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{Binding TimeRange}" Foreground="{DynamicResource OnAccentBrush}"/>
                     </Border>
-                    <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitleTextStyle}"
-                               FontSize="22" LineHeight="28" Margin="0,12,0,0"
+                    <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding Title}" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,12,0,0"
                                MaxHeight="56" TextTrimming="CharacterEllipsis"/>
                     <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                         <controls:IconView Data="{StaticResource IcoLocation}" Width="16" Height="16" VerticalAlignment="Center"/>
-                        <TextBlock Text="{Binding Place}" Style="{StaticResource MetaTextStyle}" Margin="8,0,0,0"
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Place}" Style="{StaticResource CaptionTextBlockStyle}" Margin="8,0,0,0"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
                 </StackPanel>
 
                 <Grid Grid.Row="2">
-                    <TextBlock Text="Termin ansehen" Style="{StaticResource MetaTextStyle}" VerticalAlignment="Center"/>
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Termin ansehen" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"/>
                     <controls:IconView Data="{StaticResource IcoArrowUpRight}" Width="16" Height="16"
                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
@@ -53,19 +50,18 @@
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <Border Style="{StaticResource TagPillStyle}">
-                        <TextBlock Text="FREI" Style="{StaticResource TagTextStyle}"/>
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="FREI" Style="{StaticResource CaptionTextBlockStyle}"/>
                     </Border>
-                    <TextBlock Text="ALS NÄCHSTES" Style="{StaticResource EyebrowTextStyle}"
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="ALS NÄCHSTES" Style="{StaticResource BodyStrongTextBlockStyle}"
                                HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>
                 <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,12,0,12">
-                    <TextBlock Text="Heute nichts geplant." Style="{StaticResource CardTitleTextStyle}"
-                               FontSize="22" LineHeight="28"/>
-                    <TextBlock Text="Mit „Eintrag“ oben rechts planst du deinen ersten Termin."
-                               Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="Heute nichts geplant." Style="{StaticResource SubtitleTextBlockStyle}"/>
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Mit „Eintrag“ oben rechts planst du deinen ersten Termin."
+                               Style="{StaticResource BodyTextBlockStyle}" TextWrapping="Wrap" Margin="0,8,0,0"/>
                 </StackPanel>
                 <Grid Grid.Row="2">
-                    <TextBlock Text="Termin hinzufügen" Style="{StaticResource MetaTextStyle}" VerticalAlignment="Center"/>
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Termin hinzufügen" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"/>
                     <controls:IconView Data="{StaticResource IcoPlus}" Width="16" Height="16"
                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </Grid>

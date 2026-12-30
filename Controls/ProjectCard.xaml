@@ -17,31 +17,31 @@
                 <Border Style="{StaticResource TagPillStyle}">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                        <TextBlock Text="{Binding Status}" Style="{StaticResource TagTextStyle}" Margin="8,0,0,0"/>
+                        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Status}" Style="{StaticResource CaptionTextBlockStyle}" Margin="8,0,0,0"/>
                     </StackPanel>
                 </Border>
-                <TextBlock Text="{Binding Horizon}" Style="{StaticResource SmallTextStyle}"
+                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="{Binding Horizon}" Style="{StaticResource CaptionTextBlockStyle}"
                            HorizontalAlignment="Right" VerticalAlignment="Center"/>
             </Grid>
 
             <StackPanel Grid.Row="1" Margin="0,12,0,8" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitleTextStyle}"
-                           MaxHeight="48" TextTrimming="CharacterEllipsis"/>
-                <TextBlock Text="{Binding Description}" Style="{StaticResource BodyTextStyle}"
+                <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding Title}" Style="{StaticResource SubtitleTextBlockStyle}"
+                           MaxHeight="56" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Description}" Style="{StaticResource BodyTextBlockStyle}"
                            Margin="0,8,0,0" MaxHeight="40" TextTrimming="CharacterEllipsis"/>
             </StackPanel>
 
             <StackPanel Grid.Row="2">
                 <Grid>
-                    <TextBlock Text="Fortschritt" Style="{StaticResource SmallTextStyle}"/>
-                    <TextBlock Text="{Binding Progress, StringFormat={}{0} %}" Style="{StaticResource SmallTextStyle}"
-                               HorizontalAlignment="Right" FontWeight="SemiBold"
+                    <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Fortschritt" Style="{StaticResource CaptionTextBlockStyle}"/>
+                    <TextBlock Text="{Binding Progress, StringFormat={}{0} %}" Style="{StaticResource BodyStrongTextBlockStyle}"
+                               HorizontalAlignment="Right"
                                Foreground="{DynamicResource TextSecondaryBrush}"/>
                 </Grid>
                 <ProgressBar Value="{Binding Progress}" Minimum="0" Maximum="100"
                              Style="{StaticResource AccentProgressStyle}" Margin="0,8,0,0"/>
-                <TextBlock Text="{Binding NextStep, StringFormat='Nächster Schritt · {0}'}"
-                           Style="{StaticResource SmallTextStyle}" Margin="0,8,0,0"
+                <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="{Binding NextStep, StringFormat='Nächster Schritt · {0}'}"
+                           Style="{StaticResource CaptionTextBlockStyle}" Margin="0,8,0,0"
                            TextTrimming="CharacterEllipsis"/>
             </StackPanel>
         </Grid>

@@ -70,13 +70,12 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavNotesIcon" Data="{StaticResource IcoNote}"
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="NavNotesLabel" Grid.Column="1" Text="Notizen"
+                                <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavNotesLabel" Grid.Column="1" Text="Notizen"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock x:Name="NavNotesCount" Text="0" FontSize="10.5"
-                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavNotesCount" Text="0" Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -90,7 +89,7 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavCalendarIcon" Data="{StaticResource IcoCalendar}"
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="NavCalendarLabel" Grid.Column="1" Text="Kalender"
+                                <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavCalendarLabel" Grid.Column="1" Text="Kalender"
                                            VerticalAlignment="Center"/>
                             </Grid>
                         </Button>
@@ -105,13 +104,12 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavTasksIcon" Data="{StaticResource IcoTasks}"
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="NavTasksLabel" Grid.Column="1" Text="Aufgaben"
+                                <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavTasksLabel" Grid.Column="1" Text="Aufgaben"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock x:Name="NavTasksCount" Text="0" FontSize="10.5"
-                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavTasksCount" Text="0" Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -126,13 +124,12 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavProjectsIcon" Data="{StaticResource IcoProjects}"
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="NavProjectsLabel" Grid.Column="1" Text="Projekte"
+                                <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavProjectsLabel" Grid.Column="1" Text="Projekte"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock x:Name="NavProjectsCount" Text="0" FontSize="10.5"
-                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavProjectsCount" Text="0" Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -147,13 +144,12 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavFilesIcon" Data="{StaticResource IcoFile}"
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="NavFilesLabel" Grid.Column="1" Text="Dateien"
+                                <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="NavFilesLabel" Grid.Column="1" Text="Dateien"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
                                         CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
-                                    <TextBlock x:Name="NavFilesCount" Text="0" FontSize="10.5"
-                                               FontWeight="SemiBold" Foreground="#0B0B0B"/>
+                                    <TextBlock Style="{StaticResource CaptionTextBlockStyle}" x:Name="NavFilesCount" Text="0" Foreground="#0B0B0B"/>
                                 </Border>
                             </Grid>
                         </Button>
@@ -161,8 +157,7 @@
 
                     <Border x:Name="StorageBadge" Grid.Row="2" Background="{DynamicResource ChipBgBrush}"
                             CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="12,8" Margin="0,8,0,8">
-                        <TextBlock Text="LOKAL GESPEICHERT" FontFamily="{StaticResource TextFont}"
-                                   FontSize="9.5" FontWeight="SemiBold"
+                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="LOKAL GESPEICHERT"
                                    Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
 
@@ -176,7 +171,7 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="SettingsGearIcon" Data="{StaticResource IcoGear}"
                                                    Width="20" Height="20" HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Einstellungen"
+                                <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="SettingsLabel" Grid.Column="1" Text="Einstellungen"
                                            VerticalAlignment="Center"/>
                             </Grid>
                         </Button>
@@ -190,8 +185,8 @@
                         </Grid.RowDefinitions>
 
                         <StackPanel Grid.Row="0" Margin="0,8,0,0">
-                            <TextBlock x:Name="SettingsNavHeading" Text="EINSTELLUNGEN"
-                                       Style="{StaticResource EyebrowTextStyle}" FontSize="9.5"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="SettingsNavHeading" Text="EINSTELLUNGEN"
+                                       Style="{StaticResource BodyStrongTextBlockStyle}"
                                        Margin="12,8,0,8"/>
 
                             <Button x:Name="SettingsAppearanceButton" Style="{StaticResource SidebarNavButtonStyle}"
@@ -204,7 +199,7 @@
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsAppearanceIcon" Data="{StaticResource IcoSun}"
                                                        Width="20" Height="20" HorizontalAlignment="Left"/>
-                                    <TextBlock x:Name="SettingsAppearanceLabel" Grid.Column="1" Text="Darstellung"
+                                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="SettingsAppearanceLabel" Grid.Column="1" Text="Darstellung"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
@@ -218,7 +213,7 @@
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsGeneralIcon" Data="{StaticResource IcoSliders}"
                                                        Width="20" Height="20" HorizontalAlignment="Left"/>
-                                    <TextBlock x:Name="SettingsGeneralLabel" Grid.Column="1" Text="Allgemein"
+                                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="SettingsGeneralLabel" Grid.Column="1" Text="Allgemein"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
@@ -232,7 +227,7 @@
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsCalendarIcon" Data="{StaticResource IcoCalendar}"
                                                        Width="20" Height="20" HorizontalAlignment="Left"/>
-                                    <TextBlock x:Name="SettingsCalendarLabel" Grid.Column="1" Text="Kalender"
+                                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="SettingsCalendarLabel" Grid.Column="1" Text="Kalender"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
@@ -246,7 +241,7 @@
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsDataIcon" Data="{StaticResource IcoDatabase}"
                                                        Width="20" Height="20" HorizontalAlignment="Left"/>
-                                    <TextBlock x:Name="SettingsDataLabel" Grid.Column="1" Text="Daten"
+                                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="SettingsDataLabel" Grid.Column="1" Text="Daten"
                                                VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>
@@ -264,7 +259,7 @@
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView Data="{StaticResource IcoArrowLeft}" Width="20" Height="20"
                                                    HorizontalAlignment="Left"/>
-                                <TextBlock x:Name="SettingsBackLabel" Grid.Column="1" Text="Zurück zum Arbeitsraum"
+                                <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="SettingsBackLabel" Grid.Column="1" Text="Zurück zum Arbeitsraum"
                                            VerticalAlignment="Center"/>
                             </Grid>
                         </Button>
@@ -296,15 +291,14 @@
                         <Grid x:Name="TopSearchPanel" Grid.Column="1" Width="460" Height="44"
                               VerticalAlignment="Center">
                             <TextBox x:Name="TopSearchBox" Style="{StaticResource InputTextBoxStyle}"
-                                     Height="44" MinHeight="44" Padding="40,0,68,0" FontSize="13"
+                                     Height="44" MinHeight="44" Padding="40,0,68,0"
                                      TextChanged="TopSearchBox_TextChanged" KeyDown="TopSearchBox_KeyDown"
                                      ToolTip="Termine, Notizen, Aufgaben, Projekte und Dateien durchsuchen (Strg+F)"
                                      AutomationProperties.Name="Alles durchsuchen"/>
                             <controls:IconView Data="{StaticResource IcoSearch}" Width="16" Height="16"
                                                HorizontalAlignment="Left" Margin="16,0,0,0"
                                                VerticalAlignment="Center" IsHitTestVisible="False"/>
-                            <TextBlock x:Name="TopSearchPlaceholder" Text="Suche in Klar …"
-                                       FontFamily="{StaticResource TextFont}" FontSize="13"
+                            <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="TopSearchPlaceholder" Text="Suche in Klar …"
                                        Foreground="{DynamicResource TextTertiaryBrush}"
                                        Margin="40,0,72,0" IsHitTestVisible="False"
                                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
@@ -312,7 +306,7 @@
                                     Background="{DynamicResource ChipBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                     Padding="8,4" IsHitTestVisible="False">
-                                <TextBlock Text="Strg F" FontFamily="{StaticResource TextFont}" FontSize="9.5"
+                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="Strg F"
                                            Foreground="{DynamicResource TextTertiaryBrush}"/>
                             </Border>
                         </Grid>
@@ -327,7 +321,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <controls:IconView Data="{StaticResource IcoPlus}" Width="16" Height="16"
                                                        Foreground="{DynamicResource OnAccentBrush}"/>
-                                    <TextBlock x:Name="TopPrimaryLabel" Text="Eintrag" Margin="8,0,0,0"
+                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" x:Name="TopPrimaryLabel" Text="Eintrag" Margin="8,0,0,0"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
@@ -363,10 +357,10 @@
                         <StackPanel Orientation="Horizontal">
                             <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
-                            <TextBlock x:Name="SearchResultsTitle" Text="Suchergebnisse" Style="{StaticResource EyebrowTextStyle}"
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="SearchResultsTitle" Text="Suchergebnisse" Style="{StaticResource BodyStrongTextBlockStyle}"
                                        Margin="8,0,0,0"/>
                         </StackPanel>
-                        <TextBlock x:Name="SearchResultsCount" Style="{StaticResource SmallTextStyle}"
+                        <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" x:Name="SearchResultsCount" Style="{StaticResource CaptionTextBlockStyle}"
                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
                     <StackPanel x:Name="SearchResultsList" Grid.Row="1"/>
@@ -401,9 +395,8 @@
 
                         <Grid Grid.Row="0">
                             <StackPanel>
-                                <TextBlock x:Name="DialogEyebrow" Text="NEUER EINTRAG" Style="{StaticResource EyebrowTextStyle}"/>
-                                <TextBlock x:Name="DialogTitle" Text="Titel" Style="{StaticResource SectionTitleTextStyle}"
-                                           FontSize="27" LineHeight="32" Margin="0,8,0,0"/>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="DialogEyebrow" Text="NEUER EINTRAG" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                                <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" x:Name="DialogTitle" Text="Titel" Style="{StaticResource TitleTextBlockStyle}" Margin="0,8,0,0"/>
                             </StackPanel>
                             <Button x:Name="DialogCloseButton" Style="{StaticResource IconButtonStyle}" Width="36" Height="36"
                                     HorizontalAlignment="Right" VerticalAlignment="Top" Click="DialogClose_Click"
@@ -422,8 +415,8 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="DialogHintText" Text="Wird automatisch lokal gespeichert"
-                                       Style="{StaticResource SmallTextStyle}" VerticalAlignment="Center"
+                            <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" x:Name="DialogHintText" Text="Wird automatisch lokal gespeichert"
+                                       Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
                             <StackPanel x:Name="DialogButtons" Grid.Column="1" Orientation="Horizontal"/>
                         </Grid>
@@ -445,8 +438,7 @@
                 <StackPanel Orientation="Horizontal">
                     <controls:IconView Data="{StaticResource IcoInfo}" Width="16" Height="16"
                                        Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="ToastText" Text="" FontFamily="{StaticResource TextFont}" FontSize="12.5"
-                               FontWeight="Medium" Foreground="#F7F7F7" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource BodyTextBlockStyle}" x:Name="ToastText" Text="" Foreground="#F7F7F7" Margin="8,0,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
             </Border>
 
@@ -506,15 +498,13 @@
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="#FFFFFF"
                                     BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
-                                <TextBlock Text="K" FontFamily="{StaticResource DisplayFont}" FontSize="19"
-                                           FontWeight="Bold" Foreground="#0B0B0B"
+                                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="K" Foreground="#0B0B0B"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0"/>
                             </Border>
                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="Klar" FontFamily="{StaticResource DisplayFont}" FontSize="18"
-                                           FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                <TextBlock x:Name="OnboardingStepLabel" Text="EINRICHTUNG · 1 VON 4"
-                                           Style="{StaticResource EyebrowTextStyle}" FontSize="9.5"
+                                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="Klar" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="OnboardingStepLabel" Text="EINRICHTUNG · 1 VON 4"
+                                           Style="{StaticResource BodyStrongTextBlockStyle}"
                                            Margin="0,4,0,0"/>
                             </StackPanel>
                         </StackPanel>
@@ -533,7 +523,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Alles bleibt lokal auf diesem Gerät." Style="{StaticResource SmallTextStyle}"
+                        <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" Text="Alles bleibt lokal auf diesem Gerät." Style="{StaticResource CaptionTextBlockStyle}"
                                    VerticalAlignment="Center"/>
                         <Button x:Name="OnboardingBackButton" Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}"
                                 Content="Zurück" Height="44" Padding="16,0" Click="OnboardingBack_Click"
