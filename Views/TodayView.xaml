@@ -68,7 +68,7 @@
 
                     <Grid Margin="0,24,0,12">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
+                            <Border Width="16" Height="4" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
                             <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="ANGEPINNT" Style="{StaticResource BodyStrongTextBlockStyle}"
                                        Margin="8,0,0,0" VerticalAlignment="Center"/>
@@ -92,10 +92,12 @@
                         </ItemsControl>
 
                         <Grid x:Name="PinnedEmptyState" Margin="8" Visibility="Collapsed">
-                            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <Border Background="{DynamicResource CardBgBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                    Effect="{StaticResource CardShadowEffect}">
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                                     <Border Width="44" Height="44" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                             HorizontalAlignment="Center">
                                         <controls:IconView Data="{StaticResource IcoPinSolid}" Width="20" Height="20"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"

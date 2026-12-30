@@ -57,7 +57,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
-                        <Border x:Name="Hover" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource HoverBgBrush}" Opacity="0"/>
+                        <Border x:Name="Hover" CornerRadius="{StaticResource ControlCornerRadiusValue}"
+                                Background="{DynamicResource HoverBgBrush}" Opacity="0"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"/>
                         <ContentPresenter x:Name="ContentHost"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
@@ -120,14 +122,10 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
-                            RenderTransformOrigin="0.5,0.5">
+                            Effect="{StaticResource ButtonShadowEffect}" RenderTransformOrigin="0.5,0.5">
                         <Border.RenderTransform>
                             <ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1"/>
                         </Border.RenderTransform>
-                        <Border.Effect>
-                            <DropShadowEffect BlurRadius="14" ShadowDepth="4" Direction="270" Opacity="0.22"
-                                              Color="#000000" RenderingBias="Performance"/>
-                        </Border.Effect>
                         <ContentPresenter x:Name="ContentHost"
                                           Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="Center"
@@ -211,7 +209,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                             BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
-                            RenderTransformOrigin="0.5,0.5">
+                            Effect="{StaticResource ButtonShadowEffect}" RenderTransformOrigin="0.5,0.5">
                         <Border.RenderTransform>
                             <ScaleTransform x:Name="RootScale" ScaleX="1" ScaleY="1"/>
                         </Border.RenderTransform>
@@ -295,6 +293,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="1"
+                            Effect="{StaticResource CardShadowEffect}"
                             Padding="{TemplateBinding Padding}"
                             RenderTransformOrigin="0.5,0.5">
                         <Border.RenderTransform>
@@ -303,10 +302,6 @@
                                 <TranslateTransform x:Name="CardTranslate" Y="0"/>
                             </TransformGroup>
                         </Border.RenderTransform>
-                        <Border.Effect>
-                            <DropShadowEffect BlurRadius="22" ShadowDepth="7" Direction="270" Opacity="0.17"
-                                              Color="#000000" RenderingBias="Performance"/>
-                        </Border.Effect>
                         <ContentPresenter x:Name="ContentHost"
                                           Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -385,17 +380,14 @@
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadiusValue}"/>
         <Setter Property="Padding" Value="16"/>
-        <Setter Property="Effect">
-            <Setter.Value>
-                <DropShadowEffect BlurRadius="22" ShadowDepth="7" Direction="270" Opacity="0.17"
-                                  Color="#000000" RenderingBias="Performance"/>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Effect" Value="{StaticResource CardShadowEffect}"/>
     </Style>
 
     <Style x:Key="TagPillStyle" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource ChipBgBrush}"/>
         <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadiusValue}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="8,4"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
@@ -422,8 +414,12 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
-                        <Border x:Name="Selected" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{TemplateBinding Background}"/>
-                        <Border x:Name="Hover" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource HoverBgBrush}" Opacity="0"/>
+                        <Border x:Name="Selected" CornerRadius="{StaticResource ControlCornerRadiusValue}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"/>
+                        <Border x:Name="Hover" CornerRadius="{StaticResource ControlCornerRadiusValue}"
+                                Background="{DynamicResource HoverBgBrush}" Opacity="0"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"/>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           VerticalAlignment="Center"
@@ -652,6 +648,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <Border x:Name="Seg" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                           Content="{TemplateBinding Content}"
@@ -744,7 +741,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
                     <Grid x:Name="TemplateRoot">
-                        <Border x:Name="PART_Track" Background="{TemplateBinding Background}" CornerRadius="{StaticResource ControlCornerRadiusValue}"/>
+                        <Border x:Name="PART_Track" Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="{StaticResource ControlCornerRadiusValue}"/>
                         <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
                                 Background="{TemplateBinding Foreground}" CornerRadius="{StaticResource ControlCornerRadiusValue}"/>
                     </Grid>
@@ -847,9 +846,10 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="0">
+                            CornerRadius="{StaticResource ControlCornerRadiusValue}">
                         <Grid>
-                            <Border x:Name="Hover" Background="{DynamicResource HoverBgBrush}" Opacity="0" CornerRadius="0"/>
+                            <Border x:Name="Hover" Background="{DynamicResource HoverBgBrush}" Opacity="0"
+                                    CornerRadius="{StaticResource ControlCornerRadiusValue}"/>
                             <ContentPresenter Margin="{TemplateBinding Padding}"
                                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -892,7 +892,8 @@
     <Style TargetType="ToolTip">
         <Setter Property="Background" Value="{DynamicResource ToastBgBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="12,8"/>
         <Setter Property="FontFamily" Value="{StaticResource SmallFont}"/>
         <Setter Property="FontSize" Value="12"/>
@@ -904,6 +905,7 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{StaticResource OverlayCornerRadiusValue}"
+                            Effect="{StaticResource ToolTipShadowEffect}"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter/>
                     </Border>

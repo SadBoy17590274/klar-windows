@@ -376,7 +376,7 @@ public partial class MainWindow : Window
             {
                 Width = i == _onboardingStep ? 24 : 8,
                 Height = 8,
-                CornerRadius = new CornerRadius(4),
+                CornerRadius = new CornerRadius(12),
                 Margin = new Thickness(4, 0, 0, 0),
                 Opacity = i == _onboardingStep ? 1 : i < _onboardingStep ? 0.55 : 0.22
             };
@@ -423,11 +423,13 @@ public partial class MainWindow : Window
         {
             var callout = new Border
             {
-                CornerRadius = new CornerRadius(4),
+                CornerRadius = new CornerRadius(12),
                 Padding = new Thickness(16, 12, 16, 12),
                 Margin = new Thickness(0, 16, 0, 0)
             };
             callout.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+            callout.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+            callout.BorderThickness = new Thickness(1);
             var calloutPanel = new StackPanel();
             var calloutTitle = new TextBlock
             {
@@ -458,11 +460,13 @@ public partial class MainWindow : Window
     {
         var border = new Border
         {
-            CornerRadius = new CornerRadius(4),
+            CornerRadius = new CornerRadius(12),
             Padding = new Thickness(16, 12, 16, 12),
             Margin = new Thickness(8)
         };
         border.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+        border.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+        border.BorderThickness = new Thickness(1);
 
         var row = new Grid();
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
@@ -1198,11 +1202,13 @@ public partial class MainWindow : Window
 
         var pill = new Border
         {
-            Background = (Brush)FindResource("ChipBgBrush"), CornerRadius = new CornerRadius(4),
+            Background = (Brush)FindResource("ChipBgBrush"), CornerRadius = new CornerRadius(12),
             Padding = new Thickness(8, 4, 8, 4), VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Right
         };
         pill.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
+        pill.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+        pill.BorderThickness = new Thickness(1);
         var kind = new TextBlock { Text = item.Kind, Style = (Style)FindResource("CaptionTextBlockStyle") };
         kind.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
         pill.Child = kind;
@@ -1702,8 +1708,10 @@ public partial class MainWindow : Window
             "BodyTextBlockStyle", "TextSecondaryBrush");
         resetText.Margin = new Thickness(0, 0, 0, 20);
         body.Children.Add(resetText);
-        var notice = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(12, 12, 12, 12) };
+        var notice = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(12, 12, 12, 12) };
         notice.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
+        notice.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+        notice.BorderThickness = new Thickness(1);
         var noticeText = StyledText(
             "Dieser Schritt lässt sich nicht rückgängig machen. Der Updater-Verlauf bleibt erhalten.",
             "CaptionTextBlockStyle", "TextTertiaryBrush");
@@ -1814,8 +1822,10 @@ public partial class MainWindow : Window
         var statusLabel = StyledText("STATUS", "BodyStrongTextBlockStyle", "TextSecondaryBrush");
         statusLabel.Margin = new Thickness(0, 0, 0, 8);
         wrapper.Children.Add(statusLabel);
-        var holder = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(4), HorizontalAlignment = HorizontalAlignment.Left };
+        var holder = new Border { CornerRadius = new CornerRadius(12), Padding = new Thickness(4), HorizontalAlignment = HorizontalAlignment.Left };
         holder.SetResourceReference(Border.BackgroundProperty, "InputBgBrush");
+        holder.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+        holder.BorderThickness = new Thickness(1);
         var stack = new StackPanel { Orientation = Orientation.Horizontal };
         var groupName = $"ProjectStatus{_dialogVersion}";
         foreach (var status in new[] { "In Arbeit", "Geplant", "Pausiert" })
@@ -2124,10 +2134,12 @@ public partial class MainWindow : Window
 
         var block = new Border
         {
-            CornerRadius = new CornerRadius(4),
+            CornerRadius = new CornerRadius(12),
             Padding = new Thickness(16, 12, 16, 12)
         };
         block.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
+        block.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+        block.BorderThickness = new Thickness(1);
         block.Child = StyledText(readable, "BodyTextBlockStyle", "TextSecondaryBrush");
         return block;
     }
@@ -2362,7 +2374,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Das App-Fenster liegt im wiederhergestellten Zustand auf der 8-px-Overlay-Stufe.
+    /// Das App-Fenster liegt im wiederhergestellten Zustand auf der 16-px-Overlay-Stufe.
     /// Maximiert stoßen die Fensterkanten bündig an den Bildschirmrand und bleiben gerade (0 px).
     /// </summary>
     private void UpdateWindowChromeCornerRadius()
@@ -2371,7 +2383,7 @@ public partial class MainWindow : Window
         if (chrome is null) return;
         var radius = WindowState == WindowState.Maximized
             ? new CornerRadius(0)
-            : new CornerRadius(8);
+            : new CornerRadius(16);
         if (chrome.CornerRadius != radius)
             chrome.CornerRadius = radius;
     }

@@ -32,17 +32,23 @@
                       Opacity="0.36" Color="#000000" RenderingBias="Performance"/>
     <DropShadowEffect x:Key="DialogShadowEffect" BlurRadius="50" ShadowDepth="18" Direction="270"
                       Opacity="0.48" Color="#000000" RenderingBias="Performance"/>
+    <DropShadowEffect x:Key="CardShadowEffect" BlurRadius="32" ShadowDepth="10" Direction="270"
+                      Opacity="0.32" Color="#000000" RenderingBias="Performance"/>
+    <DropShadowEffect x:Key="ButtonShadowEffect" BlurRadius="16" ShadowDepth="4" Direction="270"
+                      Opacity="0.28" Color="#000000" RenderingBias="Performance"/>
+    <DropShadowEffect x:Key="ToolTipShadowEffect" BlurRadius="20" ShadowDepth="6" Direction="270"
+                      Opacity="0.40" Color="#000000" RenderingBias="Performance"/>
 
-    <!-- ControlCornerRadius: 4-px-Rundung für Bedienelemente innerhalb von Containern
-         (Buttons, Eingabefelder, Badges, Listen-Backplates). -->
-    <CornerRadius x:Key="ControlCornerRadiusValue">4</CornerRadius>
+    <!-- ControlCornerRadius: 12-px-Rundung für kleine Elemente und verschachtelte Ebenen
+         innerhalb von Karten (Buttons, Eingabefelder, Badges, Listen-Backplates). -->
+    <CornerRadius x:Key="ControlCornerRadiusValue">12</CornerRadius>
     <Style x:Key="ControlCornerRadius" TargetType="Border">
         <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadiusValue}"/>
     </Style>
 
-    <!-- OverlayCornerRadius: 8-px-Rundung für Top-Level-Container
+    <!-- OverlayCornerRadius: 16-px-Rundung für Top-Level-Container
          (Karten, Dialoge, Flyouts, Overlays, Popups, Tooltips). -->
-    <CornerRadius x:Key="OverlayCornerRadiusValue">8</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadiusValue">16</CornerRadius>
     <Style x:Key="OverlayCornerRadius" TargetType="Border">
         <Setter Property="CornerRadius" Value="{StaticResource OverlayCornerRadiusValue}"/>
     </Style>

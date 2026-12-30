@@ -11,7 +11,7 @@
 
         <StackPanel VerticalAlignment="Center">
             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
+                <Border Width="16" Height="4" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource AccentBrush}"
                         VerticalAlignment="Center"/>
                 <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Eyebrow, ElementName=Root}" Style="{StaticResource BodyStrongTextBlockStyle}"
                            Margin="8,0,0,0"/>

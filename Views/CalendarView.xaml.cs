@@ -128,7 +128,7 @@ public partial class CalendarView : UserControl
             {
                 Width = 28,
                 Height = 28,
-                CornerRadius = new CornerRadius(4),
+                CornerRadius = new CornerRadius(12),
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Top
             };
@@ -179,7 +179,7 @@ public partial class CalendarView : UserControl
         var chip = new Border
         {
             Height = 20,
-            CornerRadius = new CornerRadius(4),
+            CornerRadius = new CornerRadius(12),
             Padding = new Thickness(8, 0, 8, 0),
             Margin = new Thickness(0, 0, 0, 4),
             Cursor = Cursors.Hand,
@@ -187,6 +187,8 @@ public partial class CalendarView : UserControl
             ToolTip = $"{ev.Title} · {ev.TimeRange} · {ev.Place} – klicken zum Bearbeiten"
         };
         chip.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
+        chip.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+        chip.BorderThickness = new Thickness(1);
 
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(12) });

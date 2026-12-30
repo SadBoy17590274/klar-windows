@@ -1,17 +1,17 @@
-# Klar 1.13.1 – Windows-App
+# Klar 1.14.0 – Windows-App
 
 Ein persönlicher Windows-Arbeitsraum für Notizen, Kalender, Aufgaben, Projekte und Dateien.  
 Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal auf dem PC gespeichert. Die Navigation liegt in einer festen linken Seitenleiste, die sich einklappen lässt; oben im Hauptfenster stehen nur die zentrale Suche und die Hauptaktion. Beim ersten Start führt eine kurze Willkommensführung durch die wichtigsten Funktionen und die lokale Speicherung.
 
 > **Bestehende Installation aktualisieren:** Wer Klar bereits installiert hat, muss nichts neu herunterladen oder neu installieren. Klar findet das neue Release automatisch beim Start oder über **Einstellungen → Allgemein → Nach Updates suchen** und installiert es nach Klick auf **„Jetzt aktualisieren“**.
 
-[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.13.1/Klar-Setup-1.13.1-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.13.1/Klar-Portable-1.13.1-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.13.1/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
+[Installer herunterladen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.14.0/Klar-Setup-1.14.0-win-x64.exe) · [Portables ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.14.0/Klar-Portable-1.14.0-win-x64.zip) · [Prüfsummen](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.14.0/SHA256SUMS.txt) · [Download-Seite](https://sadboy17590274.github.io/klar-windows/) · [Quellcode auf GitHub](https://github.com/SadBoy17590274/klar-windows)
 
 ![Heute im Dunkelmodus](docs/screenshots/01-heute-dunkel.webp)
 
 ## Installation
 
-1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.13.1](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.13.1) den Installer **`Klar-Setup-1.13.1-win-x64.exe`** herunterladen.
+1. Auf der [Download-Seite](https://sadboy17590274.github.io/klar-windows/) oder im [Release v1.14.0](https://github.com/SadBoy17590274/klar-windows/releases/tag/v1.14.0) den Installer **`Klar-Setup-1.14.0-win-x64.exe`** herunterladen.
 2. Den Installer ausführen. Die Installation erfolgt **pro Benutzer ohne Administratorrechte**; eine Startmenü-Verknüpfung wird angelegt, die Desktop-Verknüpfung ist optional.
 3. Klar anschließend über das Startmenü, die Desktop-Verknüpfung oder die Windows-Suche starten.
 
@@ -19,15 +19,15 @@ Alle Einträge, Einstellungen und importierten Dateien werden automatisch lokal 
 
 **SmartScreen-Hinweis:** Der Installer ist nicht code-signiert. Windows SmartScreen kann deshalb beim ersten Start warnen: **„Weitere Informationen“ → „Trotzdem ausführen“**.
 
-**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.13.1/Klar-Portable-1.13.1-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
+**Portable Nutzung:** Das [portable ZIP](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.14.0/Klar-Portable-1.14.0-win-x64.zip) herunterladen, entpacken und darin `KlarPrototype.exe` doppelklicken. Es wird nichts installiert.
 
 **Deinstallation:** Windows-Einstellungen → Apps → Installierte Apps → **Klar** → Deinstallieren, oder im Startmenü **„Klar deinstallieren“** wählen.
 
-**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.13.1/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
+**Prüfsummen:** Die [SHA256SUMS.txt](https://github.com/SadBoy17590274/klar-windows/releases/download/v1.14.0/SHA256SUMS.txt) enthält die SHA-256-Werte für Installer und portables ZIP. Prüfung unter PowerShell:
 
 ```powershell
-Get-FileHash .\Klar-Setup-1.13.1-win-x64.exe -Algorithm SHA256
-Get-FileHash .\Klar-Portable-1.13.1-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Klar-Setup-1.14.0-win-x64.exe -Algorithm SHA256
+Get-FileHash .\Klar-Portable-1.14.0-win-x64.zip -Algorithm SHA256
 ```
 
 Die lokale Download-Seite liegt unter `docs\index.html`. Im Entwicklungsordner liegen die Build-Artefakte unter `artifacts\` (nicht Teil des Git-Repositorys).
@@ -104,7 +104,7 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 
 ## Galerie
 
-> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.13.1 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten monochromen OLED-Design mit weißen Buttons und dem App-Icon mit weißem Hintergrund und schwarzem K.
+> Die Screenshots zeigen die Oberfläche früherer Versionen. Seit v1.14.0 kombiniert Klar die linke Seitenleiste mit einer reduzierten Kopfzeile aus Suche und Hauptaktion, einem konsequenten monochromen OLED-Design mit weißen Buttons und dem App-Icon mit weißem Hintergrund und schwarzem K.
 
 ### Dunkelmodus
 
@@ -141,9 +141,9 @@ Voraussetzung: Windows 10/11 und das .NET 10 SDK. Es werden keine NuGet-Pakete v
 ## Designsystem
 
 - **OLED-Dunkelmodus (fest):** App- und Seitenleistenhintergrund `#000000`, Karten `#2B2B2B`, sekundäre Flächen, Hover und Eingaben `#333333`, feine Rahmen `#14FFFFFF` (Weiß mit 8 % Deckkraft). Text ist `#FFFFFF` (primär) bzw. `#C5C5C5` (sekundär). Der frühere Hellmodus ist entfernt.
-- **Rundungshierarchie (Windows 11 / WinUI 3):** Klar verwendet nur drei Stufen. `OverlayCornerRadius` mit **8 px** gilt ausschließlich für Top-Level-Container: App-Fenster, Karten, Dialoge, Flyouts, Overlays und Popups einschließlich Tooltips. `ControlCornerRadius` mit **4 px** gilt für Elemente innerhalb dieser Container: Buttons, Text- und Eingabefelder, Checkboxen, Schalter, Auswahlsegmente, Fortschritts- und Scrollleisten, Badges, Icon-Kacheln und Listen-Backplates. Kanten, die direkt an andere gerade Kanten stoßen – etwa das Fenster-Chrome im maximierten Zustand, Kalender-Raster und Trennlinien –, bleiben bei **0 px**.
-- **Karten:** überall gleicher Rahmen, gleicher Schatten und gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
-- **Overlays und innere Controls:** Karten, Dialoge, Suchergebnisse, Toasts, die Willkommenskarte und Tooltips liegen außen auf 8 px (`OverlayCornerRadius`), ihre Buttons und Eingaben innen auf 4 px (`ControlCornerRadius`).
+- **Abrundung und Tiefe (4-px-Raster):** `OverlayCornerRadius` mit **16 px** gilt für große Flächen: App-Fenster, Karten, Dialoge, Flyouts, Overlays, Popups und Tooltips. `ControlCornerRadius` mit **12 px** gilt für kleine Elemente und alle Ebenen innerhalb einer Karte: Buttons, Eingabefelder, Dropdowns, Listen-Einträge, Badges, Tags, Kalenderzellen und Icon-Kacheln. Nur das maximierte Fenster-Chrome und der technische Vollbild-Scrim bleiben gerade.
+- **Karten:** überall 16 px außen, 12 px für verschachtelte Elemente, gleicher Rahmen, gleicher weicher Schatten und gleicher Innenabstand. Die zentralen Bereiche nutzen ein 3×2-Raster nahezu quadratischer Karten. Nur der Kalender ist ein klassisches Monatsraster.
+- **Overlays und innere Controls:** Karten, Dialoge, Suchergebnisse, Toasts, die Willkommenskarte und Tooltips liegen außen auf 16 px (`OverlayCornerRadius`), ihre Buttons, Eingaben, Badges und inneren Kacheln auf 12 px (`ControlCornerRadius`). Lichtkanten aus `#14FFFFFF` und weiche schwarze Schatten heben jede Ebene ab; weiße Buttons besitzen einen eigenen Schatten, Tooltips und Toast eine konturierte Kante.
 - **Fluent-Spacing (4-px-Raster):** Sämtliche Layout-Abstände und expliziten Breiten und Höhen sind Vielfache von 4 px. Seiten nutzen **36 px** seitlich und unten sowie **40 px** oberhalb des Seitenkopfs. Zwischen Karten liegen **16 px** Gutter, Karten haben **16 px** Innenabstand, zwischen Kartenkopf und Inhalt liegen **12 px** und zwischen Icon und Text **8 px**.
 - **Dialoge und Formulare:** **32 px** oben, **24 px** unten und vor den Aktionen, **24 px** zwischen nebeneinanderliegenden Eingaben, **20 px** zwischen Absätzen, **16 px** zwischen Formularzeilen, **12 px** vom Formularkopf zum ersten Eingabefeld und **8 px** zwischen Label und Eingabefeld. Der Abstand zwischen Titel und erstem Beschreibungstext beträgt **24 px**.
 - **Windows-Fluent-Typografie:** Klar verwendet `Segoe UI Variable` in den optischen Größen Small, Text und Display. Verbindliche Type Ramp: `CaptionTextBlockStyle` (12/16 Regular), `BodyTextBlockStyle` (14/20 Regular), `BodyStrongTextBlockStyle` (14/20 SemiBold), `BodyLargeTextBlockStyle` (18/24 Regular), `BodyLargeStrongTextBlockStyle` (18/24 SemiBold), `SubtitleTextBlockStyle` (20/28 SemiBold), `TitleTextBlockStyle` (28/36 SemiBold), `TitleLargeTextBlockStyle` (40/52 SemiBold) und `DisplayTextBlockStyle` (68/92 SemiBold). Erlaubt sind nur Regular und SemiBold; Regular ist nie kleiner als 12 px, SemiBold nie kleiner als 14 px. Textblöcke beziehen ihre Typografie direkt aus diesen zentralen Styles, ohne lokale Schriftgrößen, Zeilenhöhen oder Schnitte.

@@ -46,10 +46,12 @@
         </ItemsControl>
 
         <Grid x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed">
-            <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
-                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+            <Border Background="{DynamicResource CardBgBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    Effect="{StaticResource CardShadowEffect}">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                     <Border Width="48" Height="48" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                             HorizontalAlignment="Center">
                         <controls:IconView Data="{StaticResource IcoTasks}" Width="24" Height="24"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"

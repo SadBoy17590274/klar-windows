@@ -28,7 +28,7 @@
             <!-- Feste linke Seitenleiste                                      -->
             <!-- ============================================================= -->
             <Border x:Name="SidebarHost" Grid.Column="0" Width="268"
-                    Background="{DynamicResource SidebarBgBrush}" CornerRadius="0"
+                    Background="{DynamicResource SidebarBgBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                     WindowChrome.IsHitTestVisibleInChrome="True">
                 <Grid x:Name="SidebarFrame" Margin="16,16,16,16">
                     <Grid.RowDefinitions>
@@ -155,7 +155,8 @@
                     </StackPanel>
 
                     <Border x:Name="StorageBadge" Grid.Row="2" Background="{DynamicResource ChipBgBrush}"
-                            CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="12,8" Margin="0,8,0,8">
+                            CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="12,8" Margin="0,8,0,8"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                         <TextBlock Style="{StaticResource CaptionTextBlockStyle}" Text="LOKAL GESPEICHERT"
                                    Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
@@ -354,7 +355,7 @@
                     </Grid.RowDefinitions>
                     <Grid Margin="12,4,12,8">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
+                            <Border Width="16" Height="4" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
                             <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" x:Name="SearchResultsTitle" Text="Suchergebnisse" Style="{StaticResource BodyStrongTextBlockStyle}"
                                        Margin="8,0,0,0"/>
@@ -371,7 +372,7 @@
             <!-- ============================================================= -->
             <Grid x:Name="DialogLayer" Grid.ColumnSpan="2" Visibility="Collapsed" Panel.ZIndex="500"
                   WindowChrome.IsHitTestVisibleInChrome="True">
-                <Border x:Name="DialogScrim" Background="#000000" Opacity="0" CornerRadius="0"
+                <Border x:Name="DialogScrim" Background="#000000" Opacity="0"
                         MouseLeftButtonDown="DialogScrim_MouseLeftButtonDown"/>
                 <Border x:Name="DialogCard" Width="600" MaxHeight="760" Padding="32,32,32,24"
                         Style="{StaticResource OverlayCornerRadius}"
@@ -429,6 +430,7 @@
             <Border x:Name="Toast" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom"
                     Margin="0,0,0,24" Padding="16,12" Background="{DynamicResource ToastBgBrush}"
                     Style="{StaticResource OverlayCornerRadius}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                     Effect="{StaticResource DialogShadowEffect}" Visibility="Collapsed"
                     Opacity="0" IsHitTestVisible="False" Panel.ZIndex="700">
                 <Border.RenderTransform>
