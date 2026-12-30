@@ -231,6 +231,8 @@ jobs:
 
             **Monochromer OLED-Dunkelmodus:** Klar verwendet jetzt ausschließlich die feste OLED-Palette: App- und Seitenleistenhintergrund `#000000`, Karten `#2B2B2B`, sekundäre Flächen, Hover und Eingaben `#333333`, feine Rahmen `#14FFFFFF` (Weiß mit 8 % Deckkraft), Text primär `#FFFFFF` und Text sekundär `#C5C5C5`. Der frühere Hellmodus und der Theme-Umschalter wurden entfernt; die App startet immer im dunklen OLED-Stil. Standard- und Primär-Buttons sind unabhängig vom Zustand reinweiß mit schwarzer Schrift: normal `#FFFFFF`, Hover `#E5E5E5`, Pressed `#CCCCCC`. Karten, Hover- und Auswahlflächen bleiben ausschließlich innerhalb dieser Grau- und Transparenzwerte.
 
+            **Ruhigere Sidebar:** Die senkrechte Trennlinie zwischen Seitenleiste und Arbeitsfläche wurde entfernt. Die Sidebar geht damit nahtlos in den schwarzen Hintergrund über; Karten, Dialoge und Eingabefelder behalten ihre feinen Rahmen.
+
             **Einstellungen als eigener Sidebar-Kontext:** Beim Wechsel in die Einstellungen wird die normale App-Navigation samt Zählern vollständig ausgeblendet. Darstellung, Allgemein, Kalender und Daten erscheinen dann als Hauptnavigation oben in der linken Seitenleiste; „Zurück zum Arbeitsraum“ steht unten und `Esc` führt ebenfalls zurück. Die obere Reiterleiste im Inhaltsbereich bleibt entfernt.
 
             **Synchrones Taskleisten-Icon:** Klar verwendet die feste AppUserModelID `SadBoy17590274.Klar.Desktop`, und die vom Installer erzeugten Startmenü- und Desktop-Verknüpfungen nutzen dieselbe ID sowie das weiße K-Icon der EXE. Windows kann ältere Taskleisten-Icons zwischenspeichern: In diesem Fall Klar schließen, das alte Symbol lösen und neu anheften oder den Explorer neu starten; alternativ hilft `ie4uinit.exe -show`.

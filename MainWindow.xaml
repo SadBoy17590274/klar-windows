@@ -29,7 +29,6 @@
             <!-- ============================================================= -->
             <Border x:Name="SidebarHost" Grid.Column="0" Width="268"
                     Background="{DynamicResource SidebarBgBrush}" CornerRadius="0"
-                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0"
                     WindowChrome.IsHitTestVisibleInChrome="True">
                 <Grid x:Name="SidebarFrame" Margin="16,16,16,16">
                     <Grid.RowDefinitions>
