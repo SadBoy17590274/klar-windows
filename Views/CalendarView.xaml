@@ -14,29 +14,29 @@
                              Subtitle="Sechs Wochen auf einen Blick – mit allen Terminen und genug Raum dazwischen.">
             <controls:PageHeader.Actions>
                 <StackPanel Orientation="Horizontal">
-                    <Button Style="{StaticResource IconButtonStyle}" Width="40" Height="42"
+                    <Button Style="{StaticResource IconButtonStyle}" Width="40" Height="40"
                             Click="Previous_Click" AutomationProperties.Name="Vorheriger Monat" ToolTip="Vorheriger Monat">
-                        <controls:IconView Data="{StaticResource IcoChevronLeft}" Width="18" Height="18"/>
+                        <controls:IconView Data="{StaticResource IcoChevronLeft}" Width="20" Height="20"/>
                     </Button>
-                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Heute" Padding="15,0"
-                            Margin="6,0" Click="Today_Click" AutomationProperties.Name="Zum heutigen Tag springen"/>
-                    <Button Style="{StaticResource IconButtonStyle}" Width="40" Height="42"
+                    <Button Style="{StaticResource SecondaryButtonStyle}" Content="Heute" Padding="16,0"
+                            Margin="8,0" Click="Today_Click" AutomationProperties.Name="Zum heutigen Tag springen"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Width="40" Height="40"
                             Click="Next_Click" AutomationProperties.Name="Nächster Monat" ToolTip="Nächster Monat">
-                        <controls:IconView Data="{StaticResource IcoChevronRight}" Width="18" Height="18"/>
+                        <controls:IconView Data="{StaticResource IcoChevronRight}" Width="20" Height="20"/>
                     </Button>
                 </StackPanel>
             </controls:PageHeader.Actions>
         </controls:PageHeader>
 
-        <Border Grid.Row="1" Style="{StaticResource StaticCardStyle}" Padding="0">
-            <Border x:Name="MonthClip" CornerRadius="{StaticResource OverlayCornerRadiusValue}" ClipToBounds="True" Margin="1"
+        <Border Grid.Row="1" Style="{StaticResource StaticCardStyle}">
+            <Border x:Name="MonthClip" CornerRadius="{StaticResource OverlayCornerRadiusValue}" ClipToBounds="True" Margin="0"
                     Background="{DynamicResource CardBgBrush}" SizeChanged="MonthClip_SizeChanged">
                 <Grid x:Name="MonthContent" Background="Transparent" RenderTransformOrigin="0.5,0.5">
                     <Grid.RenderTransform>
                         <TranslateTransform x:Name="MonthTranslate" X="0"/>
                     </Grid.RenderTransform>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="46"/>
+                        <RowDefinition Height="48"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 

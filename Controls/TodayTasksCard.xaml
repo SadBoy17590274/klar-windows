@@ -22,10 +22,10 @@
             </Grid>
 
             <ItemsControl x:Name="TasksList" Grid.Row="1" ItemsSource="{Binding DueTasks}"
-                          Margin="0,13,0,0" VerticalAlignment="Top" Focusable="False">
+                          Margin="0,12,0,0" VerticalAlignment="Top" Focusable="False">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid Margin="0,0,0,10">
+                        <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
@@ -33,7 +33,7 @@
                             <CheckBox Grid.Column="0" Style="{StaticResource TaskCheckBoxStyle}"
                                       IsChecked="{Binding IsDone, Mode=TwoWay}" VerticalAlignment="Top"
                                       Checked="Check_Changed" Unchecked="Check_Changed"/>
-                            <StackPanel Grid.Column="1" Margin="11,-2,0,0">
+                            <StackPanel Grid.Column="1" Margin="8,0,0,0">
                                 <TextBlock Text="{Binding Title}">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
@@ -53,14 +53,14 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                                 <TextBlock Text="{Binding Detail}" Style="{StaticResource SmallTextStyle}"
-                                           Margin="0,3,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                                           Margin="0,4,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                         </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             <TextBlock x:Name="EmptyHint" Grid.Row="1" Text="Für heute ist nichts fällig."
-                       Style="{StaticResource SmallTextStyle}" Margin="0,13,0,0"
+                       Style="{StaticResource SmallTextStyle}" Margin="0,12,0,0"
                        VerticalAlignment="Top" Visibility="Collapsed"/>
 
             <ProgressBar x:Name="TodayProgress" Grid.Row="3" Style="{StaticResource AccentProgressStyle}"

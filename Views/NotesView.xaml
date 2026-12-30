@@ -29,16 +29,16 @@
         <Grid x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed">
             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                     <Border Width="48" Height="48" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
                             HorizontalAlignment="Center">
-                        <controls:IconView Data="{StaticResource IcoNote}" Width="22" Height="22"
+                        <controls:IconView Data="{StaticResource IcoNote}" Width="24" Height="24"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
                     <TextBlock Text="Noch keine Notizen" FontFamily="{StaticResource DisplayFont}" FontSize="24"
                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                               HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                               HorizontalAlignment="Center" Margin="0,12,0,0"/>
                     <TextBlock Text="Mit „Neue Notiz“ oben rechts hältst du deinen ersten Gedanken fest. Alles wird automatisch lokal gespeichert."
                                Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
                                MaxWidth="440" Margin="0,8,0,0"/>

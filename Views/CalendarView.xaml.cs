@@ -161,7 +161,7 @@ public partial class CalendarView : UserControl
             content.Children.Add(dayCircle);
 
             var dayEvents = LocalData.Events.Where(e => e.Start.Date == date.Date).OrderBy(e => e.Start).ToList();
-            var eventsPanel = new StackPanel { Margin = new Thickness(0, 5, 0, 0) };
+            var eventsPanel = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
             if (dayEvents.Count > 0)
             {
                 ToolTipService.SetToolTip(button, string.Join("\n",
@@ -186,8 +186,8 @@ public partial class CalendarView : UserControl
         {
             Height = 20,
             CornerRadius = new CornerRadius(4),
-            Padding = new Thickness(6, 0, 6, 0),
-            Margin = new Thickness(0, 0, 0, 3),
+            Padding = new Thickness(8, 0, 8, 0),
+            Margin = new Thickness(0, 0, 0, 4),
             Cursor = Cursors.Hand,
             Opacity = muted ? 0.7 : 1,
             ToolTip = $"{ev.Title} · {ev.TimeRange} · {ev.Place} – klicken zum Bearbeiten"
@@ -199,8 +199,8 @@ public partial class CalendarView : UserControl
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         var dot = new Ellipse
         {
-            Width = 6,
-            Height = 6,
+            Width = 8,
+            Height = 8,
             Fill = accent,
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Left

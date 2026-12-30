@@ -21,20 +21,20 @@
                         Visibility="{Binding Pinned, Converter={StaticResource BoolToVis}}">
                     <StackPanel Orientation="Horizontal">
                         <controls:IconView Data="{StaticResource IcoPinSolid}" IsFilled="True"
-                                  Foreground="{DynamicResource AccentBrush}" Width="11" Height="11"
+                                  Foreground="{DynamicResource AccentBrush}" Width="12" Height="12"
                                   VerticalAlignment="Center"/>
-                        <TextBlock Text="Angepinnt" Style="{StaticResource SmallTextStyle}" Margin="5,0,0,0"/>
+                        <TextBlock Text="Angepinnt" Style="{StaticResource SmallTextStyle}" Margin="8,0,0,0"/>
                     </StackPanel>
                 </Border>
             </Grid>
 
-            <Grid Grid.Row="1" Margin="0,15,0,8" VerticalAlignment="Center">
+            <Grid Grid.Row="1" Margin="0,12,0,8" VerticalAlignment="Center">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <TextBlock Text="{Binding Title}" Style="{StaticResource CardTitleTextStyle}"
-                           MaxHeight="49" TextTrimming="CharacterEllipsis"/>
+                           MaxHeight="48" TextTrimming="CharacterEllipsis"/>
                 <TextBlock Grid.Row="1" Text="{Binding Excerpt}" Style="{StaticResource BodyTextStyle}"
                            Margin="0,8,0,0" MaxHeight="84" TextTrimming="CharacterEllipsis"/>
             </Grid>
@@ -44,7 +44,7 @@
                            VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBlock Text="Öffnen" Style="{StaticResource MetaTextStyle}" VerticalAlignment="Center"/>
-                    <controls:IconView Data="{StaticResource IcoArrowUpRight}" Width="14" Height="14" Margin="5,0,0,0"
+                    <controls:IconView Data="{StaticResource IcoArrowUpRight}" Width="16" Height="16" Margin="8,0,0,0"
                               VerticalAlignment="Center"/>
                 </StackPanel>
             </Grid>

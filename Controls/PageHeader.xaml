@@ -3,22 +3,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:KlarPrototype.Controls"
              x:Name="Root">
-    <Grid Height="78" Margin="0,0,0,18" controls:Motion.Reveal="True">
+    <Grid Height="80" Margin="0,0,0,16" controls:Motion.Reveal="True">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
         <StackPanel VerticalAlignment="Center">
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                <Border Width="16" Height="3" CornerRadius="0" Background="{DynamicResource AccentBrush}"
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                         VerticalAlignment="Center"/>
                 <TextBlock Text="{Binding Eyebrow, ElementName=Root}" Style="{StaticResource EyebrowTextStyle}"
-                           Margin="7,0,0,0"/>
+                           Margin="8,0,0,0"/>
             </StackPanel>
             <TextBlock Text="{Binding Title, ElementName=Root}" Style="{StaticResource PageTitleTextStyle}"/>
             <TextBlock Text="{Binding Subtitle, ElementName=Root}" Style="{StaticResource SubtitleTextStyle}"
-                       Margin="0,2,0,0" MaxWidth="620" HorizontalAlignment="Left"/>
+                       Margin="0,4,0,0" MaxWidth="620" HorizontalAlignment="Left"/>
         </StackPanel>
 
         <ContentPresenter Grid.Column="1"

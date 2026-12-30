@@ -13,7 +13,7 @@
         PreviewKeyDown="Window_PreviewKeyDown"
         StateChanged="Window_StateChanged">
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="36" ResizeBorderThickness="6" GlassFrameThickness="0"
+        <WindowChrome CaptionHeight="36" ResizeBorderThickness="8" GlassFrameThickness="0"
                       CornerRadius="{StaticResource OverlayCornerRadiusValue}" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
@@ -31,21 +31,21 @@
                     Background="{DynamicResource SidebarBgBrush}" CornerRadius="0"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0"
                     WindowChrome.IsHitTestVisibleInChrome="True">
-                <Grid x:Name="SidebarFrame" Margin="16,14,14,14">
+                <Grid x:Name="SidebarFrame" Margin="16,16,16,16">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
                     <!-- Einklapp-Schalter; die Sidebar startet direkt mit der Navigation. -->
-                    <Grid x:Name="SidebarHeader" Grid.Row="0" Height="30">
+                    <Grid x:Name="SidebarHeader" Grid.Row="0" Height="32">
                         <Button x:Name="SidebarCollapseButton" Style="{StaticResource IconButtonStyle}"
-                                Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Center"
                                 Click="SidebarCollapseButton_Click"
                                 AutomationProperties.Name="Seitenleiste einklappen"
                                 ToolTip="Seitenleiste einklappen">
                             <controls:IconView x:Name="CollapseIcon" Data="{StaticResource IcoChevronLeft}"
-                                               Width="17" Height="17"/>
+                                               Width="16" Height="16"/>
                         </Button>
                     </Grid>
 
@@ -59,22 +59,22 @@
                         </Grid.RowDefinitions>
 
                     <!-- Vertikale Hauptnavigation -->
-                    <StackPanel x:Name="SidebarNav" Grid.Row="0" Margin="0,6,0,0">
+                    <StackPanel x:Name="SidebarNav" Grid.Row="0" Margin="0,8,0,0">
                         <Button x:Name="NavNotes" Style="{StaticResource SidebarNavButtonStyle}" Tag="Notes"
                                 Click="Nav_Click" AutomationProperties.Name="Notizen" ToolTip="Notizen">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavNotesIcon" Data="{StaticResource IcoNote}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                   Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavNotesLabel" Grid.Column="1" Text="Notizen"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
-                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="7,2" VerticalAlignment="Center">
+                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavNotesCount" Text="0" FontSize="10.5"
                                                FontWeight="SemiBold" Foreground="#0B0B0B"/>
                                 </Border>
@@ -85,11 +85,11 @@
                                 Click="Nav_Click" AutomationProperties.Name="Kalender" ToolTip="Kalender">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavCalendarIcon" Data="{StaticResource IcoCalendar}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                   Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavCalendarLabel" Grid.Column="1" Text="Kalender"
                                            VerticalAlignment="Center"/>
                             </Grid>
@@ -99,17 +99,17 @@
                                 Click="Nav_Click" AutomationProperties.Name="Aufgaben" ToolTip="Aufgaben">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavTasksIcon" Data="{StaticResource IcoTasks}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                   Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavTasksLabel" Grid.Column="1" Text="Aufgaben"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
-                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="7,2" VerticalAlignment="Center">
+                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavTasksCount" Text="0" FontSize="10.5"
                                                FontWeight="SemiBold" Foreground="#0B0B0B"/>
                                 </Border>
@@ -120,17 +120,17 @@
                                 Click="Nav_Click" AutomationProperties.Name="Projekte" ToolTip="Projekte">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavProjectsIcon" Data="{StaticResource IcoProjects}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                   Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavProjectsLabel" Grid.Column="1" Text="Projekte"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
-                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="7,2" VerticalAlignment="Center">
+                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavProjectsCount" Text="0" FontSize="10.5"
                                                FontWeight="SemiBold" Foreground="#0B0B0B"/>
                                 </Border>
@@ -141,17 +141,17 @@
                                 Click="Nav_Click" AutomationProperties.Name="Dateien" ToolTip="Dateien">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="NavFilesIcon" Data="{StaticResource IcoFile}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                   Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="NavFilesLabel" Grid.Column="1" Text="Dateien"
                                            VerticalAlignment="Center"/>
                                 <Border Grid.Column="2" Background="#FFFFFF"
                                         BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1"
-                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="7,2" VerticalAlignment="Center">
+                                        CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="8,4" VerticalAlignment="Center">
                                     <TextBlock x:Name="NavFilesCount" Text="0" FontSize="10.5"
                                                FontWeight="SemiBold" Foreground="#0B0B0B"/>
                                 </Border>
@@ -160,7 +160,7 @@
                     </StackPanel>
 
                     <Border x:Name="StorageBadge" Grid.Row="2" Background="{DynamicResource ChipBgBrush}"
-                            CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="10,7" Margin="0,10,0,8">
+                            CornerRadius="{StaticResource ControlCornerRadiusValue}" Padding="12,8" Margin="0,8,0,8">
                         <TextBlock Text="LOKAL GESPEICHERT" FontFamily="{StaticResource TextFont}"
                                    FontSize="9.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextTertiaryBrush}"/>
@@ -171,11 +171,11 @@
                                 AutomationProperties.Name="Einstellungen öffnen" ToolTip="Einstellungen">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <controls:IconView x:Name="SettingsGearIcon" Data="{StaticResource IcoGear}"
-                                                   Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                   Width="20" Height="20" HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="SettingsLabel" Grid.Column="1" Text="Einstellungen"
                                            VerticalAlignment="Center"/>
                             </Grid>
@@ -189,21 +189,21 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <StackPanel Grid.Row="0" Margin="0,6,0,0">
+                        <StackPanel Grid.Row="0" Margin="0,8,0,0">
                             <TextBlock x:Name="SettingsNavHeading" Text="EINSTELLUNGEN"
                                        Style="{StaticResource EyebrowTextStyle}" FontSize="9.5"
-                                       Margin="10,6,0,10"/>
+                                       Margin="12,8,0,8"/>
 
                             <Button x:Name="SettingsAppearanceButton" Style="{StaticResource SidebarNavButtonStyle}"
                                     Tag="Appearance" Click="SettingsCategory_Click"
                                     AutomationProperties.Name="Darstellung" ToolTip="Darstellung">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="28"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsAppearanceIcon" Data="{StaticResource IcoSun}"
-                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                       Width="20" Height="20" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsAppearanceLabel" Grid.Column="1" Text="Darstellung"
                                                VerticalAlignment="Center"/>
                                 </Grid>
@@ -213,11 +213,11 @@
                                     AutomationProperties.Name="Allgemein" ToolTip="Allgemein">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="28"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsGeneralIcon" Data="{StaticResource IcoSliders}"
-                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                       Width="20" Height="20" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsGeneralLabel" Grid.Column="1" Text="Allgemein"
                                                VerticalAlignment="Center"/>
                                 </Grid>
@@ -227,11 +227,11 @@
                                     AutomationProperties.Name="Kalender" ToolTip="Kalender">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="28"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsCalendarIcon" Data="{StaticResource IcoCalendar}"
-                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                       Width="20" Height="20" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsCalendarLabel" Grid.Column="1" Text="Kalender"
                                                VerticalAlignment="Center"/>
                                 </Grid>
@@ -241,11 +241,11 @@
                                     AutomationProperties.Name="Daten" ToolTip="Daten">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="34"/>
+                                        <ColumnDefinition Width="28"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <controls:IconView x:Name="SettingsDataIcon" Data="{StaticResource IcoDatabase}"
-                                                       Width="19" Height="19" HorizontalAlignment="Left"/>
+                                                       Width="20" Height="20" HorizontalAlignment="Left"/>
                                     <TextBlock x:Name="SettingsDataLabel" Grid.Column="1" Text="Daten"
                                                VerticalAlignment="Center"/>
                                 </Grid>
@@ -259,10 +259,10 @@
                                 ToolTip="Zurück zum Arbeitsraum">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="28"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <controls:IconView Data="{StaticResource IcoArrowLeft}" Width="19" Height="19"
+                                <controls:IconView Data="{StaticResource IcoArrowLeft}" Width="20" Height="20"
                                                    HorizontalAlignment="Left"/>
                                 <TextBlock x:Name="SettingsBackLabel" Grid.Column="1" Text="Zurück zum Arbeitsraum"
                                            VerticalAlignment="Center"/>
@@ -282,7 +282,7 @@
                 </Grid.RowDefinitions>
 
                 <!-- Obere Aktionen: nur Suche und kontextabhängige Hauptaktion. -->
-                <Grid x:Name="TopBarHost" Grid.Row="0" Margin="24,14,24,0" Height="44"
+                <Grid x:Name="TopBarHost" Grid.Row="0" Margin="24,16,24,0" Height="44"
                       Panel.ZIndex="200" WindowChrome.IsHitTestVisibleInChrome="True"
                       MouseLeftButtonDown="TopBarHost_MouseLeftButtonDown">
                     <Grid>
@@ -301,17 +301,17 @@
                                      ToolTip="Termine, Notizen, Aufgaben, Projekte und Dateien durchsuchen (Strg+F)"
                                      AutomationProperties.Name="Alles durchsuchen"/>
                             <controls:IconView Data="{StaticResource IcoSearch}" Width="16" Height="16"
-                                               HorizontalAlignment="Left" Margin="14,0,0,0"
+                                               HorizontalAlignment="Left" Margin="16,0,0,0"
                                                VerticalAlignment="Center" IsHitTestVisible="False"/>
                             <TextBlock x:Name="TopSearchPlaceholder" Text="Suche in Klar …"
                                        FontFamily="{StaticResource TextFont}" FontSize="13"
                                        Foreground="{DynamicResource TextTertiaryBrush}"
-                                       Margin="41,0,74,0" IsHitTestVisible="False"
+                                       Margin="40,0,72,0" IsHitTestVisible="False"
                                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"
                                     Background="{DynamicResource ChipBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}"
                                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                                    Padding="6,3" IsHitTestVisible="False">
+                                    Padding="8,4" IsHitTestVisible="False">
                                 <TextBlock Text="Strg F" FontFamily="{StaticResource TextFont}" FontSize="9.5"
                                            Foreground="{DynamicResource TextTertiaryBrush}"/>
                             </Border>
@@ -322,12 +322,12 @@
                                     HorizontalAlignment="Right" VerticalAlignment="Center"
                                     Margin="0,0,132,0">
                             <Button x:Name="TopPrimaryButton" Style="{StaticResource PrimaryButtonStyle}"
-                                    Height="40" Padding="15,0,16,0" Click="TopPrimaryButton_Click"
+                                    Height="40" Padding="16,0,16,0" Click="TopPrimaryButton_Click"
                                     AutomationProperties.Name="Neuen Eintrag anlegen" ToolTip="Neuen Eintrag anlegen">
                                 <StackPanel Orientation="Horizontal">
-                                    <controls:IconView Data="{StaticResource IcoPlus}" Width="17" Height="17"
+                                    <controls:IconView Data="{StaticResource IcoPlus}" Width="16" Height="16"
                                                        Foreground="{DynamicResource OnAccentBrush}"/>
-                                    <TextBlock x:Name="TopPrimaryLabel" Text="Eintrag" Margin="7,0,0,0"
+                                    <TextBlock x:Name="TopPrimaryLabel" Text="Eintrag" Margin="8,0,0,0"
                                                VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
@@ -335,7 +335,7 @@
                     </Grid>
                 </Grid>
 
-                <Grid x:Name="MainArea" Grid.Row="1" Margin="24,10,24,24">
+                    <Grid x:Name="MainArea" Grid.Row="1" Margin="36,40,36,36">
                     <ContentControl x:Name="ViewHost" HorizontalContentAlignment="Stretch"
                                     VerticalContentAlignment="Stretch" Focusable="False"/>
                 </Grid>
@@ -344,12 +344,12 @@
             <!-- ============================================================= -->
             <!-- Suchergebnisse unter der zentralen Suche                      -->
             <!-- ============================================================= -->
-            <Border x:Name="SearchResultsCard" Grid.Column="1" Width="560" MaxHeight="410"
-                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,70,0,0"
+            <Border x:Name="SearchResultsCard" Grid.Column="1" Width="560" MaxHeight="408"
+                    HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,72,0,0"
                     Style="{StaticResource OverlayCornerRadius}"
                     Background="{DynamicResource CardBgBrush}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                    Effect="{StaticResource DialogShadowEffect}" Padding="10" Visibility="Collapsed"
+                    Effect="{StaticResource DialogShadowEffect}" Padding="12" Visibility="Collapsed"
                     Panel.ZIndex="180" WindowChrome.IsHitTestVisibleInChrome="True">
                 <Border.RenderTransform>
                     <TranslateTransform x:Name="SearchResultsTranslate" Y="0"/>
@@ -359,12 +359,12 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    <Grid Margin="9,4,9,7">
+                    <Grid Margin="12,4,12,8">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="14" Height="3" CornerRadius="0" Background="{DynamicResource AccentBrush}"
+                            <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
                             <TextBlock x:Name="SearchResultsTitle" Text="Suchergebnisse" Style="{StaticResource EyebrowTextStyle}"
-                                       Margin="7,0,0,0"/>
+                                       Margin="8,0,0,0"/>
                         </StackPanel>
                         <TextBlock x:Name="SearchResultsCount" Style="{StaticResource SmallTextStyle}"
                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -380,7 +380,7 @@
                   WindowChrome.IsHitTestVisibleInChrome="True">
                 <Border x:Name="DialogScrim" Background="#000000" Opacity="0" CornerRadius="0"
                         MouseLeftButtonDown="DialogScrim_MouseLeftButtonDown"/>
-                <Border x:Name="DialogCard" Width="600" MaxHeight="760" Padding="28"
+                <Border x:Name="DialogCard" Width="600" MaxHeight="760" Padding="32,32,32,24"
                         Style="{StaticResource OverlayCornerRadius}"
                         Background="{DynamicResource CardBgBrush}"
                         BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
@@ -403,7 +403,7 @@
                             <StackPanel>
                                 <TextBlock x:Name="DialogEyebrow" Text="NEUER EINTRAG" Style="{StaticResource EyebrowTextStyle}"/>
                                 <TextBlock x:Name="DialogTitle" Text="Titel" Style="{StaticResource SectionTitleTextStyle}"
-                                           FontSize="27" LineHeight="32" Margin="0,7,0,0"/>
+                                           FontSize="27" LineHeight="32" Margin="0,8,0,0"/>
                             </StackPanel>
                             <Button x:Name="DialogCloseButton" Style="{StaticResource IconButtonStyle}" Width="36" Height="36"
                                     HorizontalAlignment="Right" VerticalAlignment="Top" Click="DialogClose_Click"
@@ -412,19 +412,19 @@
                             </Button>
                         </Grid>
 
-                        <ScrollViewer Grid.Row="1" MaxHeight="540" VerticalScrollBarVisibility="Auto"
-                                      HorizontalScrollBarVisibility="Disabled" Margin="0,18,0,0">
+                        <ScrollViewer x:Name="DialogBodyScroll" Grid.Row="1" MaxHeight="540" VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled" Margin="0,24,0,0">
                             <StackPanel x:Name="DialogBody"/>
                         </ScrollViewer>
 
-                        <Grid Grid.Row="2" Margin="0,20,0,0">
+                        <Grid Grid.Row="2" Margin="0,24,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock x:Name="DialogHintText" Text="Wird automatisch lokal gespeichert"
                                        Style="{StaticResource SmallTextStyle}" VerticalAlignment="Center"
-                                       TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                       TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
                             <StackPanel x:Name="DialogButtons" Grid.Column="1" Orientation="Horizontal"/>
                         </Grid>
                     </Grid>
@@ -435,7 +435,7 @@
             <!-- Toast                                                         -->
             <!-- ============================================================= -->
             <Border x:Name="Toast" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                    Margin="0,0,0,28" Padding="16,11" Background="{DynamicResource ToastBgBrush}"
+                    Margin="0,0,0,24" Padding="16,12" Background="{DynamicResource ToastBgBrush}"
                     Style="{StaticResource OverlayCornerRadius}"
                     Effect="{StaticResource DialogShadowEffect}" Visibility="Collapsed"
                     Opacity="0" IsHitTestVisible="False" Panel.ZIndex="700">
@@ -443,10 +443,10 @@
                     <TranslateTransform x:Name="ToastTranslate" Y="8"/>
                 </Border.RenderTransform>
                 <StackPanel Orientation="Horizontal">
-                    <controls:IconView Data="{StaticResource IcoInfo}" Width="17" Height="17"
+                    <controls:IconView Data="{StaticResource IcoInfo}" Width="16" Height="16"
                                        Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                     <TextBlock x:Name="ToastText" Text="" FontFamily="{StaticResource TextFont}" FontSize="12.5"
-                               FontWeight="Medium" Foreground="#F7F7F7" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                               FontWeight="Medium" Foreground="#F7F7F7" Margin="8,0,0,0" VerticalAlignment="Center"/>
                 </StackPanel>
             </Border>
 
@@ -454,23 +454,23 @@
             <!-- Windows-Fensterknöpfe ganz oben rechts                        -->
             <!-- ============================================================= -->
             <StackPanel x:Name="WindowControls" Grid.ColumnSpan="2" Orientation="Horizontal"
-                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,10,0"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,12,0"
                         Panel.ZIndex="800" WindowChrome.IsHitTestVisibleInChrome="True">
                 <Button Style="{StaticResource WindowButtonStyle}" Click="Minimize_Click"
                         AutomationProperties.Name="Minimieren" ToolTip="Minimieren">
-                    <controls:IconView Data="{StaticResource IcoMinus}" Width="15" Height="15"/>
+                    <controls:IconView Data="{StaticResource IcoMinus}" Width="16" Height="16"/>
                 </Button>
                 <Button x:Name="MaximizeButton" Style="{StaticResource WindowButtonStyle}" Click="Maximize_Click"
                         AutomationProperties.Name="Maximieren" ToolTip="Maximieren">
                     <Grid>
-                        <controls:IconView x:Name="MaximizeIcon" Data="{StaticResource IcoMaximize}" Width="14" Height="14"/>
-                        <controls:IconView x:Name="RestoreIcon" Data="{StaticResource IcoRestore}" Width="14" Height="14"
+                        <controls:IconView x:Name="MaximizeIcon" Data="{StaticResource IcoMaximize}" Width="16" Height="16"/>
+                        <controls:IconView x:Name="RestoreIcon" Data="{StaticResource IcoRestore}" Width="16" Height="16"
                                            Visibility="Collapsed"/>
                     </Grid>
                 </Button>
                 <Button Style="{StaticResource WindowButtonStyle}" Click="Close_Click"
                         AutomationProperties.Name="Fenster schließen" ToolTip="Schließen">
-                    <controls:IconView Data="{StaticResource IcoClose}" Width="15" Height="15"/>
+                    <controls:IconView Data="{StaticResource IcoClose}" Width="16" Height="16"/>
                 </Button>
             </StackPanel>
 
@@ -485,17 +485,17 @@
             <Ellipse Width="820" Height="820" Fill="{DynamicResource AccentBrush}" Opacity="0.045"
                      HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
             <Button Style="{StaticResource WindowButtonStyle}" HorizontalAlignment="Right" VerticalAlignment="Top"
-                    Margin="0,8,10,0" Click="Close_Click"
+                    Margin="0,8,12,0" Click="Close_Click"
                     AutomationProperties.Name="Fenster schließen" ToolTip="Schließen">
-                <controls:IconView Data="{StaticResource IcoClose}" Width="15" Height="15"/>
+                <controls:IconView Data="{StaticResource IcoClose}" Width="16" Height="16"/>
             </Button>
-            <Border x:Name="OnboardingCard" Width="940" MaxHeight="660" Margin="26"
+            <Border x:Name="OnboardingCard" Width="940" MaxHeight="660" Margin="24"
                     Style="{StaticResource OverlayCornerRadius}"
                     Background="{DynamicResource CardBgBrush}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                     Effect="{StaticResource DialogShadowEffect}"
                     HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Grid Margin="44,34,44,28">
+                <Grid Margin="32,32,32,24">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
@@ -504,25 +504,25 @@
 
                     <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="OnboardingHeader_MouseLeftButtonDown">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border Width="38" Height="38" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="#FFFFFF"
+                            <Border Width="40" Height="40" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="#FFFFFF"
                                     BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1">
                                 <TextBlock Text="K" FontFamily="{StaticResource DisplayFont}" FontSize="19"
                                            FontWeight="Bold" Foreground="#0B0B0B"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0"/>
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,0"/>
                             </Border>
-                            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Klar" FontFamily="{StaticResource DisplayFont}" FontSize="18"
                                            FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                 <TextBlock x:Name="OnboardingStepLabel" Text="EINRICHTUNG · 1 VON 4"
                                            Style="{StaticResource EyebrowTextStyle}" FontSize="9.5"
-                                           Margin="0,3,0,0"/>
+                                           Margin="0,4,0,0"/>
                             </StackPanel>
                         </StackPanel>
                         <StackPanel x:Name="OnboardingDots" Orientation="Horizontal"
                                     HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
 
-                    <ScrollViewer Grid.Row="1" Margin="0,28,0,6" VerticalScrollBarVisibility="Auto"
+                    <ScrollViewer Grid.Row="1" Margin="0,24,0,8" VerticalScrollBarVisibility="Auto"
                                   HorizontalScrollBarVisibility="Disabled" Focusable="False">
                         <StackPanel x:Name="OnboardingContent"/>
                     </ScrollViewer>
@@ -536,10 +536,10 @@
                         <TextBlock Text="Alles bleibt lokal auf diesem Gerät." Style="{StaticResource SmallTextStyle}"
                                    VerticalAlignment="Center"/>
                         <Button x:Name="OnboardingBackButton" Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}"
-                                Content="Zurück" Height="44" Padding="18,0" Click="OnboardingBack_Click"
+                                Content="Zurück" Height="44" Padding="16,0" Click="OnboardingBack_Click"
                                 AutomationProperties.Name="Vorheriger Schritt"/>
                         <Button x:Name="OnboardingNextButton" Grid.Column="2" Style="{StaticResource PrimaryButtonStyle}"
-                                Content="Weiter" Height="44" Padding="22,0" Margin="10,0,0,0"
+                                Content="Weiter" Height="44" Padding="24,0" Margin="8,0,0,0"
                                 Click="OnboardingNext_Click" AutomationProperties.Name="Nächster Schritt"/>
                     </Grid>
                 </Grid>

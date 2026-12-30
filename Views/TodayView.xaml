@@ -22,9 +22,9 @@
             <!-- Kompakte Tagesübersicht -->
             <Border x:Name="DaySummaryBar" Grid.Row="0" Background="{DynamicResource CardBgBrush}"
                     CornerRadius="{StaticResource ControlCornerRadiusValue}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                    Padding="10,7" Margin="0,0,0,16">
+                    Padding="12,8" Margin="0,0,0,16">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" Margin="8,2,16,2">
+                    <StackPanel Orientation="Horizontal" Margin="8,4,16,4">
                         <controls:IconView Data="{StaticResource IcoCalendar}" Width="16" Height="16"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryEventsCount" Text="0" FontFamily="{StaticResource TextFont}"
@@ -32,9 +32,9 @@
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryEventsLabel" Text="Termine" Style="{StaticResource MetaTextStyle}"
-                                   Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="8,2,16,2">
+                    <StackPanel Orientation="Horizontal" Margin="8,4,16,4">
                         <controls:IconView Data="{StaticResource IcoTasks}" Width="16" Height="16"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryTasksCount" Text="0" FontFamily="{StaticResource TextFont}"
@@ -42,26 +42,26 @@
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryTasksLabel" Text="offene Aufgaben" Style="{StaticResource MetaTextStyle}"
-                                   Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="8,2,8,2">
-                        <controls:IconView Data="{StaticResource IcoPinSolid}" IsFilled="True" Width="15" Height="15"
+                    <StackPanel Orientation="Horizontal" Margin="8,4,8,4">
+                        <controls:IconView Data="{StaticResource IcoPinSolid}" IsFilled="True" Width="16" Height="16"
                                            Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryNotesCount" Text="0" FontFamily="{StaticResource TextFont}"
                                    FontSize="12.5" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    Margin="8,0,0,0" VerticalAlignment="Center"/>
                         <TextBlock x:Name="SummaryNotesLabel" Text="angepinnte Notizen" Style="{StaticResource MetaTextStyle}"
-                                   Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
 
             <!-- Karten wachsen mit ihrem Inhalt und bleiben auf kleinen Fenstern scrollbar. -->
             <ScrollViewer x:Name="TodayScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="0,0,6,0">
+                          HorizontalScrollBarVisibility="Disabled" Focusable="False" Padding="0,0,8,0">
                 <StackPanel x:Name="TodayContent" Margin="0,0,0,8">
-                    <UniformGrid Columns="3" Rows="1" MinHeight="278" Margin="-8,0,-8,0">
+                    <UniformGrid Columns="3" Rows="1" MinHeight="280" Margin="-8,0,-8,0">
                         <controls:NextEventCard Margin="8" DataContext="{Binding NextEvent}"
                                                 OpenRequested="NextEventCard_OpenRequested"
                                                 AddRequested="NextEventCard_AddRequested"/>
@@ -69,12 +69,12 @@
                         <controls:TodayTasksCard Margin="8" DataContext="{Binding}"/>
                     </UniformGrid>
 
-                    <Grid Margin="0,22,0,12">
+                    <Grid Margin="0,24,0,12">
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="16" Height="3" CornerRadius="0" Background="{DynamicResource AccentBrush}"
+                            <Border Width="16" Height="4" CornerRadius="0" Background="{DynamicResource AccentBrush}"
                                     VerticalAlignment="Center"/>
                             <TextBlock Text="ANGEPINNT" Style="{StaticResource EyebrowTextStyle}"
-                                       Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                       Margin="8,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <TextBlock x:Name="PinnedCountText" Text="0 Notizen" Style="{StaticResource SmallTextStyle}"
                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
@@ -97,10 +97,10 @@
                         <Grid x:Name="PinnedEmptyState" Margin="8" Visibility="Collapsed">
                             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                                     <Border Width="44" Height="44" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
                                             HorizontalAlignment="Center">
-                                        <controls:IconView Data="{StaticResource IcoPinSolid}" Width="19" Height="19"
+                                        <controls:IconView Data="{StaticResource IcoPinSolid}" Width="20" Height="20"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"
                                                            Foreground="{DynamicResource TextTertiaryBrush}"/>
                                     </Border>
@@ -110,7 +110,7 @@
                                                HorizontalAlignment="Center" Margin="0,12,0,0"/>
                                     <TextBlock Text="Öffne eine Notiz und aktiviere „Auf der Heute-Seite anpinnen“ – dann erscheint sie hier."
                                                Style="{StaticResource SmallTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
-                                               MaxWidth="360" Margin="0,6,0,0"/>
+                                               MaxWidth="360" Margin="0,8,0,0"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

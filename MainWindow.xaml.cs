@@ -398,7 +398,7 @@ public partial class MainWindow : Window
             FontWeight = FontWeights.SemiBold,
             LineHeight = 40,
             TextWrapping = TextWrapping.Wrap,
-            Margin = new Thickness(0, 9, 0, 0)
+            Margin = new Thickness(0, 8, 0, 0)
         };
         title.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
         OnboardingContent.Children.Add(title);
@@ -417,7 +417,7 @@ public partial class MainWindow : Window
         var featureGrid = new UniformGrid
         {
             Columns = 2,
-            Margin = new Thickness(-6, 16, -6, 0)
+            Margin = new Thickness(-8, 16, -8, 0)
         };
         foreach (var feature in step.Features)
             featureGrid.Children.Add(BuildOnboardingFeature(feature));
@@ -428,7 +428,7 @@ public partial class MainWindow : Window
             var callout = new Border
             {
                 CornerRadius = new CornerRadius(4),
-                Padding = new Thickness(14, 12, 14, 12),
+                Padding = new Thickness(16, 12, 16, 12),
                 Margin = new Thickness(0, 16, 0, 0)
             };
             callout.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
@@ -444,7 +444,7 @@ public partial class MainWindow : Window
                 Text = step.CalloutText,
                 FontFamily = new FontFamily("Cascadia Mono, Consolas"),
                 FontSize = 12.5,
-                Margin = new Thickness(0, 5, 0, 0),
+                Margin = new Thickness(0, 8, 0, 0),
                 TextWrapping = TextWrapping.Wrap
             };
             path.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
@@ -464,13 +464,13 @@ public partial class MainWindow : Window
         var border = new Border
         {
             CornerRadius = new CornerRadius(4),
-            Padding = new Thickness(14, 12, 14, 12),
-            Margin = new Thickness(6)
+            Padding = new Thickness(16, 12, 16, 12),
+            Margin = new Thickness(8)
         };
         border.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
 
         var row = new Grid();
-        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(32) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
         var icon = new IconView
@@ -480,7 +480,7 @@ public partial class MainWindow : Window
             Height = 20,
             HorizontalAlignment = HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Top,
-            Margin = new Thickness(0, 1, 0, 0)
+            Margin = new Thickness(0, 0, 0, 0)
         };
         icon.SetResourceReference(Control.ForegroundProperty, "AccentBrush");
         row.Children.Add(icon);
@@ -692,7 +692,7 @@ public partial class MainWindow : Window
     private void ApplySidebarAppearance(bool compact)
     {
         var visible = compact ? Visibility.Collapsed : Visibility.Visible;
-        SidebarFrame.Margin = compact ? new Thickness(10, 10, 10, 12) : new Thickness(16, 12, 14, 14);
+        SidebarFrame.Margin = compact ? new Thickness(12) : new Thickness(16);
         SidebarCollapseButton.HorizontalAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Right;
         TopSearchPanel.Width = !compact && ActualWidth < SidebarAutoCollapseWidth
             ? NarrowExpandedSearchWidth
@@ -703,22 +703,22 @@ public partial class MainWindow : Window
             entry.Label.Visibility = visible;
             if (entry.CounterHost is not null) entry.CounterHost.Visibility = visible;
             entry.Button.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
-            entry.Button.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
+            entry.Button.Padding = compact ? new Thickness(12, 0, 12, 0) : new Thickness(12, 0, 12, 0);
         }
 
         StorageBadge.Visibility = visible;
         SettingsLabel.Visibility = visible;
         SettingsButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
-        SettingsButton.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
+        SettingsButton.Padding = compact ? new Thickness(12, 0, 12, 0) : new Thickness(12, 0, 12, 0);
         SettingsNavHeading.Visibility = visible;
         SettingsBackLabel.Visibility = visible;
         SettingsBackButton.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
-        SettingsBackButton.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
+        SettingsBackButton.Padding = compact ? new Thickness(12, 0, 12, 0) : new Thickness(12, 0, 12, 0);
         foreach (var entry in _settingsEntries)
         {
             entry.Label.Visibility = visible;
             entry.Button.HorizontalContentAlignment = compact ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
-            entry.Button.Padding = compact ? new Thickness(10, 0, 10, 0) : new Thickness(12, 0, 12, 0);
+            entry.Button.Padding = compact ? new Thickness(12, 0, 12, 0) : new Thickness(12, 0, 12, 0);
         }
     }
 
@@ -1146,7 +1146,7 @@ public partial class MainWindow : Window
             {
                 Text = $"Keine Treffer für „{query.Trim()}“. Versuch es mit einem anderen Begriff.",
                 Style = (Style)FindResource("BodyTextStyle"),
-                Margin = new Thickness(10, 12, 10, 12)
+                Margin = new Thickness(12, 12, 12, 12)
             });
         }
         foreach (var result in results)
@@ -1183,7 +1183,7 @@ public partial class MainWindow : Window
         var textFont = (FontFamily)FindResource("TextFont");
         var icon = new IconView
         {
-            Data = (Geometry)FindResource(item.IconKey), Width = 19, Height = 19,
+            Data = (Geometry)FindResource(item.IconKey), Width = 20, Height = 20,
             Foreground = accent, HorizontalAlignment = HorizontalAlignment.Left,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -1196,7 +1196,7 @@ public partial class MainWindow : Window
         var subtitle = new TextBlock
         {
             Text = item.Subtitle, Style = (Style)FindResource("SmallTextStyle"),
-            Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis
+            Margin = new Thickness(0, 4, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis
         };
         var textStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         textStack.Children.Add(title);
@@ -1205,7 +1205,7 @@ public partial class MainWindow : Window
         var pill = new Border
         {
             Background = (Brush)FindResource("ChipBgBrush"), CornerRadius = new CornerRadius(4),
-            Padding = new Thickness(7, 3, 7, 3), VerticalAlignment = VerticalAlignment.Center,
+            Padding = new Thickness(8, 4, 8, 4), VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Right
         };
         pill.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
@@ -1213,7 +1213,7 @@ public partial class MainWindow : Window
         pill.Child = kind;
 
         var grid = new Grid();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(28) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.Children.Add(icon);
@@ -1226,7 +1226,7 @@ public partial class MainWindow : Window
         {
             Style = (Style)FindResource("NavButtonStyle"), Height = 52, Padding = new Thickness(8, 0, 8, 0),
             HorizontalContentAlignment = HorizontalAlignment.Stretch, Content = grid, Tag = item,
-            Margin = new Thickness(0, 1, 0, 1)
+            Margin = new Thickness(0, 0, 0, 0)
         };
         AutomationProperties.SetName(button, $"{item.Kind}: {item.Title}");
         button.Click += SearchResult_Click;
@@ -1270,18 +1270,18 @@ public partial class MainWindow : Window
         var toBox = NewTextBox(existing?.End.ToString("HH:mm") ?? "11:00");
         var placeBox = NewTextBox(existing?.Place ?? string.Empty);
         var kindBox = NewTextBox(existing?.Kind ?? "Persönlich");
-        var noteBox = NewTextBox(existing?.Note ?? string.Empty, multiline: true, height: 94);
+        var noteBox = NewTextBox(existing?.Note ?? string.Empty, multiline: true, height: 96);
 
-        var row = new Grid { Margin = new Thickness(0, 0, 0, 14) };
+        var row = new Grid { Margin = new Thickness(0, 0, 0, 16) };
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.25, GridUnitType.Star) });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.8, GridUnitType.Star) });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.8, GridUnitType.Star) });
         var dateField = Field("DATUM", dateBox, 0);
-        dateField.Margin = new Thickness(0, 0, 7, 0);
+        dateField.Margin = new Thickness(0, 0, 12, 0);
         var fromField = Field("VON", fromBox, 0);
-        fromField.Margin = new Thickness(3.5, 0, 3.5, 0);
+        fromField.Margin = new Thickness(12, 0, 12, 0);
         var toField = Field("BIS", toBox, 0);
-        toField.Margin = new Thickness(7, 0, 0, 0);
+        toField.Margin = new Thickness(0);
         Grid.SetColumn(fromField, 1);
         Grid.SetColumn(toField, 2);
         row.Children.Add(dateField);
@@ -1289,10 +1289,10 @@ public partial class MainWindow : Window
         row.Children.Add(toField);
 
         var body = new StackPanel();
-        body.Children.Add(Field("TITEL", titleBox, 14));
+        body.Children.Add(Field("TITEL", titleBox, 16));
         body.Children.Add(row);
-        body.Children.Add(Field("ORT", placeBox, 14));
-        body.Children.Add(Field("KATEGORIE", kindBox, 14));
+        body.Children.Add(Field("ORT", placeBox, 16));
+        body.Children.Add(Field("KATEGORIE", kindBox, 16));
         body.Children.Add(Field("NOTIZ", noteBox, 0));
 
         var buttons = new List<Button>();
@@ -1379,14 +1379,14 @@ public partial class MainWindow : Window
     {
         if (_dialogOpen) return;
         var titleBox = NewTextBox(existing?.Title ?? string.Empty);
-        var contentBox = NewTextBox(existing?.Excerpt ?? string.Empty, multiline: true, height: 150);
+        var contentBox = NewTextBox(existing?.Excerpt ?? string.Empty, multiline: true, height: 152);
         var tagBox = NewTextBox(existing?.Tag ?? "Persönlich");
         var pinRow = CreateToggleRow("Oben in Notizen anpinnen", existing?.Pinned ?? false, out var pinToggle);
 
         var body = new StackPanel();
-        body.Children.Add(Field("TITEL", titleBox, 14));
-        body.Children.Add(Field("NOTIZ", contentBox, 14));
-        body.Children.Add(Field("TAG", tagBox, 12));
+        body.Children.Add(Field("TITEL", titleBox, 16));
+        body.Children.Add(Field("NOTIZ", contentBox, 16));
+        body.Children.Add(Field("TAG", tagBox, 16));
         body.Children.Add(pinRow);
 
         var buttons = new List<Button>();
@@ -1458,24 +1458,24 @@ public partial class MainWindow : Window
     {
         if (_dialogOpen) return;
         var titleBox = NewTextBox(existing?.Title ?? string.Empty);
-        var detailBox = NewTextBox(existing?.Detail ?? string.Empty, multiline: true, height: 78);
+        var detailBox = NewTextBox(existing?.Detail ?? string.Empty, multiline: true, height: 80);
         var dueBox = NewTextBox((existing?.Due ?? DateTime.Today).ToString("dd.MM.yyyy", GermanFormat.Culture));
         var areaBox = NewTextBox(existing?.Area ?? "Persönlich");
 
-        var row = new Grid { Margin = new Thickness(0, 0, 0, 14) };
+        var row = new Grid { Margin = new Thickness(0) };
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         var dueField = Field("FÄLLIG AM", dueBox, 0);
-        dueField.Margin = new Thickness(0, 0, 7, 0);
+        dueField.Margin = new Thickness(0, 0, 12, 0);
         var areaField = Field("BEREICH", areaBox, 0);
-        areaField.Margin = new Thickness(7, 0, 0, 0);
+        areaField.Margin = new Thickness(12, 0, 0, 0);
         Grid.SetColumn(areaField, 1);
         row.Children.Add(dueField);
         row.Children.Add(areaField);
 
         var body = new StackPanel();
-        body.Children.Add(Field("AUFGABE", titleBox, 14));
-        body.Children.Add(Field("DETAILS", detailBox, 14));
+        body.Children.Add(Field("AUFGABE", titleBox, 16));
+        body.Children.Add(Field("DETAILS", detailBox, 16));
         body.Children.Add(row);
 
         var buttons = new List<Button>
@@ -1550,21 +1550,21 @@ public partial class MainWindow : Window
         var horizonBox = NewTextBox(existing?.Horizon ?? "Diese Woche");
         var progressBox = NewTextBox((existing?.Progress ?? 0).ToString(CultureInfo.InvariantCulture));
 
-        var metaRow = new Grid { Margin = new Thickness(0, 0, 0, 14) };
+        var metaRow = new Grid { Margin = new Thickness(0, 0, 0, 16) };
         metaRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         metaRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         var horizonField = Field("HORIZONT", horizonBox, 0);
-        horizonField.Margin = new Thickness(0, 0, 7, 0);
+        horizonField.Margin = new Thickness(0, 0, 12, 0);
         var progressField = Field("FORTSCHRITT IN %", progressBox, 0);
-        progressField.Margin = new Thickness(7, 0, 0, 0);
+        progressField.Margin = new Thickness(12, 0, 0, 0);
         Grid.SetColumn(progressField, 1);
         metaRow.Children.Add(horizonField);
         metaRow.Children.Add(progressField);
 
         var body = new StackPanel();
-        body.Children.Add(Field("PROJEKT", titleBox, 14));
-        body.Children.Add(Field("IDEE", ideaBox, 14));
-        body.Children.Add(Field("NÄCHSTER SCHRITT", nextStepBox, 14));
+        body.Children.Add(Field("PROJEKT", titleBox, 16));
+        body.Children.Add(Field("IDEE", ideaBox, 16));
+        body.Children.Add(Field("NÄCHSTER SCHRITT", nextStepBox, 16));
         body.Children.Add(metaRow);
         body.Children.Add(statusRow);
 
@@ -1682,7 +1682,7 @@ public partial class MainWindow : Window
         {
             Text = $"Möchtest du „{task.Title}“ wirklich löschen? Die Aufgabe wird dauerhaft von diesem Gerät entfernt.",
             Style = (Style)FindResource("BodyTextStyle"),
-            Margin = new Thickness(0, 0, 0, 4)
+            Margin = new Thickness(0)
         });
         var buttons = new List<Button>
         {
@@ -1709,9 +1709,9 @@ public partial class MainWindow : Window
         {
             Text = "Alle Notizen, Termine, Aufgaben, Projekte, Dateien und Einstellungen werden dauerhaft von diesem Gerät gelöscht. Danach beginnst du wieder mit der Willkommensführung.",
             Style = (Style)FindResource("BodyTextStyle"),
-            Margin = new Thickness(0, 0, 0, 14)
+            Margin = new Thickness(0, 0, 0, 20)
         });
-        var notice = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(12, 11, 12, 11) };
+        var notice = new Border { CornerRadius = new CornerRadius(4), Padding = new Thickness(12, 12, 12, 12) };
         notice.SetResourceReference(Border.BackgroundProperty, "ChipBgBrush");
         notice.Child = new TextBlock
         {
@@ -1786,8 +1786,8 @@ public partial class MainWindow : Window
             box.AcceptsReturn = true;
             box.TextWrapping = TextWrapping.Wrap;
             box.VerticalContentAlignment = VerticalAlignment.Top;
-            box.Height = height > 0 ? height : 110;
-            box.Padding = new Thickness(12, 10, 12, 10);
+            box.Height = height > 0 ? height : 112;
+            box.Padding = new Thickness(12, 12, 12, 12);
             box.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
         }
         return box;
@@ -1809,7 +1809,7 @@ public partial class MainWindow : Window
 
     private FrameworkElement CreateToggleRow(string label, bool isChecked, out ToggleSwitch toggle)
     {
-        var grid = new Grid { Margin = new Thickness(0, 1, 0, 8) };
+        var grid = new Grid { Margin = new Thickness(0) };
         var text = new TextBlock
         {
             Text = label, Style = (Style)FindResource("BodyTextStyle"),
@@ -1828,7 +1828,7 @@ public partial class MainWindow : Window
 
     private FrameworkElement CreateStatusRow(string selected, List<RadioButton>? radios = null)
     {
-        var wrapper = new StackPanel { Margin = new Thickness(0, 0, 0, 2) };
+        var wrapper = new StackPanel();
         wrapper.Children.Add(new TextBlock
         {
             Text = "STATUS", Style = (Style)FindResource("LabelTextStyle"), FontSize = 10.5
@@ -1858,8 +1858,8 @@ public partial class MainWindow : Window
         var button = new Button
         {
             Style = (Style)FindResource(primary ? "PrimaryButtonStyle" : "SecondaryButtonStyle"),
-            Height = 42, Margin = new Thickness(8, 0, 0, 0),
-            Padding = new Thickness(15, 0, 15, 0),
+            Height = 40, Margin = new Thickness(8, 0, 0, 0),
+            Padding = new Thickness(16, 0, 16, 0),
             FontSize = 12.5
         };
         if (iconKey is null)
@@ -1878,7 +1878,7 @@ public partial class MainWindow : Window
             content.Children.Add(icon);
             content.Children.Add(new TextBlock
             {
-                Text = label, Margin = new Thickness(7, 0, 0, 0),
+                Text = label, Margin = new Thickness(8, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center
             });
             button.Content = content;
@@ -1902,6 +1902,9 @@ public partial class MainWindow : Window
         DialogHintText.Text = hint;
         DialogBody.Children.Clear();
         DialogBody.Children.Add(body);
+        var firstBodyChild = body is Panel panel && panel.Children.Count > 0 ? panel.Children[0] : null;
+        var bodyTopGap = firstBodyChild is TextBlock or Border ? 24 : 12;
+        DialogBodyScroll.Margin = new Thickness(0, bodyTopGap, 0, 0);
         DialogButtons.Children.Clear();
         foreach (var button in buttons) DialogButtons.Children.Add(button);
 
@@ -2103,7 +2106,7 @@ public partial class MainWindow : Window
         {
             Text = $"Installierte Version {info.CurrentVersion}  →  verfügbare Version {info.Version}",
             Style = (Style)FindResource("MetaTextStyle"),
-            Margin = new Thickness(0, 0, 0, 12),
+            Margin = new Thickness(0, 0, 0, 20),
             TextWrapping = TextWrapping.Wrap
         });
 
@@ -2114,7 +2117,7 @@ public partial class MainWindow : Window
         {
             Text = "Mit „Jetzt aktualisieren“ wird der Installer von GitHub geladen, per SHA-256 geprüft und installiert. Klar wird dafür kurz geschlossen und danach neu gestartet. Deine lokalen Dateien bleiben erhalten.",
             Style = (Style)FindResource("BodyTextStyle"),
-            Margin = new Thickness(0, 14, 0, 0)
+            Margin = new Thickness(0, notesBlock is null ? 0 : 20, 0, 0)
         });
 
         var buttons = new List<Button>
@@ -2148,7 +2151,7 @@ public partial class MainWindow : Window
         var block = new Border
         {
             CornerRadius = new CornerRadius(4),
-            Padding = new Thickness(14, 12, 14, 12)
+            Padding = new Thickness(16, 12, 16, 12)
         };
         block.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
         block.Child = new TextBlock
@@ -2204,11 +2207,11 @@ public partial class MainWindow : Window
             var progressBar = new ProgressBar
             {
                 Style = (Style)FindResource("AccentProgressStyle"),
-                Height = 9,
+                Height = 8,
                 Minimum = 0,
                 Maximum = 100,
                 Value = 0,
-                Margin = new Thickness(0, 14, 0, 10)
+                Margin = new Thickness(0, 16, 0, 12)
             };
             var detailText = new TextBlock
             {

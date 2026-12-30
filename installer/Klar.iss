@@ -1,5 +1,5 @@
 #ifndef MyAppVersion
-  #define MyAppVersion "1.10.3"
+  #define MyAppVersion "1.11.0"
 #endif
 
 #define MyAppName "Klar"

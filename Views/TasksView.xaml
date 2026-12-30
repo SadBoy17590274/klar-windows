@@ -14,16 +14,16 @@
                              Subtitle="Kleine Schritte, klarer Kopf. Abhaken fühlt sich hier gut an.">
             <controls:PageHeader.Actions>
                 <StackPanel Orientation="Horizontal">
-                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Height="42"
+                    <Border Background="{DynamicResource CardBgBrush}" CornerRadius="{StaticResource ControlCornerRadiusValue}" Height="40"
                             BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                            Padding="14,0" Margin="0,0,10,0"
+                            Padding="16,0" Margin="0"
                             Effect="{x:Null}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Tag="SummaryText" Text="4 von 6 erledigt"
                                        FontFamily="{StaticResource TextFont}" FontSize="12.5" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                             <ProgressBar Tag="SummaryProgress" Style="{StaticResource AccentProgressStyle}"
-                                         Width="84" Height="7" Margin="12,0,0,0" Minimum="0" Maximum="100"
+                                         Width="84" Height="8" Margin="12,0,0,0" Minimum="0" Maximum="100"
                                          VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
@@ -49,16 +49,16 @@
         <Grid x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed">
             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                     <Border Width="48" Height="48" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
                             HorizontalAlignment="Center">
-                        <controls:IconView Data="{StaticResource IcoTasks}" Width="22" Height="22"
+                        <controls:IconView Data="{StaticResource IcoTasks}" Width="24" Height="24"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
                     <TextBlock Text="Noch keine Aufgaben" FontFamily="{StaticResource DisplayFont}" FontSize="24"
                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                               HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                               HorizontalAlignment="Center" Margin="0,12,0,0"/>
                     <TextBlock Text="Mit „Aufgabe“ oben rechts planst du deinen nächsten Schritt. Abhaken, schließen und später wiederkommen – alles bleibt gespeichert."
                                Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
                                MaxWidth="460" Margin="0,8,0,0"/>

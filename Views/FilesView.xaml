@@ -29,19 +29,19 @@
         <Grid x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed">
             <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="{StaticResource OverlayCornerRadiusValue}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
                     <Border Width="48" Height="48" CornerRadius="{StaticResource ControlCornerRadiusValue}" Background="{DynamicResource ChipBgBrush}"
                             HorizontalAlignment="Center">
-                        <controls:IconView Data="{StaticResource IcoFile}" Width="23" Height="23"
+                        <controls:IconView Data="{StaticResource IcoFile}" Width="24" Height="24"
                                   HorizontalAlignment="Center" VerticalAlignment="Center"
                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
                     </Border>
                     <TextBlock x:Name="EmptyTitle" Text="Noch keine Dateien" FontFamily="{StaticResource DisplayFont}"
                                FontSize="24" FontWeight="SemiBold"
                                Foreground="{DynamicResource TextPrimaryBrush}"
-                               HorizontalAlignment="Center" Margin="0,16,0,0"/>
+                               HorizontalAlignment="Center" Margin="0,12,0,0"/>
                     <TextBlock x:Name="EmptyText" Text="" Style="{StaticResource BodyTextStyle}"
-                               TextWrapping="Wrap" TextAlignment="Center" MaxWidth="470" Margin="0,8,0,0"/>
+                               TextWrapping="Wrap" TextAlignment="Center" MaxWidth="468" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>
         </Grid>
